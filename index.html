@@ -2201,6 +2201,8 @@
       const { error } = await supabaseClient.auth.signOut();
       if (error) { toast(error.message); return; }
       currentAuthUser = null;
+      // A signed-out visitor must return to the welcome flow on the next visit.
+      localStorage.removeItem('adda_onboarded');
       document.getElementById('onboarding').classList.remove('hidden');
       document.getElementById('onboarding-welcome').classList.remove('hidden');
       document.getElementById('onboarding-auth').classList.add('hidden');
@@ -2208,7 +2210,9 @@
       toast(selectedLanguage === 'bn' ? 'আপনি লগ আউট করেছেন' : 'You have signed out');
     }
     function enterAsGuest(){
-      localStorage.setItem('adda_onboarded','1');
+      // Guest access is temporary. Do not persist onboarding completion: after a
+      // refresh or a new visit, unauthenticated visitors must see the welcome page.
+      localStorage.removeItem('adda_onboarded');
       document.getElementById('onboarding').classList.add('hidden');document.getElementById('language-switcher').classList.remove('hidden');
       state.language=selectedLanguage;saveState();applyLanguage();renderWorkspace();
     }
@@ -2227,17 +2231,25 @@
     // Initialize Supabase Auth before the first-run UI boot.
     initSupabaseAuth();
 
-    // Boot: language selection is the first screen on a fresh install.
+    // Boot safely: only a valid Supabase session may bypass the welcome flow.
+    // The old adda_onboarded flag was also set by Explore first, which caused
+    // logged-out visitors to be dropped into Explore on later visits.
     syncChrome();
-    chooseLanguage(selectedLanguage);
-    const hasOnboarded = localStorage.getItem('adda_onboarded') === '1';
-    if (hasOnboarded) {
-      document.getElementById('onboarding').classList.add('hidden');
-      document.getElementById('language-switcher').classList.remove('hidden');
-      applyLanguage(); renderWorkspace();
+    const savedLanguage = localStorage.getItem('adda_language');
+    chooseLanguage(savedLanguage === 'bn' ? 'bn' : 'en');
+    const onboarding = document.getElementById('onboarding');
+    const languageScreen = document.getElementById('onboarding-language');
+    const welcomeScreen = document.getElementById('onboarding-welcome');
+    onboarding.classList.remove('hidden');
+    document.getElementById('language-switcher').classList.add('hidden');
+
+    if (savedLanguage === 'en' || savedLanguage === 'bn') {
+      languageScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      translateOnboarding();
     } else {
-      document.getElementById('onboarding').classList.remove('hidden');
-      document.getElementById('language-switcher').classList.add('hidden');
+      languageScreen.classList.remove('hidden');
+      welcomeScreen.classList.add('hidden');
     }
 
   </script>
