@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF7F4" />
+  <meta name="description" content="Adda is a Bangladesh-first dating and social discovery experience. Meet people, start conversations and find your kind of adda." />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Adda — Dhaka Dating & AI Companion</title>
+  <title>Adda — Meet someone. Start an adda.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,9 +111,283 @@
       color: #B8AEA4;
       box-shadow: 0 1px 0 #3A342E;
     }
+
+    /* Adda visual refinement layer */
+    :root { color-scheme: light; --adda-coral:#e85f55; --adda-ink:#211b19; }
+    html { scroll-behavior:smooth; }
+    body { letter-spacing:-.012em; }
+    button, input, textarea, select { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    textarea:focus-visible, select:focus-visible {
+      outline:3px solid rgba(232,95,85,.38); outline-offset:3px;
+    }
+    ::selection { background:rgba(232,95,85,.2); }
+    #app { isolation:isolate; }
+    #desktop-sidebar {
+      width:292px; box-shadow:8px 0 32px rgba(40,27,20,.035);
+    }
+    #mobile-header {
+      min-height:62px; box-shadow:0 5px 22px rgba(40,27,20,.035);
+    }
+    #mobile-bottom-nav {
+      min-height:66px; box-shadow:0 -8px 28px rgba(40,27,20,.045);
+    }
+    #workspace {
+      background-image:radial-gradient(ellipse at 50% -20%,rgba(232,106,90,.075),transparent 52%);
+    }
+    .swipe-card {
+      border-radius:28px; border-color:rgba(125,105,90,.15);
+      box-shadow:0 22px 65px rgba(49,34,25,.13),0 3px 10px rgba(49,34,25,.05);
+      transform-origin:center bottom;
+    }
+    .swipe-card img { user-select:none; -webkit-user-drag:none; }
+    .swipe-card > div:first-child { overflow:hidden; }
+    #workspace .bg-paper {
+      box-shadow:0 8px 28px rgba(49,34,25,.045);
+    }
+    #workspace button, #desktop-sidebar button, #mobile-header button {
+      transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+                 transform .18s ease,box-shadow .18s ease;
+    }
+    #workspace button:active, #desktop-sidebar button:active,
+    #mobile-header button:active, #mobile-bottom-nav button:active {
+      transform:scale(.97);
+    }
+    .animate-in { animation:addaEnter .32s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes addaEnter { from {opacity:0;transform:translateY(9px)} to {opacity:1;transform:translateY(0)} }
+    .animate-pop { animation:addaPop .28s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes addaPop { from {opacity:0;transform:translateY(8px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
+    .kbd-hint { border-radius:7px; }
+    #toast { max-width:calc(100vw - 32px); white-space:normal; text-align:center; }
+    #match-modal > div, #super-modal > div, #filters-modal > div,
+    #checkout-modal > div, #admin-pin-modal > div, #ad-modal > div {
+      box-shadow:0 28px 90px rgba(20,14,10,.25);
+    }
+    .no-scrollbar { overscroll-behavior:contain; }
+    @media (min-width:1024px) {
+      #workspace { padding:10px 18px; }
+      #mobile-header,#mobile-bottom-nav { display:none; }
+    }
+    @media (max-width:640px) {
+      #workspace { padding-bottom:4px; }
+      .swipe-card { border-radius:24px; }
+      #desktop-sidebar { display:none; }
+      #match-modal > div, #super-modal > div, #filters-modal > div,
+      #checkout-modal > div { max-height:calc(100dvh - 32px); overflow-y:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important;
+        animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+
+
+    /* ================================================================
+       ADDA DESIGN PASS — warm editorial, modern social product
+       Visual-only overrides; existing app logic and view rendering stay intact.
+       ================================================================ */
+    :root {
+      --adda-bg: #f7f3ef;
+      --adda-surface: #fffdfa;
+      --adda-ink: #241d1a;
+      --adda-muted: #887c73;
+      --adda-line: #eee5dd;
+      --adda-accent: #e45f55;
+      --adda-accent-deep: #c94e47;
+      --adda-blush: #fff0ed;
+      --adda-shadow: 0 18px 50px rgba(53, 34, 24, .075);
+    }
+    body { background:var(--adda-bg); color:var(--adda-ink); }
+    #app { background:var(--adda-bg); }
+    #desktop-sidebar {
+      width:276px; background:#fffdfa; border-right:1px solid #eee5dd;
+      box-shadow:10px 0 40px rgba(53,34,24,.035);
+    }
+    #desktop-sidebar > div:first-child {
+      padding:23px 20px 18px; background:#fffdfa;
+      border-bottom:1px solid #f1e9e2;
+    }
+    #sidebar-user-avatar {
+      width:44px;height:44px;border-radius:15px;
+      background:linear-gradient(145deg,#f08b7e,#dc5b51);
+      box-shadow:0 7px 18px rgba(220,91,81,.22);
+    }
+    #desktop-sidebar button { border-radius:12px; }
+    #desktop-sidebar .grid.grid-cols-4 {
+      padding:14px 16px 0; border:0; gap:5px;
+    }
+    #desktop-sidebar .side-tab {
+      padding:11px 7px; border:0; border-radius:11px;
+      color:#877b72; background:transparent; font-size:11px;
+    }
+    #desktop-sidebar .side-tab.border-coral {
+      color:#d95850; background:#fff0ed; box-shadow:inset 0 0 0 1px #f8dcd7;
+    }
+    #desktop-sidebar .side-tab:hover { background:#faf4ef; }
+    #desktop-sidebar .px-4.py-2\\.5 {
+      margin:12px 15px 4px; padding:11px 12px; border:1px solid #f0e7df;
+      border-radius:13px; background:#faf6f2;
+    }
+    #mobile-header {
+      min-height:66px; padding-left:18px;padding-right:18px;
+      background:rgba(255,253,250,.94); border-color:#eee5dd;
+    }
+    #mobile-bottom-nav {
+      min-height:70px; background:rgba(255,253,250,.97);
+      border-color:#eee5dd; padding-top:9px;
+      box-shadow:0 -10px 35px rgba(53,34,24,.055);
+    }
+    #workspace {
+      background:
+        radial-gradient(ellipse at 50% -12%,rgba(228,95,85,.09),transparent 42%),
+        #f7f3ef;
+      padding:16px 22px;
+    }
+    #workspace h1,#workspace h2,#workspace h3 {
+      letter-spacing:-.045em;
+    }
+    #workspace h2 { font-size:clamp(23px,2vw,29px); line-height:1.12; }
+    #workspace .text-muted { color:#887c73; }
+    #workspace .bg-paper {
+      background:#fffdfa;
+      border-color:#eee5dd;
+      box-shadow:0 10px 35px rgba(53,34,24,.045);
+    }
+    #workspace .border-line { border-color:#eee5dd; }
+    #workspace .rounded-3xl { border-radius:23px; }
+    #workspace .rounded-2xl { border-radius:17px; }
+    #workspace button { transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease; }
+    #workspace button:active { transform:scale(.975); }
+    #workspace input,#workspace textarea,#workspace select {
+      border-radius:13px;
+    }
+
+    /* Discover: give the profile image and action row a premium dating-app feel. */
+    #discover-card {
+      border:0; border-radius:27px; overflow:hidden;
+      background:#fffdfa;
+      box-shadow:0 25px 70px rgba(53,34,24,.17),0 3px 12px rgba(53,34,24,.06);
+    }
+    #discover-card > div:first-child {
+      border-radius:27px 27px 0 0;
+      background:#e9ddd5;
+    }
+    #discover-card img { filter:saturate(.96); }
+    #discover-card .absolute.top-3.left-3 > div { box-shadow:0 1px 5px rgba(0,0,0,.12); }
+    #discover-card .absolute.inset-x-0.bottom-0 {
+      padding:22px 20px 19px; background:linear-gradient(0deg,rgba(18,13,12,.88),rgba(18,13,12,.35) 62%,transparent);
+    }
+    #discover-card .absolute.inset-x-0.bottom-0 h2 {
+      font-size:29px; letter-spacing:-.055em; line-height:1.05;
+    }
+    #discover-card .absolute.inset-x-0.bottom-0 p { font-size:12px; }
+    #discover-card .p-3\\.5 { padding:17px 18px 18px; }
+    #discover-card .p-3\\.5 > p { font-size:13px; line-height:1.65; color:#5f554e; }
+    #workspace .swipe-card + .mt-4 button {
+      box-shadow:0 9px 22px rgba(42,29,22,.08);
+      border-color:#f0e7df;
+    }
+    #workspace .swipe-card + .mt-4 button:nth-child(2),
+    #workspace .swipe-card + .mt-4 button:nth-child(4) {
+      width:58px;height:58px;
+    }
+    #workspace .swipe-card + .mt-4 button:nth-child(4) {
+      box-shadow:0 12px 26px rgba(228,95,85,.28);
+    }
+    #workspace .swipe-card + .mt-4 button:hover { transform:translateY(-3px); }
+    #workspace .hidden.lg\\:flex.flex-col.w-\\[320px\\] {
+      border-radius:25px; border:1px solid #eee5dd; padding:23px;
+      box-shadow:var(--adda-shadow); background:#fffdfa;
+    }
+    #workspace .hidden.lg\\:flex.flex-col.w-\\[320px\\] h3 { font-size:20px; }
+    #workspace .hidden.lg\\:flex.flex-col.w-\\[320px\\] h4 {
+      letter-spacing:.12em; font-size:10px; color:#a09287;
+    }
+
+    /* Likes and profile tiles. */
+    #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 { gap:16px; }
+    #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 button {
+      border:0; border-radius:19px; box-shadow:0 9px 28px rgba(53,34,24,.10);
+      background:#e8ddd5;
+    }
+    #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 button img {
+      transition:transform .45s ease; filter:saturate(.96);
+    }
+    #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 button:hover img { transform:scale(1.045); }
+    #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 button > div {
+      padding:20px 13px 13px; background:linear-gradient(0deg,rgba(20,14,12,.83),transparent);
+    }
+
+    /* Chat list and thread surfaces. */
+    #workspace .space-y-2 > button,
+    #workspace .space-y-2 > div {
+      border-radius:17px;
+    }
+    #workspace img.rounded-full { box-shadow:0 0 0 3px #fffdfa,0 0 0 4px #f0e5dd; }
+    #workspace .typing-dot { background:#df766b; }
+    #workspace textarea {
+      background:#fffdfa; border:1px solid #eee5dd; padding:13px 15px;
+      box-shadow:0 4px 16px rgba(53,34,24,.035);
+    }
+
+    /* Hangouts / Store / Profile panels: consistent card language. */
+    #workspace .max-w-4xl.mx-auto > .flex.items-center.justify-between,
+    #workspace .max-w-5xl.mx-auto > .flex.items-center.justify-between {
+      padding:4px 1px 7px;
+    }
+    #workspace .max-w-4xl.mx-auto .bg-paper,
+    #workspace .max-w-5xl.mx-auto .bg-paper {
+      border:1px solid #eee5dd; border-radius:21px;
+      box-shadow:0 8px 28px rgba(53,34,24,.045);
+    }
+    #workspace .bg-coral { background:linear-gradient(135deg,#ed796d,#d9534b); }
+    #workspace .text-coral { color:#d95b52; }
+    #workspace .bg-coralSoft { background:#fff0ed; }
+    #workspace .border-coral { border-color:#e8756b; }
+    #workspace .bg-gold { background:linear-gradient(135deg,#e5b44e,#c99125); }
+    #workspace .bg-cream { background:#faf6f2; }
+
+    /* Modal system. */
+    #match-modal,#super-modal,#filters-modal,#checkout-modal,#admin-pin-modal,#ad-modal {
+      backdrop-filter:blur(9px); background:rgba(28,20,17,.48);
+    }
+    #match-modal > div,#super-modal > div,#filters-modal > div,
+    #checkout-modal > div,#admin-pin-modal > div,#ad-modal > div {
+      border:1px solid rgba(255,255,255,.75); border-radius:27px;
+      box-shadow:0 32px 100px rgba(24,15,11,.30);
+    }
+    #prototype-notice {
+      background:rgba(36,29,26,.88); border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 8px 28px rgba(25,16,12,.2);
+      letter-spacing:0;
+    }
+
+    /* Mobile layout: larger touch targets, calmer spacing, edge-to-edge content. */
+    @media (max-width:1023px) {
+      #workspace { padding:12px 13px 18px; }
+      #workspace > .animate-in { padding-left:2px;padding-right:2px; }
+    }
+    @media (max-width:640px) {
+      #workspace { padding:11px 12px 16px; }
+      #discover-card { border-radius:23px; }
+      #discover-card > div:first-child { border-radius:23px 23px 0 0; }
+      #discover-card .absolute.inset-x-0.bottom-0 h2 { font-size:27px; }
+      #workspace .swipe-card + .mt-4 { gap:11px; margin-top:16px; }
+      #workspace .swipe-card + .mt-4 button:nth-child(2),
+      #workspace .swipe-card + .mt-4 button:nth-child(4) { width:55px;height:55px; }
+      #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 { gap:10px; }
+      #prototype-notice { bottom:78px; font-size:9px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #workspace * { transition:none!important; }
+    }
+
   </style>
 </head>
 <body class="bg-cream text-ink dark:bg-[#141210] dark:text-[#F4EFEA]">
+  <div id="prototype-notice" role="status" class="fixed bottom-[76px] sm:bottom-4 left-1/2 -translate-x-1/2 z-[45] px-3.5 py-2 rounded-full bg-[#211b19]/90 text-white text-[10px] sm:text-[11px] font-semibold shadow-xl backdrop-blur whitespace-nowrap pointer-events-none">
+    Preview mode · Sample profiles and payments · No real users yet
+  </div>
 
   <!-- ==================== ROOT RESPONSIVE APP SHELL ==================== -->
   <div id="app" class="flex h-[100dvh] w-full overflow-hidden relative">
@@ -398,7 +674,7 @@
         <i data-lucide="shield" class="w-6 h-6"></i>
       </div>
       <h3 class="font-display font-bold text-lg">Admin Monitor</h3>
-      <p class="text-xs text-muted mt-1 mb-4">Enter PIN to monitor chats, toggle AI Auto-Reply &amp; export logs.<br><b class="text-coral">PIN: 1234</b></p>
+      <p class="text-xs text-muted mt-1 mb-4">Demo-only local monitor. This PIN is visible in the frontend and is not production security.<br><b class="text-coral">Demo PIN: 1234</b></p>
       <form onsubmit="verifyAdminPin(event)" class="space-y-3">
         <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
           class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-2.5 rounded-2xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] focus:outline-none focus:border-coral" />
@@ -1721,9 +1997,14 @@
     function claimAdReward() {
       clearInterval(adInterval);
       document.getElementById('ad-modal').classList.add('hidden');
-      state.quotas.likesLeft += 5;
+      if (adRewardType === 'likes') {
+        state.quotas.likesLeft += 5;
+        toast('+5 Free Likes added!');
+      } else {
+        state.quotas.boostLeft += 1;
+        toast('1 Boost added!');
+      }
       saveState();
-      toast('+5 Free Likes added!');
     }
 
     function openCheckoutModal(title, price, key) {
@@ -1765,6 +2046,24 @@
       else if (e.key === 'ArrowUp') { e.preventDefault(); openSuperModal(p.id); }
       else if (e.key.toLowerCase() === 'z') handleRewind();
       else if (e.key === ' ') { e.preventDefault(); nextPhoto(); }
+    });
+
+    // Close the topmost demo modal with Escape.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const modalIds = ['match-modal','super-modal','filters-modal','ad-modal','checkout-modal','admin-pin-modal'];
+      for (const id of modalIds) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          if (id === 'match-modal') closeMatchModal();
+          else if (id === 'super-modal') closeSuperModal();
+          else if (id === 'filters-modal') closeFiltersModal();
+          else if (id === 'ad-modal') cancelAdModal();
+          else if (id === 'checkout-modal') closeCheckoutModal();
+          else closeAdminGate();
+          break;
+        }
+      }
     });
 
     // Boot
