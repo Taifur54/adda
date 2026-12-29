@@ -11,6 +11,7 @@
   <title>Adda — Meet. Connect. Belong.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -404,7 +405,7 @@
           <div class="bg-white/90 backdrop-blur rounded-[30px] border border-white p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center mb-5"><i data-lucide="languages" class="w-6 h-6"></i></div><p class="text-[10px] uppercase tracking-[.18em] text-[#a09287] font-extrabold">STEP 01 / LANGUAGE</p><h2 class="font-display text-2xl font-extrabold mt-2">Choose your language</h2><p class="text-xs text-[#887c73] mt-1">ভাষা বেছে নিন</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6"><button onclick="chooseLanguage('en')" class="language-choice group text-left rounded-2xl border-2 border-[#e45f55] bg-[#fff5f2] p-4 hover:-translate-y-0.5 transition"><span class="text-2xl">🇬🇧</span><span class="block font-extrabold mt-2">English</span><span class="block text-[11px] text-[#887c73] mt-0.5">Continue in English</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850]"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> SELECTED</span></button><button onclick="chooseLanguage('bn')" class="language-choice group text-left rounded-2xl border-2 border-[#eee5dd] bg-white p-4 hover:-translate-y-0.5 hover:border-[#e45f55] transition"><span class="text-2xl">🇧🇩</span><span class="block font-extrabold mt-2">বাংলা</span><span class="block text-[11px] text-[#887c73] mt-0.5">বাংলায় চালিয়ে যান</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850] opacity-0"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> নির্বাচিত</span></button></div><button onclick="continueFromLanguage()" class="w-full mt-5 rounded-2xl bg-[#e45f55] hover:bg-[#c94e47] text-white py-3.5 text-sm font-extrabold shadow-lg shadow-[#e45f55]/20">Continue <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button><p class="text-[10px] text-center text-[#a09287] mt-4">You can change this anytime in settings.</p></div>
         </div>
         <div id="onboarding-welcome" class="hidden animate-in grid lg:grid-cols-2 gap-10 items-center"><div><span class="text-[10px] tracking-[.2em] uppercase font-extrabold text-[#d95850]">YOUR NEXT CHAPTER STARTS HERE</span><h1 id="welcome-title" class="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-.06em] mt-4">Meet someone. Start an adda.</h1><p id="welcome-copy" class="text-[#887c73] leading-relaxed mt-5 max-w-md">Discover people nearby, find shared interests and make room for real conversations.</p><div class="flex flex-wrap gap-2 mt-7"><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">♡ Meaningful matches</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">✦ Shared interests</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">☕ Local adda</span></div></div><div class="bg-white rounded-[30px] p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)] border border-white"><div class="rounded-[24px] bg-gradient-to-br from-[#f6c7bb] via-[#f4dfd0] to-[#d7e6dd] p-6 min-h-56 flex flex-col justify-between"><div class="flex justify-between"><span class="bg-white/70 rounded-full px-3 py-1 text-[10px] font-extrabold">ADDA</span><i data-lucide="heart" class="w-6 h-6 text-[#d95850]"></i></div><div><p class="font-display text-3xl font-extrabold tracking-tight">A good hello<br/>can go places.</p><p class="text-xs mt-2 text-[#6d554c]">ঢাকা থেকে, আপনার গল্পের শুরু।</p></div></div><button onclick="showAuth('signup')" id="welcome-signup" class="w-full mt-5 rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create your account</button><button onclick="showAuth('login')" id="welcome-login" class="w-full mt-2 rounded-2xl border border-[#eee5dd] py-3.5 font-bold text-sm">I already have an account</button><button onclick="enterAsGuest()" id="welcome-guest" class="w-full mt-3 text-xs font-bold text-[#887c73] hover:text-[#d95850]">Explore first</button><button onclick="backToLanguage()" class="mt-4 text-[11px] text-[#a09287] font-semibold">← Change language</button></div></div>
-        <div id="onboarding-auth" class="hidden animate-in max-w-xl mx-auto"><button onclick="backToWelcome()" class="text-xs font-bold text-[#887c73] mb-5">← Back</button><div class="bg-white rounded-[30px] border border-white p-6 sm:p-9 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center"><i data-lucide="user-round-plus" class="w-6 h-6"></i></div><h2 id="auth-title" class="font-display text-3xl font-extrabold mt-4">Create your account</h2><p id="auth-copy" class="text-sm text-[#887c73] mt-2">Your next favourite conversation is one step away.</p><form onsubmit="submitAuth(event)" class="space-y-3 mt-6"><div id="auth-name-wrap"><label class="text-xs font-bold">Your name<input id="auth-name" required placeholder="What should we call you?" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label></div><label class="block text-xs font-bold">Phone number or email<input id="auth-identity" required placeholder="01XXXXXXXXX or email address" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><label class="block text-xs font-bold">Password<input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><button id="auth-submit" class="w-full rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create account</button></form><p id="auth-note" class="text-[10px] text-[#9a8e84] mt-4 leading-relaxed">Account authentication will be connected to the secure backend before launch. This screen is the designed sign-in flow.</p></div></div>
+        <div id="onboarding-auth" class="hidden animate-in max-w-xl mx-auto"><button onclick="backToWelcome()" class="text-xs font-bold text-[#887c73] mb-5">← Back</button><div class="bg-white rounded-[30px] border border-white p-6 sm:p-9 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center"><i data-lucide="user-round-plus" class="w-6 h-6"></i></div><h2 id="auth-title" class="font-display text-3xl font-extrabold mt-4">Create your account</h2><p id="auth-copy" class="text-sm text-[#887c73] mt-2">Your next favourite conversation is one step away.</p><form onsubmit="submitAuth(event)" class="space-y-3 mt-6"><div id="auth-name-wrap"><label class="text-xs font-bold">Your name<input id="auth-name" required placeholder="What should we call you?" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label></div><label class="block text-xs font-bold" id="auth-identity-label">Email address<input id="auth-identity" type="email" autocomplete="email" required placeholder="you@example.com" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><label class="block text-xs font-bold">Password<input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><button id="auth-submit" class="w-full rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create account</button></form><div class="text-right mt-2"><button type="button" id="forgot-password" onclick="sendPasswordReset()" class="text-[11px] font-bold text-[#d95850]">Forgot password?</button></div><p id="auth-note" class="text-[10px] text-[#9a8e84] mt-4 leading-relaxed">Use your email and password. Phone OTP can be added after an SMS provider is configured.</p></div></div>
       </div>
     </div>
   </section>
@@ -689,12 +690,100 @@
      * =========================================================================
      */
     const BACKEND_CONFIG = {
-      mode: 'local', // 'local' | 'supabase'
-      SUPABASE_URL: '', // e.g., 'https://xyzcompany.supabase.co'
-      SUPABASE_ANON_KEY: '', // public anon key
-      EDGE_FUNCTION_URL: '', // e.g., 'https://xyzcompany.supabase.co/functions/v1/adda-chat'
+      mode: 'supabase',
+      // Derived from your project ref: aupcybirlmwvhlvwtgfc
+      SUPABASE_URL: 'https://aupcybirlmwvhlvwtgfc.supabase.co',
+      // Paste the sb_publishable_... value from Project Settings -> API Keys.
+      // This is a public browser key; NEVER put an sb_secret_... or service_role key here.
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_qF6e-rsm1_xuYJM96-A36Q_LQk22v0X',
+      EDGE_FUNCTION_URL: 'https://aupcybirlmwvhlvwtgfc.supabase.co/functions/v1',
+      // Frontend PIN is demo-only and is not a secure admin control.
       ADMIN_PIN: '1234',
     };
+
+    let supabaseClient = null;
+    let currentAuthUser = null;
+    let supabaseAuthReady = false;
+
+    function isSupabaseConfigured() {
+      return !!(window.supabase && BACKEND_CONFIG.SUPABASE_URL &&
+        BACKEND_CONFIG.SUPABASE_PUBLISHABLE_KEY &&
+        BACKEND_CONFIG.SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_'));
+    }
+
+    function setAuthNote(message, isError=false) {
+      const note = document.getElementById('auth-note');
+      if (!note) return;
+      note.textContent = message;
+      note.classList.toggle('text-red-500', !!isError);
+      note.classList.toggle('text-[#9a8e84]', !isError);
+    }
+
+    async function loadRemoteProfile(user) {
+      if (!supabaseClient || !user) return;
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('display_name, age, area, bio, preferred_language')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (error) {
+        console.warn('Adda profile fetch:', error.message);
+        return;
+      }
+      if (data) {
+        state.user.name = data.display_name || state.user.name;
+        state.user.age = data.age || state.user.age;
+        state.user.area = data.area || state.user.area;
+        state.user.bio = data.bio || state.user.bio;
+        if (data.preferred_language) {
+          selectedLanguage = data.preferred_language;
+          state.language = selectedLanguage;
+          localStorage.setItem('adda_language', selectedLanguage);
+        }
+        saveState();
+      }
+    }
+
+    async function enterAuthenticatedApp(user) {
+      currentAuthUser = user || currentAuthUser;
+      if (!currentAuthUser) return;
+      localStorage.setItem('adda_onboarded', '1');
+      document.getElementById('onboarding').classList.add('hidden');
+      document.getElementById('language-switcher').classList.remove('hidden');
+      await loadRemoteProfile(currentAuthUser);
+      applyLanguage();
+      renderWorkspace();
+    }
+
+    async function initSupabaseAuth() {
+      if (!isSupabaseConfigured()) {
+        console.warn('Adda Supabase is not configured. Add your sb_publishable_ key to BACKEND_CONFIG.');
+        return;
+      }
+      try {
+        supabaseClient = window.supabase.createClient(
+          BACKEND_CONFIG.SUPABASE_URL,
+          BACKEND_CONFIG.SUPABASE_PUBLISHABLE_KEY,
+          { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+        );
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        supabaseAuthReady = true;
+        if (data.session?.user) {
+          await enterAuthenticatedApp(data.session.user);
+        }
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+          currentAuthUser = session?.user || null;
+          if (event === 'SIGNED_IN' && session?.user) {
+            // Defer follow-up Supabase calls outside the auth callback.
+            setTimeout(() => enterAuthenticatedApp(session.user), 0);
+          }
+        });
+      } catch (err) {
+        console.error('Adda Supabase initialization failed:', err);
+        toast('Could not connect to Adda backend. Check your Supabase URL and publishable key.');
+      }
+    }
 
     const STORAGE_KEY = 'adda_full_app_v2';
 
@@ -1687,6 +1776,7 @@
       ws.innerHTML = `
         <div class="max-w-xl mx-auto p-4 lg:p-8 space-y-4 animate-in">
           <h2 class="font-display font-extrabold text-2xl">Profile &amp; Settings</h2>
+          ${currentAuthUser ? `<div class="bg-white dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-4 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-[10px] uppercase tracking-wider text-muted font-bold">Signed in as</p><p class="text-sm font-semibold truncate">${esc(currentAuthUser.email || '')}</p></div><button onclick="signOutOfAdda()" class="shrink-0 px-3 py-2 rounded-xl border border-line text-xs font-bold">Sign out</button></div>` : `<div class="bg-[#fff5f2] rounded-2xl border border-[#f6ddd7] p-4 flex items-center justify-between gap-3"><div><p class="text-sm font-bold">Guest mode</p><p class="text-[11px] text-muted">Create an account to save your profile across devices.</p></div><button onclick="document.getElementById('onboarding').classList.remove('hidden');showAuth('signup')" class="shrink-0 px-3 py-2 rounded-xl bg-coral text-white text-xs font-bold">Create account</button></div>`}
           <form onsubmit="saveProfile(event)" class="bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 space-y-3">
             <div class="grid grid-cols-3 gap-2">
               <div class="col-span-2">
@@ -1726,13 +1816,24 @@
       `;
     }
 
-    function saveProfile(e) {
+    async function saveProfile(e) {
       e.preventDefault();
       state.user.name = document.getElementById('p-name').value.trim() || 'You';
       state.user.age = parseInt(document.getElementById('p-age').value, 10) || 22;
       state.user.area = document.getElementById('p-area').value.trim() || 'Dhanmondi';
       state.user.bio = document.getElementById('p-bio').value.trim();
       saveState();
+      if (supabaseClient && currentAuthUser) {
+        const { error } = await supabaseClient.from('profiles').update({
+          display_name: state.user.name,
+          age: state.user.age,
+          area: state.user.area,
+          bio: state.user.bio,
+          preferred_language: selectedLanguage,
+          updated_at: new Date().toISOString()
+        }).eq('id', currentAuthUser.id);
+        if (error) { console.error(error); toast('Saved locally, but cloud profile update failed: ' + error.message); return; }
+      }
       toast('Profile updated');
     }
 
@@ -2019,8 +2120,93 @@
       document.getElementById('auth-name-wrap').classList.toggle('hidden',!signup);
       document.getElementById('auth-name').required=signup;
       document.getElementById('auth-submit').textContent=signup?(bn?'অ্যাকাউন্ট তৈরি করুন':'Create account'):(bn?'লগ ইন':'Log in');
+      const forgot=document.getElementById('forgot-password');
+      if(forgot){forgot.classList.toggle('hidden',signup);forgot.textContent=bn?'পাসওয়ার্ড ভুলে গেছেন?':'Forgot password?';}
+      const label=document.getElementById('auth-identity-label');
+      if(label) label.firstChild.textContent=bn?'ইমেইল ঠিকানা':'Email address';
+      const note=document.getElementById('auth-note');
+      if(note) setAuthNote(bn?'ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।':'Use your email and password to continue.');
     }
-    function submitAuth(e){ e.preventDefault(); toast(selectedLanguage==='bn'?'নিরাপদ লগইন চালু করতে অথেনটিকেশন ব্যাকএন্ড সংযুক্ত করতে হবে।':'Connect the secure authentication backend to activate sign-in.'); }
+    async function submitAuth(e) {
+      e.preventDefault();
+      if (!isSupabaseConfigured() || !supabaseClient) {
+        setAuthNote('Backend is not configured yet. Add your sb_publishable_ key in BACKEND_CONFIG and reload.', true);
+        return;
+      }
+      const email = document.getElementById('auth-identity').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const displayName = document.getElementById('auth-name').value.trim();
+      const submit = document.getElementById('auth-submit');
+      const originalLabel = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = selectedLanguage === 'bn' ? 'অপেক্ষা করুন…' : 'Please wait…';
+      setAuthNote(selectedLanguage === 'bn' ? 'নিরাপদভাবে সংযোগ করা হচ্ছে…' : 'Connecting securely…');
+      try {
+        if (authMode === 'signup') {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                display_name: displayName,
+                preferred_language: selectedLanguage
+              }
+            }
+          });
+          if (error) throw error;
+          if (data.session?.user) {
+            await enterAuthenticatedApp(data.session.user);
+            toast(selectedLanguage === 'bn' ? 'Adda-তে স্বাগতম!' : 'Welcome to Adda!');
+          } else {
+            setAuthNote(selectedLanguage === 'bn'
+              ? 'আপনার ইমেইলে পাঠানো verification link খুলে অ্যাকাউন্ট নিশ্চিত করুন।'
+              : 'Check your email for the verification link, then return here to log in.');
+            toast(selectedLanguage === 'bn' ? 'ইমেইল যাচাই করুন' : 'Please verify your email');
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await enterAuthenticatedApp(data.user);
+          toast(selectedLanguage === 'bn' ? 'আবার স্বাগতম!' : 'Welcome back!');
+        }
+      } catch (err) {
+        console.error('Adda auth error:', err);
+        const message = err?.message || 'Authentication failed. Please try again.';
+        setAuthNote(message, true);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = originalLabel;
+      }
+    }
+
+    async function sendPasswordReset() {
+      if (!supabaseClient) {
+        setAuthNote('Backend is not configured yet. Add your publishable key first.', true);
+        return;
+      }
+      const email = document.getElementById('auth-identity').value.trim().toLowerCase();
+      if (!email) {
+        setAuthNote('Enter your email address first, then choose Forgot password.', true);
+        return;
+      }
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.href.split('#')[0]
+      });
+      if (error) setAuthNote(error.message, true);
+      else setAuthNote('If an account exists for this email, a password reset link has been sent.');
+    }
+
+    async function signOutOfAdda() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) { toast(error.message); return; }
+      currentAuthUser = null;
+      document.getElementById('onboarding').classList.remove('hidden');
+      document.getElementById('onboarding-welcome').classList.remove('hidden');
+      document.getElementById('onboarding-auth').classList.add('hidden');
+      document.getElementById('language-switcher').classList.add('hidden');
+      toast(selectedLanguage === 'bn' ? 'আপনি লগ আউট করেছেন' : 'You have signed out');
+    }
     function enterAsGuest(){
       localStorage.setItem('adda_onboarded','1');
       document.getElementById('onboarding').classList.add('hidden');document.getElementById('language-switcher').classList.remove('hidden');
@@ -2037,6 +2223,9 @@
     }
     const originalRenderWorkspace = renderWorkspace;
     renderWorkspace = function(){ originalRenderWorkspace(); applyLanguage(); };
+
+    // Initialize Supabase Auth before the first-run UI boot.
+    initSupabaseAuth();
 
     // Boot: language selection is the first screen on a fresh install.
     syncChrome();
