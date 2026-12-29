@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF7F4" />
   <meta name="description" content="Adda is a Bangladesh-first dating and social discovery experience. Meet people, start conversations and find your kind of adda." />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Adda — Meet someone. Start an adda.</title>
+  <title>Adda — Meet. Connect. Belong.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,7 +161,7 @@
     .kbd-hint { border-radius:7px; }
     #toast { max-width:calc(100vw - 32px); white-space:normal; text-align:center; }
     #match-modal > div, #super-modal > div, #filters-modal > div,
-    #checkout-modal > div, #admin-pin-modal > div, #ad-modal > div {
+    #checkout-modal > div, #admin-pin-modal > div {
       box-shadow:0 28px 90px rgba(20,14,10,.25);
     }
     .no-scrollbar { overscroll-behavior:contain; }
@@ -348,18 +348,13 @@
     #workspace .bg-cream { background:#faf6f2; }
 
     /* Modal system. */
-    #match-modal,#super-modal,#filters-modal,#checkout-modal,#admin-pin-modal,#ad-modal {
+    #match-modal,#super-modal,#filters-modal,#checkout-modal,#admin-pin-modal {
       backdrop-filter:blur(9px); background:rgba(28,20,17,.48);
     }
     #match-modal > div,#super-modal > div,#filters-modal > div,
-    #checkout-modal > div,#admin-pin-modal > div,#ad-modal > div {
+    #checkout-modal > div,#admin-pin-modal > div {
       border:1px solid rgba(255,255,255,.75); border-radius:27px;
       box-shadow:0 32px 100px rgba(24,15,11,.30);
-    }
-    #prototype-notice {
-      background:rgba(36,29,26,.88); border:1px solid rgba(255,255,255,.12);
-      box-shadow:0 8px 28px rgba(25,16,12,.2);
-      letter-spacing:0;
     }
 
     /* Mobile layout: larger touch targets, calmer spacing, edge-to-edge content. */
@@ -376,18 +371,44 @@
       #workspace .swipe-card + .mt-4 button:nth-child(2),
       #workspace .swipe-card + .mt-4 button:nth-child(4) { width:55px;height:55px; }
       #workspace .grid.grid-cols-2.md\\:grid-cols-3.lg\\:grid-cols-4 { gap:10px; }
-      #prototype-notice { bottom:78px; font-size:9px; }
     }
     @media (prefers-reduced-motion:reduce) {
       #workspace * { transition:none!important; }
     }
 
+
+    /* Onboarding, language and page-transition system */
+    #onboarding { background:radial-gradient(ellipse at 80% 10%,rgba(228,95,85,.10),transparent 35%),#f7f3ef; }
+    .language-choice { min-height:150px; }
+    .language-choice:focus-visible { outline:3px solid rgba(228,95,85,.35);outline-offset:3px; }
+    #workspace > .animate-in { animation:addaPageIn .34s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes addaPageIn { from{opacity:0;transform:translateY(12px) scale(.995)} to{opacity:1;transform:translateY(0) scale(1)} }
+    #language-switcher button { backdrop-filter:blur(12px); }
+    @media(max-width:1023px){#language-switcher{top:72px;right:12px}}
+    #workspace { padding-top:54px; }
+    @media(max-width:1023px){#workspace{padding-top:48px}}
+    @media(prefers-reduced-motion:reduce){#workspace > .animate-in{animation:none}}
+
   </style>
 </head>
 <body class="bg-cream text-ink dark:bg-[#141210] dark:text-[#F4EFEA]">
-  <div id="prototype-notice" role="status" class="fixed bottom-[76px] sm:bottom-4 left-1/2 -translate-x-1/2 z-[45] px-3.5 py-2 rounded-full bg-[#211b19]/90 text-white text-[10px] sm:text-[11px] font-semibold shadow-xl backdrop-blur whitespace-nowrap pointer-events-none">
-    Preview mode · Sample profiles and payments · No real users yet
-  </div>
+
+  <!-- First-run language and welcome journey -->
+  <section id="onboarding" class="fixed inset-0 z-[80] overflow-y-auto bg-[#f7f3ef] text-[#241d1a]" aria-label="Welcome to Adda">
+    <div class="min-h-[100dvh] relative flex items-center justify-center px-5 py-10">
+      <div class="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#f4c7bd]/40 blur-3xl"></div><div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-[#f2dfc7]/60 blur-3xl"></div>
+      <div class="relative w-full max-w-5xl">
+        <div class="flex items-center justify-between mb-10"><div class="flex items-center gap-2"><div class="w-10 h-10 rounded-2xl bg-[#e45f55] text-white grid place-items-center shadow-lg shadow-[#e45f55]/20"><i data-lucide="message-circle-heart" class="w-5 h-5"></i></div><span class="font-display text-2xl font-extrabold tracking-tight text-[#d95850]">Adda</span></div><span class="text-[10px] uppercase tracking-[.2em] text-[#a09287] font-extrabold">MEET • CONNECT • BELONG</span></div>
+        <div id="onboarding-language" class="animate-in grid lg:grid-cols-[1.1fr_.9fr] gap-8 lg:gap-16 items-center">
+          <div><span class="inline-flex items-center gap-2 rounded-full bg-white border border-[#eee5dd] px-3 py-1.5 text-[10px] font-extrabold tracking-widest text-[#d45c52]"><span class="w-1.5 h-1.5 rounded-full bg-[#e45f55]"></span> A NEW WAY TO MEET</span><h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.04] tracking-[-.06em] mt-5">Every great connection starts with an <span class="text-[#e45f55]">adda.</span></h1><p class="text-sm sm:text-base text-[#887c73] leading-relaxed mt-5 max-w-md">A little conversation can turn into something wonderful. First, choose the language you feel most at home in.</p><div class="mt-8 flex items-center gap-3 text-xs text-[#887c73]"><span class="flex -space-x-2"><span class="w-8 h-8 rounded-full bg-[#f2c9bd] border-2 border-[#f7f3ef]"></span><span class="w-8 h-8 rounded-full bg-[#d6e3dc] border-2 border-[#f7f3ef]"></span><span class="w-8 h-8 rounded-full bg-[#e9d9b9] border-2 border-[#f7f3ef]"></span></span><span>Made for conversations that feel like you.</span></div></div>
+          <div class="bg-white/90 backdrop-blur rounded-[30px] border border-white p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center mb-5"><i data-lucide="languages" class="w-6 h-6"></i></div><p class="text-[10px] uppercase tracking-[.18em] text-[#a09287] font-extrabold">STEP 01 / LANGUAGE</p><h2 class="font-display text-2xl font-extrabold mt-2">Choose your language</h2><p class="text-xs text-[#887c73] mt-1">ভাষা বেছে নিন</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6"><button onclick="chooseLanguage('en')" class="language-choice group text-left rounded-2xl border-2 border-[#e45f55] bg-[#fff5f2] p-4 hover:-translate-y-0.5 transition"><span class="text-2xl">🇬🇧</span><span class="block font-extrabold mt-2">English</span><span class="block text-[11px] text-[#887c73] mt-0.5">Continue in English</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850]"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> SELECTED</span></button><button onclick="chooseLanguage('bn')" class="language-choice group text-left rounded-2xl border-2 border-[#eee5dd] bg-white p-4 hover:-translate-y-0.5 hover:border-[#e45f55] transition"><span class="text-2xl">🇧🇩</span><span class="block font-extrabold mt-2">বাংলা</span><span class="block text-[11px] text-[#887c73] mt-0.5">বাংলায় চালিয়ে যান</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850] opacity-0"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> নির্বাচিত</span></button></div><button onclick="continueFromLanguage()" class="w-full mt-5 rounded-2xl bg-[#e45f55] hover:bg-[#c94e47] text-white py-3.5 text-sm font-extrabold shadow-lg shadow-[#e45f55]/20">Continue <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button><p class="text-[10px] text-center text-[#a09287] mt-4">You can change this anytime in settings.</p></div>
+        </div>
+        <div id="onboarding-welcome" class="hidden animate-in grid lg:grid-cols-2 gap-10 items-center"><div><span class="text-[10px] tracking-[.2em] uppercase font-extrabold text-[#d95850]">YOUR NEXT CHAPTER STARTS HERE</span><h1 id="welcome-title" class="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-.06em] mt-4">Meet someone. Start an adda.</h1><p id="welcome-copy" class="text-[#887c73] leading-relaxed mt-5 max-w-md">Discover people nearby, find shared interests and make room for real conversations.</p><div class="flex flex-wrap gap-2 mt-7"><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">♡ Meaningful matches</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">✦ Shared interests</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">☕ Local adda</span></div></div><div class="bg-white rounded-[30px] p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)] border border-white"><div class="rounded-[24px] bg-gradient-to-br from-[#f6c7bb] via-[#f4dfd0] to-[#d7e6dd] p-6 min-h-56 flex flex-col justify-between"><div class="flex justify-between"><span class="bg-white/70 rounded-full px-3 py-1 text-[10px] font-extrabold">ADDA</span><i data-lucide="heart" class="w-6 h-6 text-[#d95850]"></i></div><div><p class="font-display text-3xl font-extrabold tracking-tight">A good hello<br/>can go places.</p><p class="text-xs mt-2 text-[#6d554c]">ঢাকা থেকে, আপনার গল্পের শুরু।</p></div></div><button onclick="showAuth('signup')" id="welcome-signup" class="w-full mt-5 rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create your account</button><button onclick="showAuth('login')" id="welcome-login" class="w-full mt-2 rounded-2xl border border-[#eee5dd] py-3.5 font-bold text-sm">I already have an account</button><button onclick="enterAsGuest()" id="welcome-guest" class="w-full mt-3 text-xs font-bold text-[#887c73] hover:text-[#d95850]">Explore first</button><button onclick="backToLanguage()" class="mt-4 text-[11px] text-[#a09287] font-semibold">← Change language</button></div></div>
+        <div id="onboarding-auth" class="hidden animate-in max-w-xl mx-auto"><button onclick="backToWelcome()" class="text-xs font-bold text-[#887c73] mb-5">← Back</button><div class="bg-white rounded-[30px] border border-white p-6 sm:p-9 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center"><i data-lucide="user-round-plus" class="w-6 h-6"></i></div><h2 id="auth-title" class="font-display text-3xl font-extrabold mt-4">Create your account</h2><p id="auth-copy" class="text-sm text-[#887c73] mt-2">Your next favourite conversation is one step away.</p><form onsubmit="submitAuth(event)" class="space-y-3 mt-6"><div id="auth-name-wrap"><label class="text-xs font-bold">Your name<input id="auth-name" required placeholder="What should we call you?" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label></div><label class="block text-xs font-bold">Phone number or email<input id="auth-identity" required placeholder="01XXXXXXXXX or email address" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><label class="block text-xs font-bold">Password<input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><button id="auth-submit" class="w-full rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create account</button></form><p id="auth-note" class="text-[10px] text-[#9a8e84] mt-4 leading-relaxed">Account authentication will be connected to the secure backend before launch. This screen is the designed sign-in flow.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <div id="language-switcher" class="hidden fixed z-[35] top-3 right-3 sm:top-4 sm:right-5"><button onclick="toggleLanguage()" class="flex items-center gap-1.5 rounded-full bg-white/95 border border-[#eee5dd] shadow-lg px-3 py-2 text-[11px] font-extrabold text-[#574b44]"><i data-lucide="languages" class="w-3.5 h-3.5"></i><span id="language-switcher-label">বাংলা</span></button></div>
 
   <!-- ==================== ROOT RESPONSIVE APP SHELL ==================== -->
   <div id="app" class="flex h-[100dvh] w-full overflow-hidden relative">
@@ -414,10 +435,7 @@
           <button onclick="openFiltersModal()" title="Discovery Filters" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] text-muted hover:text-ink flex items-center justify-center transition">
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           </button>
-          <button onclick="openAdminGate()" title="Admin Monitor (PIN: 1234)" class="relative w-8 h-8 rounded-full hover:bg-coralSoft text-muted hover:text-coral flex items-center justify-center transition">
-            <i data-lucide="shield" class="w-4 h-4"></i>
-            <span id="desktop-admin-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-coral ring-2 ring-paper"></span>
-          </button>
+
         </div>
       </div>
 
@@ -428,7 +446,7 @@
           <span class="flex items-center gap-1 font-medium"><i data-lucide="star" class="w-3.5 h-3.5 text-sky-500"></i> <b id="desktop-super-left">1</b></span>
           <span class="flex items-center gap-1 font-medium"><i data-lucide="zap" class="w-3.5 h-3.5 text-violet-500"></i> <b id="desktop-boost-left">0</b></span>
         </div>
-        <button onclick="openAdModal('likes')" class="text-coral font-semibold hover:underline">+5 Free</button>
+        
       </div>
 
       <!-- Sidebar Navigation Tabs -->
@@ -470,9 +488,7 @@
           </div>
           <span class="font-display font-extrabold text-coral text-sm">Adda</span>
         </div>
-        <button onclick="navigate('admin')" class="hover:text-coral font-medium flex items-center gap-1">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin
-        </button>
+
       </div>
     </aside>
 
@@ -499,10 +515,7 @@
           <button onclick="openFiltersModal()" class="w-8 h-8 rounded-full border border-line dark:border-[#302B26] bg-paper dark:bg-[#1D1A17] flex items-center justify-center text-muted">
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           </button>
-          <button onclick="openAdminGate()" class="relative w-8 h-8 rounded-full border border-line dark:border-[#302B26] bg-paper dark:bg-[#1D1A17] flex items-center justify-center text-muted hover:text-coral">
-            <i data-lucide="shield" class="w-4 h-4"></i>
-            <span id="mobile-admin-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-coral ring-2 ring-paper"></span>
-          </button>
+
         </div>
       </header>
 
@@ -615,55 +628,31 @@
     </div>
   </div>
 
-  <!-- Rewarded 15s Video Ad Simulator Modal -->
-  <div id="ad-modal" class="hidden fixed inset-0 bg-ink/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#1B1815] text-white rounded-3xl border border-white/10 p-6 text-center shadow-2xl animate-pop">
-      <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold uppercase tracking-wider mb-3">Rewarded Ad Simulator</span>
-      <div class="w-full aspect-video rounded-2xl bg-gradient-to-br from-coral/80 to-amber-500/80 flex flex-col items-center justify-center p-4 mb-4">
-        <i data-lucide="play-circle" class="w-12 h-12 text-white mb-2"></i>
-        <p class="font-display font-bold text-lg">Adda Sponsor Video</p>
-        <p id="ad-reward-label" class="text-xs text-white/90">Watch to earn +5 Free Likes</p>
+  <!-- Adda checkout surface: provider hand-off is connected during backend integration -->
+  <div id="checkout-modal" class="hidden fixed inset-0 bg-[#211b19]/55 backdrop-blur-lg z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-white rounded-[28px] border border-[#eee5dd] p-5 sm:p-7 shadow-2xl animate-pop text-[#241d1a]">
+      <div class="flex items-start justify-between gap-3 mb-6">
+        <div><p class="text-[10px] uppercase tracking-[.18em] text-[#a09287] font-extrabold mb-1">ADDA CHECKOUT</p><h3 id="checkout-title" class="font-display font-extrabold text-2xl">Adda Plus</h3><p id="checkout-price" class="text-sm font-bold text-[#d95b52] mt-1">৳149 / month</p></div>
+        <button onclick="closeCheckoutModal()" aria-label="Close checkout" class="w-10 h-10 rounded-full bg-[#faf6f2] hover:bg-[#fff0ed] flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden mb-2">
-        <div id="ad-progress-bar" class="h-full bg-coral transition-all duration-300" style="width:0%"></div>
+      <div class="rounded-2xl bg-[#faf6f2] border border-[#eee5dd] p-4 mb-5">
+        <div class="flex items-center justify-between text-xs text-[#887c73]"><span>Order summary</span><span>Bangladesh</span></div>
+        <div class="flex items-center justify-between mt-2"><span id="checkout-summary-title" class="font-bold text-sm">Adda Plus membership</span><strong id="checkout-summary-price" class="text-lg">৳149</strong></div>
+        <p class="text-[11px] text-[#887c73] mt-1">No hidden fees. Review the final amount with your payment provider.</p>
       </div>
-      <p id="ad-timer-text" class="text-xs text-white/70 mb-4">Reward unlocks in 15s...</p>
-      <div class="flex gap-2">
-        <button onclick="cancelAdModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold hover:bg-white/20">Close</button>
-        <button id="ad-claim-btn" disabled onclick="claimAdReward()" class="flex-1 py-2.5 rounded-xl bg-coral disabled:opacity-40 text-xs font-bold">Claim Reward</button>
+      <p class="text-xs font-extrabold mb-3">Choose how you want to pay</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+        <button onclick="selectPayMethod('bKash')" data-pm="bKash" class="pm-btn rounded-2xl border-2 border-[#e2136e] bg-[#fff1f6] p-3 text-[#c91362] font-extrabold text-sm">bKash</button>
+        <button onclick="selectPayMethod('Nagad')" data-pm="Nagad" class="pm-btn rounded-2xl border border-[#eee5dd] p-3 text-[#d77a0c] font-extrabold text-sm">Nagad</button>
+        <button onclick="selectPayMethod('Rocket')" data-pm="Rocket" class="pm-btn rounded-2xl border border-[#eee5dd] p-3 text-[#81318b] font-extrabold text-sm">Rocket</button>
+        <button onclick="selectPayMethod('Card')" data-pm="Card" class="pm-btn rounded-2xl border border-[#eee5dd] p-3 text-[#241d1a] font-extrabold text-sm">Card</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Mock bKash / Nagad / Rocket / Card Checkout Modal -->
-  <div id="checkout-modal" class="hidden fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 shadow-2xl animate-pop">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 id="checkout-title" class="font-display font-bold text-lg">Adda Plus</h3>
-          <p id="checkout-price" class="text-xs font-bold text-coral">৳149 / month</p>
-        </div>
-        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+      <div class="space-y-3">
+        <label class="block text-xs font-bold">Mobile number or billing email<input id="checkout-phone" type="text" placeholder="01XXXXXXXXX or you@example.com" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-white border border-[#e9dfd7] text-sm focus:border-[#e45f55]" /></label>
+        <button type="button" onclick="beginPayment()" class="w-full py-3.5 rounded-2xl bg-[#e45f55] hover:bg-[#c94e47] text-white text-sm font-extrabold shadow-lg shadow-[#e45f55]/20">Continue securely <i data-lucide="arrow-up-right" class="inline w-4 h-4 ml-1"></i></button>
+        <p id="payment-status" class="hidden text-xs text-center font-semibold text-[#a45a25]"></p>
+        <p class="text-[10px] text-center text-[#9a8e84] leading-relaxed">Payment provider connection is required to process a real transaction. No payment will be collected from this screen yet.</p>
       </div>
-
-      <p class="text-[11px] font-semibold text-muted mb-2">Select Payment Method (Demo Mock):</p>
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <button onclick="selectPayMethod('bKash')" data-pm="bKash" class="pm-btn py-2.5 px-3 rounded-xl border-2 border-bkash bg-bkash/5 text-bkash font-bold text-xs">bKash</button>
-        <button onclick="selectPayMethod('Nagad')" data-pm="Nagad" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-nagad font-bold text-xs">Nagad</button>
-        <button onclick="selectPayMethod('Rocket')" data-pm="Rocket" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-rocket font-bold text-xs">Rocket</button>
-        <button onclick="selectPayMethod('Card')" data-pm="Card" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-ink dark:text-white font-bold text-xs">Card</button>
-      </div>
-
-      <form onsubmit="completeMockPayment(event)" class="space-y-3">
-        <input id="checkout-phone" type="text" required placeholder="017XXXXXXXX (Demo number)"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] text-sm focus:outline-none focus:border-coral" />
-        <button type="submit" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white text-sm font-bold shadow-sm transition">
-          Confirm Mock Payment
-        </button>
-      </form>
-      <p class="text-[10px] text-muted text-center mt-2.5">Simulated checkout for MVP testing — no real money charged.</p>
     </div>
   </div>
 
@@ -924,6 +913,7 @@
       return {
         view: 'discover', // discover | likes | chats | hangouts | store | profile | admin | chat_thread
         darkMode: false,
+        language: 'en',
         user: {
           name: 'You',
           age: 22,
@@ -977,9 +967,9 @@
     }
 
     let state = loadState();
+    let selectedLanguage = localStorage.getItem('adda_language') || 'en';
+    let authMode = 'signup';
     let typingTimers = {};
-    let adInterval = null;
-    let adRewardType = 'likes';
     let checkoutItem = null;
     let selectedPayMethod = 'bKash';
     let superTargetId = null;
@@ -1066,8 +1056,10 @@
       document.getElementById('desktop-super-left').textContent = state.quotas.superLeft;
       document.getElementById('desktop-boost-left').textContent = state.quotas.boostLeft;
 
-      document.getElementById('desktop-admin-dot').classList.toggle('hidden', !anyManual);
-      document.getElementById('mobile-admin-dot').classList.toggle('hidden', !anyManual);
+      const desktopAdminDot = document.getElementById('desktop-admin-dot');
+      const mobileAdminDot = document.getElementById('mobile-admin-dot');
+      if (desktopAdminDot) desktopAdminDot.classList.toggle('hidden', !anyManual);
+      if (mobileAdminDot) mobileAdminDot.classList.toggle('hidden', !anyManual);
 
       document.getElementById('side-likes-count').textContent = state.likedBy.length;
       document.getElementById('mob-likes-badge').textContent = state.likedBy.length;
@@ -1313,7 +1305,8 @@
     function handleSwipe(dir, personaId) {
       if (dir === 'right' && state.user.plan === 'free') {
         if (state.quotas.likesLeft <= 0) {
-          openAdModal('likes');
+          navigate('store');
+          toast('You have used today’s free likes. Explore an upgrade to keep connecting.');
           return;
         }
         state.quotas.likesLeft--;
@@ -1662,74 +1655,27 @@
 
     /**
      * =========================================================================
-     * VIEW 5: FREEMIUM STORE (Bangladesh bKash / Nagad / Rocket / Ads)
+     * VIEW 5: FREEMIUM STORE (Bangladesh payment options)
      * =========================================================================
      */
     function openStoreModal() { navigate('store'); }
 
     function renderStore(ws) {
       ws.innerHTML = `
-        <div class="max-w-4xl mx-auto p-4 lg:p-8 space-y-6 animate-in">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="font-display font-extrabold text-2xl">Adda Upgrades &amp; Store</h2>
-              <p class="text-xs text-muted">Bangladesh-friendly pricing with bKash, Nagad, Rocket &amp; Card</p>
-            </div>
-            <button onclick="openAdModal('likes')" class="px-4 py-2.5 rounded-2xl bg-coralSoft text-coral font-bold text-xs flex items-center gap-1.5 border border-coral/30">
-              <i data-lucide="play-circle" class="w-4 h-4"></i> Watch 15s Ad → +5 Likes
-            </button>
-          </div>
-
-          <!-- Subscriptions -->
+        <div class="max-w-5xl mx-auto p-4 lg:p-8 space-y-7 animate-in">
+          <div class="rounded-[28px] bg-[#241d1a] text-white p-6 sm:p-8 relative overflow-hidden"><div class="absolute -right-12 -top-20 w-64 h-64 rounded-full bg-[#e45f55]/20 blur-2xl"></div><div class="relative max-w-2xl"><span class="text-[10px] uppercase tracking-[.2em] font-extrabold text-[#f2a69d]">MAKE YOUR ADDA COUNT</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">More ways to connect.<br/><span class="text-[#f28b80]">Your way.</span></h2><p class="text-sm text-white/65 mt-3 max-w-lg">Choose thoughtful extras when you need them. The core Adda experience stays free, with no ads.</p></div></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-paper dark:bg-[#1D1A17] rounded-3xl border-2 border-coral p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-coralSoft text-coral text-[10px] font-bold">MOST POPULAR</span>
-                <span class="font-display font-extrabold text-xl">৳149<span class="text-xs text-muted font-normal">/mo</span></span>
-              </div>
-              <h3 class="font-display font-extrabold text-xl">Adda Plus</h3>
-              <ul class="space-y-2 text-xs text-ink/85 dark:text-[#DFD8D0]">
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Unlimited Likes every day</li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Unlimited Rewind (undo passes)</li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Zero banner or popup ads</li>
-              </ul>
-              <button onclick="openCheckoutModal('Adda Plus', '৳149 / month', 'plus')" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white font-bold text-sm transition">Upgrade to Plus</button>
-            </div>
-
-            <div class="bg-paper dark:bg-[#1D1A17] rounded-3xl border-2 border-gold p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">BEST VALUE</span>
-                <span class="font-display font-extrabold text-xl">৳299<span class="text-xs text-muted font-normal">/mo</span></span>
-              </div>
-              <h3 class="font-display font-extrabold text-xl">Adda Gold</h3>
-              <ul class="space-y-2 text-xs text-ink/85 dark:text-[#DFD8D0]">
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Everything in Adda Plus</li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> <b>See Who Liked You</b> unlocked</li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> 5 Super Knocks/day + 1 Free Boost/mo</li>
-              </ul>
-              <button onclick="openCheckoutModal('Adda Gold', '৳299 / month', 'gold')" class="w-full py-3 rounded-2xl bg-gold hover:opacity-90 text-white font-bold text-sm transition">Upgrade to Gold</button>
-            </div>
+            <div class="bg-white rounded-[24px] border-2 border-[#e45f55] p-6 shadow-sm relative overflow-hidden"><span class="inline-flex rounded-full bg-[#fff0ed] text-[#d95850] px-3 py-1 text-[10px] font-extrabold">POPULAR</span><div class="flex items-start justify-between mt-4"><div><h3 class="font-display text-2xl font-extrabold">Adda Plus</h3><p class="text-xs text-[#887c73] mt-1">For people who love meeting people.</p></div><div class="text-right"><b class="text-2xl">৳149</b><span class="block text-[10px] text-[#887c73]">per month</span></div></div><ul class="space-y-3 text-xs mt-6"><li>✓ Unlimited likes</li><li>✓ Rewind your last pass</li><li>✓ See more profile details</li><li>✓ Priority customer support</li><li>✓ Extra profile customisation</li></ul><button onclick="openCheckoutModal('Adda Plus','৳149 / month','plus')" class="w-full mt-6 py-3 rounded-2xl bg-[#e45f55] text-white font-extrabold text-sm">Get Adda Plus</button></div>
+            <div class="bg-[#241d1a] text-white rounded-[24px] border-2 border-[#d7ad5d] p-6 shadow-sm"><span class="inline-flex rounded-full bg-[#d7ad5d]/15 text-[#f2cd86] px-3 py-1 text-[10px] font-extrabold">THE FULL EXPERIENCE</span><div class="flex items-start justify-between mt-4"><div><h3 class="font-display text-2xl font-extrabold">Adda Gold</h3><p class="text-xs text-white/55 mt-1">Make every introduction count.</p></div><div class="text-right"><b class="text-2xl">৳299</b><span class="block text-[10px] text-white/55">per month</span></div></div><ul class="space-y-3 text-xs text-white/85 mt-6"><li>✓ Everything in Plus</li><li>✓ See who liked you</li><li>✓ Advanced discovery filters</li><li>✓ Monthly profile spotlight</li><li>✓ Exclusive profile accents</li></ul><button onclick="openCheckoutModal('Adda Gold','৳299 / month','gold')" class="w-full mt-6 py-3 rounded-2xl bg-[#d7ad5d] text-[#241d1a] font-extrabold text-sm">Get Adda Gold</button></div>
           </div>
-
-          <!-- One-time Packs -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-4 flex items-center justify-between">
-              <div>
-                <h4 class="font-display font-bold text-sm flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-violet-500"></i> 1 Profile Boost</h4>
-                <p class="text-[11px] text-muted">Top of Dhaka feed for 30 min</p>
-              </div>
-              <button onclick="openCheckoutModal('1 Profile Boost', '৳49 one-time', 'boost')" class="px-4 py-2 rounded-xl bg-violet-500 text-white text-xs font-bold">৳49</button>
-            </div>
-            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-4 flex items-center justify-between">
-              <div>
-                <h4 class="font-display font-bold text-sm flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 text-sky-500"></i> 5 Super Knocks</h4>
-                <p class="text-[11px] text-muted">Stand out with direct openers</p>
-              </div>
-              <button onclick="openCheckoutModal('5 Super Knocks', '৳79 one-time', 'super')" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold">৳79</button>
-            </div>
-          </div>
-        </div>
-      `;
+          <div><div class="flex items-end justify-between mb-3"><div><h3 class="font-display text-xl font-extrabold">One-time extras</h3><p class="text-xs text-[#887c73] mt-1">Buy only what you want. No subscription required.</p></div></div><div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl border border-[#eee5dd] p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-[#fff0ed] text-[#df655a] grid place-items-center"><i data-lucide="zap"></i></div><div class="flex-1"><b class="text-sm">Profile Spotlight</b><p class="text-[11px] text-[#887c73]">Featured in discovery for 30 minutes</p></div><button onclick="openCheckoutModal('Profile Spotlight','৳49 one-time','boost')" class="rounded-xl bg-[#fff0ed] text-[#d95850] px-3 py-2 text-xs font-extrabold">৳49</button></div>
+            <div class="bg-white rounded-2xl border border-[#eee5dd] p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-[#eef4ff] text-[#5476bd] grid place-items-center"><i data-lucide="star"></i></div><div class="flex-1"><b class="text-sm">Super Knock Pack</b><p class="text-[11px] text-[#887c73]">Send a standout note with your like</p></div><button onclick="openCheckoutModal('5 Super Knocks','৳79 one-time','super')" class="rounded-xl bg-[#eef4ff] text-[#5476bd] px-3 py-2 text-xs font-extrabold">৳79</button></div>
+            <div class="bg-white rounded-2xl border border-[#eee5dd] p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-[#edf7f0] text-[#3b8c60] grid place-items-center"><i data-lucide="eye-off"></i></div><div class="flex-1"><b class="text-sm">Incognito Day Pass</b><p class="text-[11px] text-[#887c73]">Browse without appearing in discovery</p></div><button onclick="openCheckoutModal('Incognito Day Pass','৳39 one-time','incognito')" class="rounded-xl bg-[#edf7f0] text-[#3b8c60] px-3 py-2 text-xs font-extrabold">৳39</button></div>
+            <div class="bg-white rounded-2xl border border-[#eee5dd] p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-[#f4effb] text-[#865db2] grid place-items-center"><i data-lucide="plane"></i></div><div class="flex-1"><b class="text-sm">Explore Anywhere</b><p class="text-[11px] text-[#887c73]">Discover people in another city</p></div><button onclick="openCheckoutModal('Explore Anywhere','৳59 one-time','travel')" class="rounded-xl bg-[#f4effb] text-[#865db2] px-3 py-2 text-xs font-extrabold">৳59</button></div>
+          </div></div>
+          <div class="rounded-2xl bg-white border border-[#eee5dd] p-4 flex items-start gap-3"><i data-lucide="shield-check" class="w-5 h-5 text-[#3b8c60] shrink-0 mt-0.5"></i><div><b class="text-xs">Transparent payments</b><p class="text-[11px] text-[#887c73] mt-1">Prices are shown in Bangladeshi taka. bKash, Nagad, Rocket and card checkout are designed into the flow; merchant gateway integration is the next backend step.</p></div></div>
+        </div>`;
     }
 
     /**
@@ -1972,66 +1918,34 @@
       toast('Filters applied');
     }
 
-    function openAdModal(type) {
-      adRewardType = type;
-      document.getElementById('ad-reward-label').textContent = type === 'likes' ? 'Watch to earn +5 Free Likes' : 'Watch to earn 1 Boost';
-      document.getElementById('ad-claim-btn').disabled = true;
-      document.getElementById('ad-progress-bar').style.width = '0%';
-      document.getElementById('ad-modal').classList.remove('hidden');
-      let sec = 15;
-      document.getElementById('ad-timer-text').textContent = `Reward unlocks in ${sec}s...`;
-      clearInterval(adInterval);
-      adInterval = setInterval(() => {
-        sec--;
-        document.getElementById('ad-progress-bar').style.width = `${((15 - sec) / 15) * 100}%`;
-        if (sec <= 0) {
-          clearInterval(adInterval);
-          document.getElementById('ad-timer-text').textContent = 'Ready to claim!';
-          document.getElementById('ad-claim-btn').disabled = false;
-        } else {
-          document.getElementById('ad-timer-text').textContent = `Reward unlocks in ${sec}s...`;
-        }
-      }, 1000);
-    }
-    function cancelAdModal() { clearInterval(adInterval); document.getElementById('ad-modal').classList.add('hidden'); }
-    function claimAdReward() {
-      clearInterval(adInterval);
-      document.getElementById('ad-modal').classList.add('hidden');
-      if (adRewardType === 'likes') {
-        state.quotas.likesLeft += 5;
-        toast('+5 Free Likes added!');
-      } else {
-        state.quotas.boostLeft += 1;
-        toast('1 Boost added!');
-      }
-      saveState();
-    }
-
     function openCheckoutModal(title, price, key) {
       checkoutItem = { title, price, key };
       document.getElementById('checkout-title').textContent = title;
       document.getElementById('checkout-price').textContent = price;
+      document.getElementById('checkout-summary-title').textContent = title;
+      document.getElementById('checkout-summary-price').textContent = price.split(' ')[0];
+      document.getElementById('checkout-phone').value = '';
+      document.getElementById('payment-status').classList.add('hidden');
+      selectPayMethod('bKash');
       document.getElementById('checkout-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     }
     function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
     function selectPayMethod(m) {
       selectedPayMethod = m;
       document.querySelectorAll('.pm-btn').forEach(b => {
-        b.classList.toggle('border-2', b.dataset.pm === m);
-        b.classList.toggle('bg-coralSoft/40', b.dataset.pm === m);
+        const active = b.dataset.pm === m;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-[#e45f55]', active);
+        b.classList.toggle('border-2', active);
+        b.classList.toggle('border-[#e45f55]', active);
       });
     }
-    function completeMockPayment(e) {
-      e.preventDefault();
-      if (!checkoutItem) return;
-      if (checkoutItem.key === 'plus') state.user.plan = 'plus';
-      else if (checkoutItem.key === 'gold') { state.user.plan = 'gold'; state.quotas.superLeft += 5; state.quotas.boostLeft += 1; }
-      else if (checkoutItem.key === 'boost') state.quotas.boostLeft += 1;
-      else if (checkoutItem.key === 'super') state.quotas.superLeft += 5;
-      closeCheckoutModal();
-      saveState();
-      renderWorkspace();
-      toast(`${checkoutItem.title} unlocked via ${selectedPayMethod}!`);
+    function beginPayment() {
+      const status = document.getElementById('payment-status');
+      const identity = document.getElementById('checkout-phone').value.trim();
+      status.textContent = identity ? `Selected ${selectedPayMethod}. Connect the ${selectedPayMethod} merchant gateway to enable secure payment.` : 'Enter your mobile number or billing email to continue.';
+      status.classList.remove('hidden');
     }
 
     // Desktop Keyboard Shortcuts
@@ -2051,14 +1965,13 @@
     // Close the topmost demo modal with Escape.
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      const modalIds = ['match-modal','super-modal','filters-modal','ad-modal','checkout-modal','admin-pin-modal'];
+      const modalIds = ['match-modal','super-modal','filters-modal','checkout-modal','admin-pin-modal'];
       for (const id of modalIds) {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
           if (id === 'match-modal') closeMatchModal();
           else if (id === 'super-modal') closeSuperModal();
           else if (id === 'filters-modal') closeFiltersModal();
-          else if (id === 'ad-modal') cancelAdModal();
           else if (id === 'checkout-modal') closeCheckoutModal();
           else closeAdminGate();
           break;
@@ -2066,9 +1979,78 @@
       }
     });
 
-    // Boot
+    // First-run onboarding and bilingual interface.
+    const UI_TEXT = {
+      en: {},
+      bn: {
+        'Discover':'আবিষ্কার','Likes':'লাইক','Hangouts':'আড্ডা','Store':'স্টোর','Messages':'মেসেজ','Matches':'ম্যাচ','Profile & Settings':'প্রোফাইল ও সেটিংস','Save Profile':'প্রোফাইল সংরক্ষণ','Apply Filters':'ফিল্টার প্রয়োগ','Adda Upgrades & Store':'Adda আপগ্রেড ও স্টোর','One-time extras':'এককালীন সুবিধা','Popular':'জনপ্রিয়','Get Adda Plus':'Adda Plus নিন','Get Adda Gold':'Adda Gold নিন','Unlimited Likes every day':'প্রতিদিন আনলিমিটেড লাইক','Unlimited Rewind (undo passes)':'শেষ পাস ফিরিয়ে আনার সুবিধা','See Who Liked You':'কে লাইক দিয়েছে দেখুন','Advanced discovery filters':'উন্নত সার্চ ফিল্টার','Profile Spotlight':'প্রোফাইল স্পটলাইট','Super Knock Pack':'সুপার নক প্যাক','Incognito Day Pass':'ইনকগনিটো ডে পাস','Explore Anywhere':'অন্য শহরে খুঁজুন','Choose your language':'আপনার ভাষা বেছে নিন','Continue':'চালিয়ে যান','Create your account':'অ্যাকাউন্ট তৈরি করুন','I already have an account':'আগে থেকেই অ্যাকাউন্ট আছে','Explore first':'আগে ঘুরে দেখুন','Your name':'আপনার নাম','Phone number or email':'ফোন নম্বর অথবা ইমেইল','Password':'পাসওয়ার্ড','Dark Mode Theme':'ডার্ক মোড','Name':'নাম','Age':'বয়স','Dhaka Area':'ঢাকার এলাকা','Bio':'নিজের সম্পর্কে','Meet someone. Start an adda.':'কারও সাথে পরিচিত হন, আড্ডা শুরু করুন।','More ways to connect.':'যোগাযোগের আরও উপায়।','Profile':'প্রোফাইল','Filters':'ফিল্টার','Apply':'প্রয়োগ করুন','Cancel':'বাতিল','Send':'পাঠান','Type a message...':'মেসেজ লিখুন...','Your profile':'আপনার প্রোফাইল','No matches yet':'এখনও কোনো ম্যাচ নেই','Start a conversation':'কথোপকথন শুরু করুন','Discover people':'মানুষ খুঁজুন','See all':'সব দেখুন','Settings':'সেটিংস','Save changes':'পরিবর্তন সংরক্ষণ','Choose how you want to pay':'পেমেন্টের মাধ্যম বেছে নিন','One-time extras':'এককালীন সুবিধা','Make every introduction count.':'প্রতিটি পরিচয়কে অর্থবহ করুন।','For people who love meeting people.':'যারা নতুন মানুষের সাথে পরিচিত হতে ভালোবাসেন।','Buy only what you want. No subscription required.':'যা দরকার শুধু সেটাই নিন, সাবস্ক্রিপশন লাগবে না।'
+      }
+    };
+    function chooseLanguage(lang) {
+      selectedLanguage = lang;
+      document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+      document.querySelectorAll('.language-choice').forEach((b,i)=>{
+        const active = (lang==='en' && i===0)||(lang==='bn'&&i===1);
+        b.classList.toggle('border-[#e45f55]',active); b.classList.toggle('bg-[#fff5f2]',active);
+        b.classList.toggle('border-[#eee5dd]',!active); b.classList.toggle('bg-white',!active);
+        const check=b.querySelector('.language-check'); if(check) check.classList.toggle('opacity-0',!active);
+      });
+    }
+    function continueFromLanguage() {
+      localStorage.setItem('adda_language',selectedLanguage);
+      state.language=selectedLanguage; saveState();
+      document.getElementById('onboarding-language').classList.add('hidden');
+      document.getElementById('onboarding-welcome').classList.remove('hidden');
+      translateOnboarding();
+    }
+    function backToLanguage(){ document.getElementById('onboarding-welcome').classList.add('hidden');document.getElementById('onboarding-auth').classList.add('hidden');document.getElementById('onboarding-language').classList.remove('hidden'); }
+    function backToWelcome(){ document.getElementById('onboarding-auth').classList.add('hidden');document.getElementById('onboarding-welcome').classList.remove('hidden'); }
+    function translateOnboarding(){
+      const bn=selectedLanguage==='bn';
+      const ids={ 'welcome-title':bn?'কারও সাথে পরিচিত হন। আড্ডা শুরু করুন।':'Meet someone. Start an adda.', 'welcome-copy':bn?'কাছের মানুষের সাথে পরিচিত হন, মিল খুঁজে নিন এবং সুন্দর কথোপকথন শুরু করুন।':'Discover people nearby, find shared interests and make room for real conversations.', 'welcome-signup':bn?'অ্যাকাউন্ট তৈরি করুন':'Create your account', 'welcome-login':bn?'আগে থেকেই অ্যাকাউন্ট আছে':'I already have an account', 'welcome-guest':bn?'আগে ঘুরে দেখুন':'Explore first'};
+      Object.entries(ids).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
+      const sw=document.getElementById('language-switcher-label'); if(sw)sw.textContent=bn?'English':'বাংলা';
+    }
+    function showAuth(mode){
+      authMode=mode; document.getElementById('onboarding-welcome').classList.add('hidden');document.getElementById('onboarding-auth').classList.remove('hidden');
+      const bn=selectedLanguage==='bn'; const signup=mode==='signup';
+      document.getElementById('auth-title').textContent=signup?(bn?'অ্যাকাউন্ট তৈরি করুন':'Create your account'):(bn?'আবার স্বাগতম':'Welcome back');
+      document.getElementById('auth-copy').textContent=signup?(bn?'আপনার পরের সুন্দর কথোপকথনটি শুরু হোক।':'Your next favourite conversation is one step away.'):(bn?'আপনার Adda-তে আবার ফিরে আসুন।':'Sign in to pick up where your conversations left off.');
+      document.getElementById('auth-name-wrap').classList.toggle('hidden',!signup);
+      document.getElementById('auth-name').required=signup;
+      document.getElementById('auth-submit').textContent=signup?(bn?'অ্যাকাউন্ট তৈরি করুন':'Create account'):(bn?'লগ ইন':'Log in');
+    }
+    function submitAuth(e){ e.preventDefault(); toast(selectedLanguage==='bn'?'নিরাপদ লগইন চালু করতে অথেনটিকেশন ব্যাকএন্ড সংযুক্ত করতে হবে।':'Connect the secure authentication backend to activate sign-in.'); }
+    function enterAsGuest(){
+      localStorage.setItem('adda_onboarded','1');
+      document.getElementById('onboarding').classList.add('hidden');document.getElementById('language-switcher').classList.remove('hidden');
+      state.language=selectedLanguage;saveState();applyLanguage();renderWorkspace();
+    }
+    function toggleLanguage(){ selectedLanguage=selectedLanguage==='en'?'bn':'en';state.language=selectedLanguage;localStorage.setItem('adda_language',selectedLanguage);saveState();translateOnboarding();applyLanguage();renderWorkspace(); }
+    function applyLanguage(){
+      document.documentElement.lang=selectedLanguage==='bn'?'bn':'en';
+      const dict=UI_TEXT[selectedLanguage]||{}; if(!Object.keys(dict).length)return;
+      const root=document.getElementById('app'); if(!root)return;
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(n=>{const raw=n.nodeValue;const key=raw.trim();if(dict[key])n.nodeValue=raw.replace(key,dict[key]);});
+      const sw=document.getElementById('language-switcher-label');if(sw)sw.textContent=selectedLanguage==='bn'?'English':'বাংলা';
+    }
+    const originalRenderWorkspace = renderWorkspace;
+    renderWorkspace = function(){ originalRenderWorkspace(); applyLanguage(); };
+
+    // Boot: language selection is the first screen on a fresh install.
     syncChrome();
-    renderWorkspace();
+    chooseLanguage(selectedLanguage);
+    const hasOnboarded = localStorage.getItem('adda_onboarded') === '1';
+    if (hasOnboarded) {
+      document.getElementById('onboarding').classList.add('hidden');
+      document.getElementById('language-switcher').classList.remove('hidden');
+      applyLanguage(); renderWorkspace();
+    } else {
+      document.getElementById('onboarding').classList.remove('hidden');
+      document.getElementById('language-switcher').classList.add('hidden');
+    }
+
   </script>
 </body>
 </html>
