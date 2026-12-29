@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="theme-color" content="#FAF7F4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Adda — Dhaka Companion &amp; Dating</title>
+  <title>Adda — Dhaka Dating & AI Companion</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            cream: '#FAF7F2',
+            cream: '#FAF7F4',
             paper: '#FFFFFF',
             coral: '#E86A5A',
             coralDark: '#D45646',
@@ -25,6 +27,10 @@
             muted: '#736B63',
             line: '#EAE3D9',
             online: '#22C55E',
+            gold: '#D99B26',
+            bkash: '#E2136E',
+            nagad: '#F7941D',
+            rocket: '#8C3494',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -35,58 +41,36 @@
     }
   </script>
   <style>
-    /* Safe-area & native phone browser polish */
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #EFEAE1;
+      background-color: #FAF7F4;
       color: #1F1B18;
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-
-    /* Hide scrollbars cleanly while keeping scroll smooth */
+    html.dark body {
+      background-color: #141210;
+      color: #F4EFEA;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Phone shell: full edge-to-edge on mobile, crisp device frame on desktop */
-    .app-shell {
-      width: 100%;
-      height: 100dvh;
-      max-width: 100%;
-      background: #FAF7F2;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
-    @media (min-width: 520px) {
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 16px;
-        background: radial-gradient(circle at top, #F6F1E9 0%, #E7E0D5 100%);
-      }
-      .app-shell {
-        max-width: 412px;
-        height: min(850px, calc(100dvh - 32px));
-        border-radius: 38px;
-        box-shadow: 0 28px 65px -20px rgba(31, 27, 24, 0.25), 0 0 0 8px #1F1B18, 0 0 0 10px #D6CEC2;
-      }
-    }
-
     .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
     .safe-bottom { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
 
-    /* Subtle animations */
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-in { animation: fadeSlideUp 0.22s ease-out forwards; }
+    .animate-in { animation: fadeSlideUp 0.24s ease-out forwards; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86); }
+      65% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes typingBounce {
       0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
@@ -101,268 +85,427 @@
     }
     .typing-dot:nth-child(2) { animation-delay: 0.15s; }
     .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    .swipe-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .swipe-left { transform: translateX(-115%) rotate(-14deg) !important; opacity: 0; }
+    .swipe-right { transform: translateX(115%) rotate(14deg) !important; opacity: 0; }
+    .swipe-up { transform: translateY(-110%) scale(0.95) !important; opacity: 0; }
+
+    .kbd-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #EAE3D9;
+      background: #FFFFFF;
+      color: #736B63;
+      box-shadow: 0 1px 0 #EAE3D9;
+    }
+    html.dark .kbd-hint {
+      background: #24201C;
+      border-color: #3A342E;
+      color: #B8AEA4;
+      box-shadow: 0 1px 0 #3A342E;
+    }
   </style>
 </head>
-<body>
-  <div id="app" class="app-shell">
+<body class="bg-cream text-ink dark:bg-[#141210] dark:text-[#F4EFEA]">
 
-    <!-- ==================== HEADER ==================== -->
-    <header id="main-header" class="safe-top px-4 pb-3 bg-cream/95 backdrop-blur-md border-b border-line flex items-center justify-between shrink-0 z-20">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-coral text-white flex items-center justify-center shadow-sm shrink-0">
-          <!-- Speech heart logo -->
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3C6.48 3 2 6.94 2 11.8c0 2.4 1.1 4.58 2.9 6.18-.2 1.22-.86 2.52-1.74 3.4-.28.28-.08.76.32.74 1.72-.08 3.68-.66 5.04-1.56 1.08.3 2.26.44 3.48.44 5.52 0 10-3.94 10-8.8S17.52 3 12 3zm0 11.6s-3.5-2.16-3.5-4.38c0-1.18.92-2.02 1.98-2.02.66 0 1.22.34 1.52.84.3-.5.86-.84 1.52-.84 1.06 0 1.98.84 1.98 2.02 0 2.22-3.5 4.38-3.5 4.38z"/>
-          </svg>
-        </div>
-        <span class="font-display font-extrabold text-xl tracking-tight text-coral">Adda</span>
-        <span id="header-location" class="ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFE9DF] text-[11px] font-medium text-ink truncate max-w-[140px]">
-          <svg class="w-3 h-3 text-coral shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
-          </svg>
-          <span id="header-location-text" class="truncate">Dhanmondi, Dhaka</span>
-        </span>
-      </div>
+  <!-- ==================== ROOT RESPONSIVE APP SHELL ==================== -->
+  <div id="app" class="flex h-[100dvh] w-full overflow-hidden relative">
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Admin Monitor Trigger -->
-        <button id="btn-open-admin" onclick="openAdminGate()" title="Admin Monitor Mode"
-          class="relative w-9 h-9 rounded-full border border-line bg-paper hover:bg-coralSoft hover:border-coral/40 flex items-center justify-center text-muted hover:text-coral transition active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <span id="admin-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-coral ring-2 ring-paper"></span>
-        </button>
-        <!-- Quick Chat Shortcut -->
-        <button onclick="switchTab('chats')" class="relative w-9 h-9 rounded-full border border-line bg-paper hover:bg-[#F5EFE6] flex items-center justify-center text-ink transition active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-          <span id="header-unread-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center">0</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- ==================== MAIN SCROLL AREA ==================== -->
-    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar bg-cream relative">
-      <!-- Views rendered dynamically here -->
-    </main>
-
-    <!-- ==================== ACTIVE CHAT OVERLAY ==================== -->
-    <div id="chat-overlay" class="hidden absolute inset-0 bg-cream z-30 flex flex-col">
-      <!-- Chat Top Bar -->
-      <div class="safe-top px-3 pb-2.5 bg-paper border-b border-line flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="closeChat()" class="w-9 h-9 rounded-full hover:bg-cream flex items-center justify-center text-ink transition active:scale-95">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 18l-6-6 6-6"/>
-            </svg>
-          </button>
-          <div id="chat-header-avatar" class="w-10 h-10 rounded-full overflow-hidden border border-line shrink-0"></div>
+    <!-- ==================== DESKTOP LEFT SIDEBAR (>= 1024px) ==================== -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-[320px] shrink-0 h-full bg-paper dark:bg-[#1D1A17] border-r border-line dark:border-[#302B26] z-20">
+      <!-- User Profile Header -->
+      <div class="p-4 border-b border-line dark:border-[#302B26] flex items-center justify-between gap-2 bg-gradient-to-r from-coralSoft/70 to-paper dark:from-[#261E1B] dark:to-[#1D1A17]">
+        <button onclick="navigate('profile')" class="flex items-center gap-2.5 min-w-0 text-left group">
+          <div id="sidebar-user-avatar" class="w-10 h-10 rounded-full bg-coral text-white font-display font-bold flex items-center justify-center shadow-sm shrink-0">Y</div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <h3 id="chat-header-name" class="font-display font-bold text-sm text-ink truncate">Riya</h3>
-              <span id="chat-header-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-[#F3EFE9] text-muted border border-line">AI Buddy</span>
+              <span id="sidebar-user-name" class="font-display font-bold text-sm truncate group-hover:text-coral transition">You</span>
+              <span id="sidebar-plan-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-cream dark:bg-[#2C2621] border border-line dark:border-[#3E3730] text-muted">FREE</span>
             </div>
-            <p id="chat-header-status" class="text-[11px] text-online font-medium flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-online"></span> Active now
-            </p>
+            <p id="sidebar-user-area" class="text-[11px] text-muted truncate">Dhanmondi, Dhaka</p>
           </div>
+        </button>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="openStoreModal()" title="Adda Plus / Store" class="w-8 h-8 rounded-full bg-amber-50 dark:bg-amber-900/30 text-gold hover:bg-amber-100 flex items-center justify-center transition">
+            <i data-lucide="crown" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openFiltersModal()" title="Discovery Filters" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] text-muted hover:text-ink flex items-center justify-center transition">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openAdminGate()" title="Admin Monitor (PIN: 1234)" class="relative w-8 h-8 rounded-full hover:bg-coralSoft text-muted hover:text-coral flex items-center justify-center transition">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span id="desktop-admin-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-coral ring-2 ring-paper"></span>
+          </button>
         </div>
-        <button onclick="openAdminForCurrentChat()" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-line bg-cream text-muted hover:text-coral hover:border-coral/40 transition">
-          Monitor
-        </button>
       </div>
 
-      <!-- Messages List -->
-      <div id="chat-messages" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-4 space-y-2.5 bg-cream"></div>
-
-      <!-- Quick Prompt Chips -->
-      <div id="chat-quick-chips" class="px-3 py-1.5 bg-cream flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button onclick="sendQuickUserMsg('hi, kothay thako?')" class="shrink-0 px-3 py-1 rounded-full bg-paper border border-line text-[11px] text-ink hover:border-coral transition">kothay thako?</button>
-        <button onclick="sendQuickUserMsg('ki koro?')" class="shrink-0 px-3 py-1 rounded-full bg-paper border border-line text-[11px] text-ink hover:border-coral transition">ki koro?</button>
-        <button onclick="sendQuickUserMsg('khaiso?')" class="shrink-0 px-3 py-1 rounded-full bg-paper border border-line text-[11px] text-ink hover:border-coral transition">khaiso?</button>
-        <button onclick="sendQuickUserMsg('tomar hobby ki?')" class="shrink-0 px-3 py-1 rounded-full bg-paper border border-line text-[11px] text-ink hover:border-coral transition">hobby ki?</button>
-        <button onclick="sendQuickUserMsg('cha khaba?')" class="shrink-0 px-3 py-1 rounded-full bg-paper border border-line text-[11px] text-ink hover:border-coral transition">cha khaba? ☕</button>
+      <!-- Daily Quotas Mini Bar -->
+      <div class="px-4 py-2.5 bg-cream/70 dark:bg-[#191614] border-b border-line dark:border-[#302B26] flex items-center justify-between text-[11px]">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1 font-medium"><i data-lucide="heart" class="w-3.5 h-3.5 text-coral"></i> <b id="desktop-likes-left">15</b> likes</span>
+          <span class="flex items-center gap-1 font-medium"><i data-lucide="star" class="w-3.5 h-3.5 text-sky-500"></i> <b id="desktop-super-left">1</b></span>
+          <span class="flex items-center gap-1 font-medium"><i data-lucide="zap" class="w-3.5 h-3.5 text-violet-500"></i> <b id="desktop-boost-left">0</b></span>
+        </div>
+        <button onclick="openAdModal('likes')" class="text-coral font-semibold hover:underline">+5 Free</button>
       </div>
 
-      <!-- Chat Composer -->
-      <form onsubmit="handleChatSubmit(event)" class="safe-bottom px-3 pt-2 bg-paper border-t border-line flex items-center gap-2 shrink-0">
-        <input id="chat-input" type="text" autocomplete="off" placeholder="Write a message in Banglish..."
-          class="flex-1 px-4 py-2.5 rounded-full bg-cream border border-line text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-coral transition" />
-        <button type="submit" class="w-10 h-10 rounded-full bg-coral hover:bg-coralDark text-white flex items-center justify-center shadow-sm transition active:scale-95 shrink-0">
-          <svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
+      <!-- Sidebar Navigation Tabs -->
+      <div class="grid grid-cols-4 border-b border-line dark:border-[#302B26] px-2 pt-2 gap-1">
+        <button onclick="navigate('discover')" data-side-tab="discover" class="side-tab pb-2 text-[11px] font-semibold border-b-2 border-coral text-coral transition">Discover</button>
+        <button onclick="navigate('likes')" data-side-tab="likes" class="side-tab pb-2 text-[11px] font-medium border-b-2 border-transparent text-muted hover:text-ink transition relative">
+          Likes <span id="side-likes-count" class="ml-0.5 text-[9px] text-coral font-bold">4</span>
         </button>
+        <button onclick="navigate('hangouts')" data-side-tab="hangouts" class="side-tab pb-2 text-[11px] font-medium border-b-2 border-transparent text-muted hover:text-ink transition">Hangouts</button>
+        <button onclick="navigate('store')" data-side-tab="store" class="side-tab pb-2 text-[11px] font-medium border-b-2 border-transparent text-muted hover:text-ink transition">Store</button>
+      </div>
+
+      <!-- Sidebar Scroll Area: Matches Row + Conversation Threads -->
+      <div class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-4">
+        <!-- New Matches Row -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-muted">Matches</h3>
+            <span id="sidebar-matches-count" class="text-[10px] font-semibold text-coral">0</span>
+          </div>
+          <div id="sidebar-matches-row" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Conversations List -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-muted">Messages</h3>
+            <span id="sidebar-unread-pill" class="hidden px-1.5 py-0.5 rounded-full bg-coral text-white text-[9px] font-bold">0</span>
+          </div>
+          <div id="sidebar-threads-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar Brand Footer -->
+      <div class="p-3 border-t border-line dark:border-[#302B26] flex items-center justify-between text-[11px] text-muted">
+        <div class="flex items-center gap-1.5">
+          <div class="w-6 h-6 rounded-lg bg-coral text-white flex items-center justify-center">
+            <i data-lucide="message-circle-heart" class="w-3.5 h-3.5"></i>
+          </div>
+          <span class="font-display font-extrabold text-coral text-sm">Adda</span>
+        </div>
+        <button onclick="navigate('admin')" class="hover:text-coral font-medium flex items-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN WORKSPACE (Desktop & Mobile) ==================== -->
+    <div class="flex-1 flex flex-col h-full min-w-0 relative overflow-hidden">
+
+      <!-- MOBILE TOP HEADER (< 1024px) -->
+      <header id="mobile-header" class="lg:hidden safe-top px-4 pb-3 bg-cream/95 dark:bg-[#141210]/95 backdrop-blur-md border-b border-line dark:border-[#302B26] flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-coral text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+          </div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-coral">Adda</span>
+          <button onclick="openFiltersModal()" class="ml-0.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFE9DF] dark:bg-[#24201C] text-[11px] font-medium text-ink dark:text-[#F4EFEA] truncate max-w-[130px]">
+            <i data-lucide="map-pin" class="w-3 h-3 text-coral shrink-0"></i>
+            <span id="mobile-location-text" class="truncate">Dhanmondi</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openStoreModal()" class="w-8 h-8 rounded-full bg-amber-50 dark:bg-amber-900/30 text-gold flex items-center justify-center border border-amber-200/70 dark:border-amber-700/40">
+            <i data-lucide="crown" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openFiltersModal()" class="w-8 h-8 rounded-full border border-line dark:border-[#302B26] bg-paper dark:bg-[#1D1A17] flex items-center justify-center text-muted">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openAdminGate()" class="relative w-8 h-8 rounded-full border border-line dark:border-[#302B26] bg-paper dark:bg-[#1D1A17] flex items-center justify-center text-muted hover:text-coral">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span id="mobile-admin-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-coral ring-2 ring-paper"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN DYNAMIC WORKSPACE -->
+      <main id="workspace" class="flex-1 overflow-y-auto no-scrollbar relative bg-cream dark:bg-[#141210]"></main>
+
+      <!-- MOBILE BOTTOM TAB BAR (< 1024px) -->
+      <nav id="mobile-bottom-nav" class="lg:hidden safe-bottom bg-paper dark:bg-[#1D1A17] border-t border-line dark:border-[#302B26] px-1 pt-2 grid grid-cols-5 gap-0.5 shrink-0 z-20">
+        <button onclick="navigate('discover')" data-mob-tab="discover" class="mob-tab flex flex-col items-center gap-0.5 py-1 text-coral">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Discover</span>
+        </button>
+        <button onclick="navigate('likes')" data-mob-tab="likes" class="mob-tab relative flex flex-col items-center gap-0.5 py-1 text-muted">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span id="mob-likes-badge" class="absolute top-0.5 right-3.5 min-w-[14px] h-[14px] px-1 rounded-full bg-gold text-white text-[9px] font-bold flex items-center justify-center">4</span>
+          <span class="text-[10px] font-medium">Likes</span>
+        </button>
+        <button onclick="navigate('chats')" data-mob-tab="chats" class="mob-tab relative flex flex-col items-center gap-0.5 py-1 text-muted">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span id="mob-unread-badge" class="hidden absolute top-0.5 right-3.5 min-w-[14px] h-[14px] px-1 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">0</span>
+          <span class="text-[10px] font-medium">Chats</span>
+        </button>
+        <button onclick="navigate('hangouts')" data-mob-tab="hangouts" class="mob-tab flex flex-col items-center gap-0.5 py-1 text-muted">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">Hangouts</span>
+        </button>
+        <button onclick="navigate('profile')" data-mob-tab="profile" class="mob-tab flex flex-col items-center gap-0.5 py-1 text-muted">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL MODALS ==================== -->
+
+  <!-- Match Celebration Modal -->
+  <div id="match-modal" class="hidden fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-6 text-center shadow-2xl animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coralSoft text-coral text-xs font-bold mb-3">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> IT'S AN ADDA!
+      </div>
+      <div id="match-avatars" class="flex items-center justify-center -space-x-4 my-3"></div>
+      <h2 id="match-title" class="font-display font-extrabold text-2xl text-ink dark:text-white">You matched with Riya!</h2>
+      <p class="text-xs text-muted mt-1">Break the ice with a quick Banglish opener:</p>
+      <div id="match-icebreakers" class="mt-4 space-y-2"></div>
+      <button onclick="closeMatchModal()" class="mt-3 w-full py-2.5 text-xs font-semibold text-muted hover:text-ink transition">Keep Discovering</button>
+    </div>
+  </div>
+
+  <!-- Super Knock Opener Modal -->
+  <div id="super-modal" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 shadow-2xl animate-pop">
+      <div class="flex items-center gap-2 text-sky-500 font-display font-bold text-lg mb-1">
+        <i data-lucide="star" class="w-5 h-5 fill-sky-500"></i> Send a Super Knock
+      </div>
+      <p id="super-modal-sub" class="text-xs text-muted mb-3">Stand out with a direct first message!</p>
+      <form onsubmit="submitSuperKnock(event)" class="space-y-3">
+        <textarea id="super-input" rows="3" placeholder="e.g. cha khaba naki adda diba? ☕"
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] text-sm focus:outline-none focus:border-sky-500"></textarea>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeSuperModal()" class="flex-1 py-2.5 rounded-xl border border-line dark:border-[#302B26] text-xs font-semibold text-muted">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm">Send Knock</button>
+        </div>
       </form>
     </div>
-
-    <!-- ==================== ADMIN PIN MODAL ==================== -->
-    <div id="admin-pin-modal" class="hidden absolute inset-0 bg-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-5">
-      <div class="w-full max-w-[320px] bg-paper rounded-3xl border border-line shadow-xl p-6 animate-in">
-        <div class="w-12 h-12 rounded-2xl bg-coralSoft text-coral flex items-center justify-center mx-auto mb-3">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
-        <h3 class="font-display font-bold text-lg text-center text-ink">Admin Monitor</h3>
-        <p class="text-xs text-muted text-center mt-1 mb-4">Enter PIN to inspect chats &amp; take over manually.<br><span class="font-semibold text-coral">Demo PIN: 1234</span></p>
-        <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
-            class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-2.5 rounded-2xl bg-cream border border-line focus:outline-none focus:border-coral" />
-          <p id="admin-pin-error" class="hidden text-[11px] text-red-600 text-center font-medium">Wrong PIN. Try 1234</p>
-          <div class="flex gap-2">
-            <button type="button" onclick="closeAdminGate()" class="flex-1 py-2.5 rounded-xl border border-line text-sm font-medium text-muted hover:bg-cream transition">Cancel</button>
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-coral text-white text-sm font-semibold hover:bg-coralDark transition">Unlock</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- ==================== ADMIN MONITOR PANEL OVERLAY ==================== -->
-    <div id="admin-panel" class="hidden absolute inset-0 bg-cream z-40 flex flex-col">
-      <div class="safe-top px-4 pb-3 bg-ink text-white flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-coral flex items-center justify-center">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="font-display font-bold text-sm leading-tight">Admin Monitor</h2>
-            <p class="text-[10px] text-white/70">Live inspection &amp; manual takeover</p>
-          </div>
-        </div>
-        <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium transition">Done</button>
-      </div>
-
-      <!-- Admin Content Body -->
-      <div id="admin-body" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3"></div>
-    </div>
-
-    <!-- ==================== BOTTOM TAB BAR ==================== -->
-    <nav id="bottom-nav" class="safe-bottom bg-paper border-t border-line px-2 pt-2 grid grid-cols-4 gap-1 shrink-0 z-20">
-      <button onclick="switchTab('discover')" data-tab="discover" class="tab-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-coral transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="12" height="16" rx="2"/>
-          <path d="M15 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"/>
-        </svg>
-        <span class="text-[10px] font-semibold">Discover</span>
-      </button>
-      <button onclick="switchTab('chats')" data-tab="chats" class="tab-btn relative flex flex-col items-center gap-0.5 py-1 rounded-xl text-muted transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-        </svg>
-        <span id="nav-unread-dot" class="hidden absolute top-0.5 right-6 min-w-[14px] h-[14px] px-1 rounded-full bg-coral text-white text-[9px] font-bold flex items-center justify-center">0</span>
-        <span class="text-[10px] font-medium">Chats</span>
-      </button>
-      <button onclick="switchTab('hangouts')" data-tab="hangouts" class="tab-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-muted transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-        <span class="text-[10px] font-medium">Hangouts</span>
-      </button>
-      <button onclick="switchTab('profile')" data-tab="profile" class="tab-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-muted transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-        <span class="text-[10px] font-medium">Profile</span>
-      </button>
-    </nav>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="hidden absolute top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg z-50 whitespace-nowrap"></div>
   </div>
+
+  <!-- Discovery Filters Modal -->
+  <div id="filters-modal" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 shadow-2xl animate-pop space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Discovery Filters</h3>
+        <button onclick="closeFiltersModal()" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs font-semibold mb-1">
+          <span>Max Age</span><span id="filter-age-val" class="text-coral">28</span>
+        </div>
+        <input id="filter-age" type="range" min="18" max="40" value="28" oninput="document.getElementById('filter-age-val').textContent=this.value" class="w-full accent-[#E86A5A]" />
+      </div>
+      <div>
+        <div class="flex justify-between text-xs font-semibold mb-1">
+          <span>Max Distance (Dhaka)</span><span id="filter-dist-val" class="text-coral">15 km</span>
+        </div>
+        <input id="filter-dist" type="range" min="2" max="25" value="15" oninput="document.getElementById('filter-dist-val').textContent=this.value+' km'" class="w-full accent-[#E86A5A]" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1.5">Show Profiles</label>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="setFilterType('all')" data-ft="all" class="ft-btn py-2 rounded-xl border text-xs font-semibold">All</button>
+          <button type="button" onclick="setFilterType('ai')" data-ft="ai" class="ft-btn py-2 rounded-xl border text-xs font-semibold">AI Only</button>
+          <button type="button" onclick="setFilterType('real')" data-ft="real" class="ft-btn py-2 rounded-xl border text-xs font-semibold">Real Only</button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">Your Dhaka Neighborhood</label>
+        <select id="filter-area" class="w-full px-3 py-2.5 rounded-xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] text-xs font-medium">
+          <option>Dhanmondi</option>
+          <option>Banani</option>
+          <option>Gulshan</option>
+          <option>Uttara</option>
+          <option>Mohammadpur</option>
+          <option>Mirpur</option>
+        </select>
+      </div>
+      <button onclick="applyFilters()" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white text-sm font-bold shadow-sm transition">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- Rewarded 15s Video Ad Simulator Modal -->
+  <div id="ad-modal" class="hidden fixed inset-0 bg-ink/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#1B1815] text-white rounded-3xl border border-white/10 p-6 text-center shadow-2xl animate-pop">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold uppercase tracking-wider mb-3">Rewarded Ad Simulator</span>
+      <div class="w-full aspect-video rounded-2xl bg-gradient-to-br from-coral/80 to-amber-500/80 flex flex-col items-center justify-center p-4 mb-4">
+        <i data-lucide="play-circle" class="w-12 h-12 text-white mb-2"></i>
+        <p class="font-display font-bold text-lg">Adda Sponsor Video</p>
+        <p id="ad-reward-label" class="text-xs text-white/90">Watch to earn +5 Free Likes</p>
+      </div>
+      <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden mb-2">
+        <div id="ad-progress-bar" class="h-full bg-coral transition-all duration-300" style="width:0%"></div>
+      </div>
+      <p id="ad-timer-text" class="text-xs text-white/70 mb-4">Reward unlocks in 15s...</p>
+      <div class="flex gap-2">
+        <button onclick="cancelAdModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold hover:bg-white/20">Close</button>
+        <button id="ad-claim-btn" disabled onclick="claimAdReward()" class="flex-1 py-2.5 rounded-xl bg-coral disabled:opacity-40 text-xs font-bold">Claim Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mock bKash / Nagad / Rocket / Card Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 bg-ink/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 id="checkout-title" class="font-display font-bold text-lg">Adda Plus</h3>
+          <p id="checkout-price" class="text-xs font-bold text-coral">৳149 / month</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-[11px] font-semibold text-muted mb-2">Select Payment Method (Demo Mock):</p>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button onclick="selectPayMethod('bKash')" data-pm="bKash" class="pm-btn py-2.5 px-3 rounded-xl border-2 border-bkash bg-bkash/5 text-bkash font-bold text-xs">bKash</button>
+        <button onclick="selectPayMethod('Nagad')" data-pm="Nagad" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-nagad font-bold text-xs">Nagad</button>
+        <button onclick="selectPayMethod('Rocket')" data-pm="Rocket" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-rocket font-bold text-xs">Rocket</button>
+        <button onclick="selectPayMethod('Card')" data-pm="Card" class="pm-btn py-2.5 px-3 rounded-xl border border-line dark:border-[#302B26] text-ink dark:text-white font-bold text-xs">Card</button>
+      </div>
+
+      <form onsubmit="completeMockPayment(event)" class="space-y-3">
+        <input id="checkout-phone" type="text" required placeholder="017XXXXXXXX (Demo number)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] text-sm focus:outline-none focus:border-coral" />
+        <button type="submit" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white text-sm font-bold shadow-sm transition">
+          Confirm Mock Payment
+        </button>
+      </form>
+      <p class="text-[10px] text-muted text-center mt-2.5">Simulated checkout for MVP testing — no real money charged.</p>
+    </div>
+  </div>
+
+  <!-- Admin PIN Gate Modal -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[320px] bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-6 shadow-2xl animate-pop text-center">
+      <div class="w-12 h-12 rounded-2xl bg-coralSoft text-coral flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="shield" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg">Admin Monitor</h3>
+      <p class="text-xs text-muted mt-1 mb-4">Enter PIN to monitor chats, toggle AI Auto-Reply &amp; export logs.<br><b class="text-coral">PIN: 1234</b></p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+          class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-2.5 rounded-2xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] focus:outline-none focus:border-coral" />
+        <p id="admin-pin-error" class="hidden text-[11px] text-red-500 font-semibold">Incorrect PIN. Try 1234.</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminGate()" class="flex-1 py-2.5 rounded-xl border border-line dark:border-[#302B26] text-xs font-semibold text-muted">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-coral text-white text-xs font-bold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold shadow-xl z-[60] whitespace-nowrap"></div>
 
   <script>
     /**
      * =========================================================================
-     * SUPABASE + EDGE FUNCTION CONFIG (PLUG IN LATER FOR PRODUCTION)
+     * SUPABASE-READY BACKEND CONFIG
      * -------------------------------------------------------------------------
-     * Right now this app runs 100% locally using localStorage + the built-in
-     * Dhaka Banglish intent cache router below. When you're ready to connect
-     * your free Supabase backend on GitHub Pages, fill in these values.
+     * Swap `mode` to 'supabase' and fill in your credentials when ready.
+     * Keep any Gemini / Groq API keys strictly inside your Supabase Edge Function.
      * =========================================================================
      */
     const BACKEND_CONFIG = {
       mode: 'local', // 'local' | 'supabase'
-      supabaseUrl: '', // e.g. 'https://xxxx.supabase.co'
-      supabaseAnonKey: '', // public anon key (safe in frontend)
-      edgeFunctionName: 'adda-chat-router', // calls Gemini Flash-Lite safely
-      adminPin: '1234',
+      SUPABASE_URL: '', // e.g., 'https://xyzcompany.supabase.co'
+      SUPABASE_ANON_KEY: '', // public anon key
+      EDGE_FUNCTION_URL: '', // e.g., 'https://xyzcompany.supabase.co/functions/v1/adda-chat'
+      ADMIN_PIN: '1234',
     };
 
-    const STORAGE_KEY = 'adda_app_state_v1';
+    const STORAGE_KEY = 'adda_full_app_v2';
 
-    /**
-     * Clean SVG avatar generator so profiles look warm & illustrated
-     * with zero broken external image links.
-     */
-    function makeAvatarSVG(initials, bg1, bg2, accent) {
+    // Helper: clean illustrated SVG photo slide generator (zero broken links)
+    function makeSlide(title, subtitle, c1, c2, accent) {
       return `data:image/svg+xml;utf8,${encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
           <defs>
             <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${bg1}"/>
-              <stop offset="100%" stop-color="${bg2}"/>
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
             </linearGradient>
           </defs>
-          <rect width="400" height="320" fill="url(#g)"/>
-          <circle cx="330" cy="70" r="95" fill="${accent}" fill-opacity="0.18"/>
-          <circle cx="70" cy="260" r="110" fill="#ffffff" fill-opacity="0.22"/>
-          <circle cx="200" cy="142" r="56" fill="#ffffff" fill-opacity="0.88"/>
-          <path d="M110 310c0-54 40-88 90-88s90 34 90 88" fill="#ffffff" fill-opacity="0.88"/>
-          <text x="200" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" fill="${accent}">${initials}</text>
+          <rect width="600" height="720" fill="url(#g)"/>
+          <circle cx="500" cy="130" r="170" fill="${accent}" fill-opacity="0.16"/>
+          <circle cx="90" cy="560" r="200" fill="#ffffff" fill-opacity="0.24"/>
+          <circle cx="300" cy="285" r="98" fill="#ffffff" fill-opacity="0.9"/>
+          <path d="M135 585c0-92 74-148 165-148s165 56 165 148" fill="#ffffff" fill-opacity="0.9"/>
+          <text x="300" y="308" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="68" fill="${accent}">${title}</text>
+          <text x="300" y="650" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="24" fill="${accent}" fill-opacity="0.85">${subtitle}</text>
         </svg>`
       )}`;
     }
 
-    /**
-     * Starter Dhaka Personas
-     */
+    // 6 Rich Dhaka Personas
     const PERSONAS = [
       {
         id: 'riya',
         name: 'Riya',
         age: 21,
-        area: 'Dhanmondi, Dhaka',
-        distance: '2 km away',
-        campus: 'DU (Dhaka University)',
-        badge: 'AI Buddy',
-        status: 'Active',
-        bio: 'cha khabo ar adda dibo ☕ tell me your favorite song or let’s complain about Dhaka traffic.',
-        interests: ['Acoustic music', 'Photography', 'Tea lover', 'Late talks'],
-        tag: 'Campus Match',
-        photo: makeAvatarSVG('R', '#FCE8E3', '#F4C2B8', '#D45646'),
+        area: 'Dhanmondi',
+        distance: 2,
+        campus: 'Dhaka University (DU)',
+        badge: 'AI Companion',
+        status: 'Active now',
+        bio: 'cha khabo ar adda dibo ☕ tell me your favorite song or let’s complain about Dhaka traffic together.',
+        interests: ['Acoustic music', 'Photography', 'Tong er cha', 'Late talks'],
+        prompts: [
+          { q: 'My ideal Dhaka evening', a: 'TSC te cha, bridge e hawa, ar old Bangla rock playlist.' },
+          { q: 'Green flag I look for', a: 'Someone who texts back fast and knows good biriyani spots.' }
+        ],
+        photos: [
+          makeSlide('R', 'Dhanmondi • Tea Lover', '#FCE8E3', '#F4C2B8', '#D45646'),
+          makeSlide('☕', 'TSC Evening Adda', '#FDEEE5', '#F3D1B8', '#B85C2C'),
+          makeSlide('🎸', 'Acoustic Sessions', '#F7E7EC', '#E8C5D1', '#A64667'),
+        ],
         cache: {
-          where_from: ['dhaka tei, dhanmondi side. tumi?', 'ami dhanmondi e thaki, du er kache. tumi kothay?'],
-          what_doing: ['just cha khete khete phone chapchi lol', 'bed e shuye gaan shuntechi, bor lagche'],
-          hobbies: ['acoustic music, chobi tola ar rat e adda. tumar?'],
-          food: ['khaisi, but ekhon tong er cha khawar mood ☕ tumi khaiso?'],
+          where_from: ['dhanmondi tei, du er kache. tumi kothay?'],
+          what_doing: ['just cha khete khete phone chapchi lol, tumi?'],
+          hobbies: ['gaan shona, chobi tola ar rat e adda. tumar?'],
+          food: ['khaisi, but ekhon tong er cha khawar mood ☕ tumi?'],
         }
       },
       {
         id: 'nisha',
         name: 'Nisha',
         age: 22,
-        area: 'Banani, Dhaka',
-        distance: '6 km away',
-        campus: 'NSU (North South)',
-        badge: 'AI Buddy',
-        status: 'Active',
-        bio: 'assignment pending but still scrolling here 😭 looking for someone chill to talk about movies & coffee.',
+        area: 'Banani',
+        distance: 6,
+        campus: 'North South University (NSU)',
+        badge: 'AI Companion',
+        status: 'Active 5m ago',
+        bio: 'assignment pending but still scrolling here 😭 looking for someone chill to talk about K-dramas & iced coffee.',
         interests: ['Iced coffee', 'K-dramas', 'Banani cafes', 'Memes'],
-        tag: 'Now Online',
-        photo: makeAvatarSVG('N', '#E8F0F8', '#C6D8EC', '#3B6EA5'),
+        prompts: [
+          { q: 'Unpopular opinion', a: 'Iced americano tastes better than cold coffee fight me.' },
+          { q: 'Instant conversation starter', a: 'Send me your best meme or favorite Netflix show.' }
+        ],
+        photos: [
+          makeSlide('N', 'Banani • Iced Coffee', '#E8F0F8', '#C6D8EC', '#3B6EA5'),
+          makeSlide('🎬', 'K-Drama Binge Mode', '#E4ECFA', '#BDD0F0', '#2D5A9E'),
+          makeSlide('📚', 'NSU Library Break', '#EAF4F8', '#C5DFE9', '#2E728A'),
+        ],
         cache: {
           where_from: ['banani te thaki, nsu side. tumi koi?'],
-          what_doing: ['assignment er naam e Reels dekhtesi lol', 'coffee niye boshe achi, kichu korar nai'],
+          what_doing: ['assignment er naam e reels dekhtesi lol'],
           hobbies: ['k-drama, coffee hunting ar meme pathano haha'],
           food: ['halka pasta khaisi, tumi ki khela?'],
         }
@@ -371,15 +514,21 @@
         id: 'mahiya',
         name: 'Mahiya',
         age: 20,
-        area: 'Uttara, Dhaka',
-        distance: '11 km away',
-        campus: 'IUB / Media',
+        area: 'Uttara',
+        distance: 11,
+        campus: 'IUB • Media Studies',
         badge: 'Verified Real',
-        status: 'Active',
+        status: 'Active now',
         bio: 'evening walks at diya bari + old Bangla rock songs. no dry "hey" pls, give me a fun opener.',
-        interests: ['Art', 'Bangla rock', 'Long walks', 'Cats'],
-        tag: 'Nearby',
-        photo: makeAvatarSVG('M', '#ECE8F8', '#D3C9EC', '#6B4EAA'),
+        interests: ['Sketching', 'Bangla rock', 'Long walks', 'Cats'],
+        prompts: [
+          { q: 'My weekend ritual', a: 'Diya bari wind, headphones on, zero stress.' },
+          { q: 'Tell me about', a: 'Your pet or the last concert you went to.' }
+        ],
+        photos: [
+          makeSlide('M', 'Uttara • Diya Bari', '#ECE8F8', '#D3C9EC', '#6B4EAA'),
+          makeSlide('🎨', 'Late Night Sketching', '#F2E8F8', '#DFC8EE', '#8444AC'),
+        ],
         cache: {
           where_from: ['uttara sector 7 e thaki. tumi?'],
           what_doing: ['cat er sathe kheltechi ar gaan shuntechi'],
@@ -391,121 +540,150 @@
         id: 'anika',
         name: 'Anika',
         age: 23,
-        area: 'Gulshan, Dhaka',
-        distance: '8 km away',
+        area: 'Gulshan',
+        distance: 8,
         campus: 'Product Designer',
-        badge: 'AI Buddy',
-        status: 'Active',
+        badge: 'AI Companion',
+        status: 'Active 12m ago',
         bio: 'late night overthinker & playlist curator. tell me one song you never skip.',
         interests: ['Playlists', 'Books', 'Night drives', 'Design'],
-        tag: 'New',
-        photo: makeAvatarSVG('A', '#E6F4EC', '#C2E4D1', '#2B7A57'),
+        prompts: [
+          { q: 'Best gift for me', a: 'A curated Spotify playlist for rainy Dhaka nights.' },
+        ],
+        photos: [
+          makeSlide('A', 'Gulshan • Designer', '#E6F4EC', '#C2E4D1', '#2B7A57'),
+          makeSlide('🎧', 'Rainy Night Playlist', '#E1F5F0', '#BBE3D9', '#1F7A68'),
+        ],
         cache: {
           where_from: ['gulshan 2 side e thaki. tumi kothay?'],
           what_doing: ['design kaaj sesh kore ektu chill kortesi'],
           hobbies: ['playlist banano, boi pora ar late night drive'],
           food: ['ekhono khai nai, kichu order korbo vabtesi'],
         }
+      },
+      {
+        id: 'tashnuva',
+        name: 'Tashnuva',
+        age: 22,
+        area: 'Mohammadpur',
+        distance: 3,
+        campus: 'BRAC University',
+        badge: 'AI Companion',
+        status: 'Active now',
+        bio: 'foodie at heart — if you know the best kebab place in Mohammadpur, we are already friends.',
+        interests: ['Street food', 'Cricket', 'Travel', 'Sunset'],
+        prompts: [
+          { q: 'Way to my heart', a: 'Mustakim er chaap + cold drinks.' },
+        ],
+        photos: [
+          makeSlide('T', 'Mohammadpur • Foodie', '#FFF1E0', '#F5D6B3', '#C26A1B'),
+          makeSlide('🏏', 'Cricket & Cha', '#FDE9E0', '#F2C7B3', '#B84A24'),
+        ],
+        cache: {
+          where_from: ['mohammadpur town hall side e thaki, tumi?'],
+          what_doing: ['hunger lagche, kebab order dibo vabtesi lol'],
+          hobbies: ['food hunting, ghurte jawa ar cricket dekha'],
+          food: ['chaap ar naan khawano lagbe! tumi khaiso?'],
+        }
+      },
+      {
+        id: 'farhana',
+        name: 'Farhana',
+        age: 24,
+        area: 'Mirpur',
+        distance: 9,
+        campus: 'BUET / Architect',
+        badge: 'AI Companion',
+        status: 'Active 18m ago',
+        bio: 'metro rail made my life 10x better. looking for witty banter, deep midnight talks & book swaps.',
+        interests: ['Architecture', 'Books', 'Metro Rail', 'Cats'],
+        prompts: [
+          { q: 'I get overly excited about', a: 'Good coffee, rainy Fridays, and clean UI design.' },
+        ],
+        photos: [
+          makeSlide('F', 'Mirpur • Architect', '#EAEFF2', '#CFDADF', '#3A6073'),
+          makeSlide('📖', 'Book Club Vibes', '#F0EDE6', '#DCD6C8', '#6B5E4A'),
+        ],
+        cache: {
+          where_from: ['mirpur 10 e thaki, metro er kachei. tumi?'],
+          what_doing: ['studio er kaaj kortesilam, ektu break nilam'],
+          hobbies: ['boi pora, photography ar midnight talk'],
+          food: ['khaisi, but aro cha lagbe ☕ tumi?'],
+        }
       }
     ];
 
-    /**
-     * Global Banglish Intent Cache Router (Runs in <2ms on CPU / 0 AI tokens)
-     */
+    const HANGOUT_ROOMS = [
+      { id: 'dhanmondi', title: 'Dhanmondi Cha Stall', area: 'Dhanmondi', members: 18, tag: 'Popular', desc: 'Evening cha, traffic rants & casual adda.', messages: [{ sender: 'Riya', text: 'keu tong er cha khete jaba?' }] },
+      { id: 'tsc', title: 'TSC Late Night', area: 'DU Campus', members: 27, tag: 'Live', desc: 'Acoustic songs, midnight thoughts & campus stories.', messages: [{ sender: 'Nisha', text: 'ghum asche na kar kar?' }] },
+      { id: 'banani', title: 'Banani Coffee Club', area: 'Banani', members: 12, tag: 'Chill', desc: 'Cafe reviews, iced latte debates & remote work.', messages: [{ sender: 'Anika', text: 'best cold brew in banani? drop names' }] },
+      { id: 'mirpur', title: 'Mirpur Memes', area: 'Mirpur', members: 21, tag: 'Funny', desc: 'Metro rail jokes, cricket banter & memes.', messages: [{ sender: 'Farhana', text: 'metro te ajke bhir kemon?' }] },
+    ];
+
+    // Banglish Intent Cache Router
     const INTENT_RULES = [
-      {
-        intent: 'greeting',
-        regex: /\b(hi+|hey+|hello+|salam|assalamu|yo+)\b/i,
-        replies: ['hey! ki obostha?', 'hi, kemon acho?', 'heyy, ki khobor?']
-      },
-      {
-        intent: 'how_are_you',
-        regex: /(kemon acho|kemon aso|ki obostha|ki khobor|how are you|hru)/i,
-        replies: ['bhaloi, ektu bored lagche. tumi?', 'ekdom chill, tumar ki obostha?', 'cholche bhaloi, tumi kemon?']
-      },
-      {
-        intent: 'where_from',
-        regex: /(kothay thako|kothai thako|koi thako|where are you from|basha koi|location|from\?)/i,
-        personaKey: 'where_from',
-        replies: ['dhaka tei, tumi?', 'ei toh dhaka side e, tumi kothay?']
-      },
-      {
-        intent: 'what_doing',
-        regex: /(ki koro|ki korteso|ki korcho|what are you doing|wyd|ki kora hoy)/i,
-        personaKey: 'what_doing',
-        replies: ['kichu na, phone chapchi lol', 'just gaan shuntechi ar scroll kortesi']
-      },
-      {
-        intent: 'food',
-        regex: /(khaiso|khawa|khabar|lunch|dinner|breakfast|cha khaba|cha\b|eat)/i,
-        personaKey: 'food',
-        replies: ['khaisi lol, tumi khaiso?', 'tong er cha hoile ekhoni ready ☕ tumi khaiso?']
-      },
-      {
-        intent: 'hobbies',
-        regex: /(hobby|hobbies|poshondo|pochondo|ki valo lage|free time)/i,
-        personaKey: 'hobbies',
-        replies: ['gaan shona, series dekha ar adda deya haha tumar?']
-      },
-      {
-        intent: 'love_compliment',
-        regex: /(cute|sundor|shundor|pretty|bhalobashi|love you|crush)/i,
-        replies: ['haha dhonnyobad, tumi toh besh smooth 😄', 'aww thanks lol, kotha bhalo bolo tumi']
-      },
-      {
-        intent: 'complex_trivia',
-        regex: /(\d+\s*[\+\-\*\/]\s*\d+|capital of|who invented|quantum|code|python|math|translate)/i,
-        replies: ['idk tbh, ami ato kichu pari na lol', 'amar math khub weak haha onno kichu bolo', 'google kore dekho, ami sudhu adda dite pari 😅']
-      }
+      { intent: 'greeting', regex: /\b(hi+|hey+|hello+|salam|assalamu|yo+)\b/i, replies: ['hey! ki obostha?', 'hi, kemon acho?', 'heyy, ki khobor?'] },
+      { intent: 'how_are_you', regex: /(kemon acho|kemon aso|ki obostha|ki khobor|how are you|hru)/i, replies: ['bhaloi, ektu bored lagche. tumi?', 'ekdom chill, tumar ki obostha?'] },
+      { intent: 'where_from', regex: /(kothay thako|kothai thako|koi thako|where are you from|basha koi|location)/i, personaKey: 'where_from', replies: ['dhaka tei, tumi?'] },
+      { intent: 'what_doing', regex: /(ki koro|ki korteso|ki korcho|what are you doing|wyd)/i, personaKey: 'what_doing', replies: ['kichu na, phone chapchi lol'] },
+      { intent: 'food', regex: /(khaiso|khawa|khabar|lunch|dinner|cha khaba|cha\b|eat)/i, personaKey: 'food', replies: ['khaisi lol, tumi khaiso?', 'tong er cha hoile ready ☕'] },
+      { intent: 'hobbies', regex: /(hobby|hobbies|poshondo|pochondo|free time)/i, personaKey: 'hobbies', replies: ['gaan shona, series dekha ar adda haha tumar?'] },
+      { intent: 'study_work', regex: /(study|porashona|varsity|university|job|work|kaaj)/i, replies: ['ei toh varsity/kaaj er chap e achi haha tumar?'] },
+      { intent: 'joke', regex: /(joke|hashi|funny|bored)/i, replies: ['dhaka traffic e daraye jibon ta chinta kortesi — etai biggest joke 😂'] },
+      { intent: 'compliment', regex: /(cute|sundor|shundor|pretty|bhalobashi|love you)/i, replies: ['haha dhonnyobad, tumi toh besh smooth 😄'] },
     ];
 
     const FALLBACK_REPLIES = [
       'oh accha, tarpor ki?',
       'haha sotti naki?',
-      'fair point, ar ki khobor tumar?',
       'interesting lol, aro bolo',
       'dhaka te ei shob e chole haha, tumi ki koro?',
       'hmm bujhlam, ajke din kemon gelo?'
     ];
 
-    const HANGOUT_TOPICS = [
-      { id: 'h1', title: 'Late Night Cha & Overthinking', area: 'Dhanmondi / TSC', active: 14, tag: 'Open now', starter: 'hi everyone, keu jagso?' },
-      { id: 'h2', title: 'DU / NSU Campus Adda', area: 'Dhaka', active: 23, tag: 'Campus', starter: 'midterm er por ki plan?' },
-      { id: 'h3', title: 'Bangla Indie & Acoustic Recs', area: 'All Dhaka', active: 9, tag: 'Music', starter: 'ekta bhalo gaan suggest koro' },
-    ];
+    const ADMIN_CANNED = ['hey, kemon acho?', 'dhaka tei, ektu busy chilam lol', 'tong er cha khawar mood ☕', 'haha sotti? aro bolo', 'tumar din kemon gelo?'];
 
-    const ADMIN_CANNED_REPLIES = [
-      'hey, kemon acho?',
-      'dhaka tei, ektu busy chilam lol',
-      'tong er cha khawar mood hocche ☕',
-      'haha sotti? aro bolo',
-      'tumar ajker din kemon gelo?'
-    ];
-
-    /**
-     * =========================================================================
-     * APP STATE (Persisted in localStorage)
-     * =========================================================================
-     */
     function createInitialState() {
       const now = Date.now();
       return {
-        user: { name: 'You', area: 'Dhanmondi, Dhaka', bio: 'just here for good conversations & cha.' },
-        activeTab: 'discover',
-        discoverFilter: 'All',
+        view: 'discover', // discover | likes | chats | hangouts | store | profile | admin | chat_thread
+        darkMode: false,
+        user: {
+          name: 'You',
+          age: 22,
+          area: 'Dhanmondi',
+          bio: 'Looking for good conversations, tong er cha & late night adda.',
+          interests: ['Music', 'Tea', 'Travel'],
+          plan: 'free', // free | plus | gold
+        },
+        quotas: {
+          likesLeft: 15,
+          superLeft: 1,
+          boostLeft: 0,
+        },
+        filters: {
+          maxAge: 28,
+          maxDist: 15,
+          type: 'all', // all | ai | real
+        },
         discoverIndex: 0,
-        passedIds: [],
+        photoIndex: 0,
+        history: [], // for rewind
+        matches: ['riya'],
+        likedBy: ['nisha', 'tashnuva', 'farhana', 'anika'],
         activeChatId: null,
+        activeHangoutId: 'dhanmondi',
         adminSelectedChatId: null,
+        hangouts: JSON.parse(JSON.stringify(HANGOUT_ROOMS)),
         threads: {
           riya: {
             personaId: 'riya',
             aiAutoReply: true,
             unread: 1,
-            lastActive: now - 1000 * 60 * 3,
+            lastActive: now - 1000 * 60 * 4,
             stats: { cacheHits: 1, aiFallbacks: 0, manualReplies: 0 },
             messages: [
-              { id: 'm1', sender: 'persona', text: 'hey! cha khaba naki adda diba? ☕', ts: now - 1000 * 60 * 3, source: 'cache' }
+              { id: 'm1', sender: 'persona', text: 'hey! cha khaba naki adda diba? ☕', ts: now - 1000 * 60 * 4, source: 'cache', liked: false }
             ]
           }
         }
@@ -516,8 +694,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        return { ...createInitialState(), ...parsed };
+        return { ...createInitialState(), ...JSON.parse(raw) };
       } catch (e) {
         return createInitialState();
       }
@@ -525,14 +702,15 @@
 
     let state = loadState();
     let typingTimers = {};
+    let adInterval = null;
+    let adRewardType = 'likes';
+    let checkoutItem = null;
+    let selectedPayMethod = 'bKash';
+    let superTargetId = null;
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage full or unavailable');
-      }
-      updateBadges();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      syncChrome();
     }
 
     function getPersona(id) {
@@ -550,726 +728,1048 @@
           messages: []
         };
       }
+      if (!state.matches.includes(personaId)) state.matches.push(personaId);
       return state.threads[personaId];
     }
 
-    function formatTime(ts) {
-      if (!ts) return '';
-      const d = new Date(ts);
-      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 
-    function formatRelative(ts) {
-      const diff = Math.floor((Date.now() - ts) / 1000);
-      if (diff < 60) return 'just now';
-      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-      return `${Math.floor(diff / 86400)}d ago`;
+    function fmtTime(ts) {
+      return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    /**
-     * =========================================================================
-     * BANGLISH INTENT CACHE ROUTER
-     * =========================================================================
-     */
-    function routeBanglishReply(persona, userText) {
-      const clean = userText.trim().toLowerCase();
-      for (const rule of INTENT_RULES) {
-        if (rule.regex.test(clean)) {
-          let pool = rule.replies;
-          if (rule.personaKey && persona.cache && persona.cache[rule.personaKey]) {
-            pool = persona.cache[rule.personaKey];
-          }
-          const reply = pool[Math.floor(Math.random() * pool.length)];
-          return { text: reply, source: 'cache', intent: rule.intent };
+    function routeBanglishReply(persona, text) {
+      const clean = text.toLowerCase();
+      for (const r of INTENT_RULES) {
+        if (r.regex.test(clean)) {
+          const pool = (r.personaKey && persona.cache && persona.cache[r.personaKey]) ? persona.cache[r.personaKey] : r.replies;
+          return { text: pool[Math.floor(Math.random() * pool.length)], source: 'cache' };
         }
       }
-      const fallback = FALLBACK_REPLIES[Math.floor(Math.random() * FALLBACK_REPLIES.length)];
-      return { text: fallback, source: 'ai', intent: 'fallback' };
+      return { text: FALLBACK_REPLIES[Math.floor(Math.random() * FALLBACK_REPLIES.length)], source: 'ai' };
     }
 
     /**
      * =========================================================================
-     * NAVIGATION & BADGES
+     * CHROME SYNC (Sidebar + Mobile Nav + Dark Mode)
      * =========================================================================
      */
-    function updateBadges() {
-      const totalUnread = Object.values(state.threads).reduce((sum, t) => sum + (t.unread || 0), 0);
-      const hb = document.getElementById('header-unread-badge');
-      const nd = document.getElementById('nav-unread-dot');
-      if (totalUnread > 0) {
-        hb.textContent = totalUnread;
-        hb.classList.remove('hidden');
-        nd.textContent = totalUnread;
-        nd.classList.remove('hidden');
-      } else {
-        hb.classList.add('hidden');
-        nd.classList.add('hidden');
-      }
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.darkMode);
+    }
+
+    function syncChrome() {
+      applyTheme();
+      const totalUnread = Object.values(state.threads).reduce((s, t) => s + (t.unread || 0), 0);
       const anyManual = Object.values(state.threads).some(t => !t.aiAutoReply);
-      document.getElementById('admin-active-dot').classList.toggle('hidden', !anyManual);
-      document.getElementById('header-location-text').textContent = state.user.area || 'Dhanmondi, Dhaka';
-    }
 
-    function switchTab(tab) {
-      state.activeTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('text-coral', active);
-        btn.classList.toggle('text-muted', !active);
-        btn.querySelector('span:last-child').classList.toggle('font-semibold', active);
-      });
-      renderCurrentTab();
-    }
+      document.getElementById('sidebar-user-name').textContent = state.user.name || 'You';
+      document.getElementById('sidebar-user-area').textContent = `${state.user.area}, Dhaka`;
+      document.getElementById('sidebar-user-avatar').textContent = (state.user.name || 'Y').charAt(0).toUpperCase();
+      document.getElementById('mobile-location-text').textContent = state.user.area;
 
-    function renderCurrentTab() {
-      const container = document.getElementById('main-content');
-      if (state.activeTab === 'discover') renderDiscover(container);
-      else if (state.activeTab === 'chats') renderChatsList(container);
-      else if (state.activeTab === 'hangouts') renderHangouts(container);
-      else if (state.activeTab === 'profile') renderProfile(container);
-    }
+      const planBadge = document.getElementById('sidebar-plan-badge');
+      planBadge.textContent = state.user.plan.toUpperCase();
+      planBadge.className = state.user.plan === 'gold'
+        ? 'px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 border border-amber-300'
+        : state.user.plan === 'plus'
+        ? 'px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-coralSoft text-coral border border-coral/30'
+        : 'px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-cream dark:bg-[#2C2621] border border-line dark:border-[#3E3730] text-muted';
 
-    /**
-     * =========================================================================
-     * VIEW 1: DISCOVER (Warm Editorial Card Design)
-     * =========================================================================
-     */
-    function renderDiscover(container) {
-      const filters = ['All', 'Nearby', 'Now Online', 'AI Buddy', 'Campus Match'];
-      const filtered = PERSONAS.filter(p => {
-        if (state.discoverFilter === 'All') return true;
-        if (state.discoverFilter === 'AI Buddy') return p.badge === 'AI Buddy';
-        return p.tag === state.discoverFilter || p.status === 'Active';
-      });
-      const current = filtered[state.discoverIndex % filtered.length] || PERSONAS[0];
-      const others = PERSONAS.filter(p => p.id !== current.id);
+      document.getElementById('desktop-likes-left').textContent = state.user.plan !== 'free' ? '∞' : state.quotas.likesLeft;
+      document.getElementById('desktop-super-left').textContent = state.quotas.superLeft;
+      document.getElementById('desktop-boost-left').textContent = state.quotas.boostLeft;
 
-      container.innerHTML = `
-        <div class="pb-5 animate-in">
-          <!-- Filter Chips -->
-          <div class="px-3.5 pt-3 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            ${filters.map(f => `
-              <button onclick="setDiscoverFilter('${f}')"
-                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
-                  state.discoverFilter === f
-                    ? 'bg-coral text-white border-coral shadow-sm'
-                    : 'bg-paper text-ink border-line hover:border-coral/40'
-                }">
-                ${f}
-              </button>
-            `).join('')}
-          </div>
+      document.getElementById('desktop-admin-dot').classList.toggle('hidden', !anyManual);
+      document.getElementById('mobile-admin-dot').classList.toggle('hidden', !anyManual);
 
-          <!-- Editorial Profile Card -->
-          <div class="px-3.5">
-            <div class="bg-paper rounded-3xl border border-line shadow-[0_8px_28px_-14px_rgba(31,27,24,0.16)] overflow-hidden">
-              <!-- Photo Frame -->
-              <div class="relative aspect-[4/3.1] bg-[#EFE8DF] overflow-hidden">
-                <img src="${current.photo}" alt="${escapeHtml(current.name)}" class="w-full h-full object-cover" />
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/90 backdrop-blur text-[10px] font-semibold text-ink border border-line/80 flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-online"></span> ${current.status}
-                </div>
-              </div>
+      document.getElementById('side-likes-count').textContent = state.likedBy.length;
+      document.getElementById('mob-likes-badge').textContent = state.likedBy.length;
+      document.getElementById('mob-unread-badge').textContent = totalUnread;
+      document.getElementById('mob-unread-badge').classList.toggle('hidden', totalUnread === 0);
 
-              <!-- Details -->
-              <div class="p-4">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <h2 class="font-display font-extrabold text-[22px] leading-tight text-ink">${escapeHtml(current.name)} • ${current.age}</h2>
-                    </div>
-                    <p class="text-[12px] text-muted mt-0.5">${escapeHtml(current.area)} • ${current.distance} | ${escapeHtml(current.campus)}</p>
-                  </div>
-                  <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold border ${
-                    current.badge === 'Verified Real'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-cream text-muted border-line'
-                  }">${current.badge}</span>
-                </div>
+      const pill = document.getElementById('sidebar-unread-pill');
+      pill.textContent = totalUnread;
+      pill.classList.toggle('hidden', totalUnread === 0);
 
-                <p class="text-[13.5px] leading-relaxed text-ink/90 mt-3">${escapeHtml(current.bio)}</p>
-
-                <p class="text-[11.5px] text-muted mt-2.5 font-medium">${current.interests.map(escapeHtml).join(' • ')}</p>
-
-                <!-- Direct Knock Input Box -->
-                <form onsubmit="handleCardKnock(event, '${current.id}')" class="mt-3.5 flex items-center gap-2 p-1.5 pl-3.5 rounded-2xl bg-cream border border-line focus-within:border-coral transition">
-                  <input id="knock-input" type="text" placeholder="Send a direct message..."
-                    class="flex-1 bg-transparent text-[13px] text-ink placeholder:text-muted/70 focus:outline-none min-w-0" />
-                  <button type="submit" class="shrink-0 px-3 py-2 rounded-xl bg-paper border border-line text-[11.5px] font-semibold text-ink hover:border-coral hover:text-coral transition active:scale-95">
-                    Knock ${escapeHtml(current.name)}
-                  </button>
-                </form>
-
-                <!-- Pass / Start Adda -->
-                <div class="mt-3 grid grid-cols-2 gap-2.5">
-                  <button onclick="passCurrentProfile('${current.id}')"
-                    class="py-3 rounded-2xl border border-line bg-paper text-sm font-semibold text-muted hover:bg-cream hover:text-ink transition active:scale-[0.98]">
-                    Pass
-                  </button>
-                  <button onclick="openChat('${current.id}')"
-                    class="py-3 rounded-2xl bg-coral hover:bg-coralDark text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                    <span>Start Adda</span>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- More Active Now Row -->
-          <div class="mt-4 px-3.5">
-            <h3 class="font-display font-bold text-sm text-ink mb-2.5">More active now</h3>
-            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-              ${others.map(p => `
-                <button onclick="selectProfileById('${p.id}')" class="shrink-0 flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-paper border border-line hover:border-coral transition active:scale-95">
-                  <div class="relative w-8 h-8 rounded-full overflow-hidden border border-line shrink-0">
-                    <img src="${p.photo}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
-                  </div>
-                  <span class="text-xs font-semibold text-ink whitespace-nowrap">${escapeHtml(p.name)}, ${p.age}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function setDiscoverFilter(f) {
-      state.discoverFilter = f;
-      state.discoverIndex = 0;
-      renderCurrentTab();
-    }
-
-    function passCurrentProfile(id) {
-      if (!state.passedIds.includes(id)) state.passedIds.push(id);
-      state.discoverIndex++;
-      saveState();
-      renderCurrentTab();
-    }
-
-    function selectProfileById(id) {
-      const idx = PERSONAS.findIndex(p => p.id === id);
-      if (idx >= 0) {
-        state.discoverFilter = 'All';
-        state.discoverIndex = idx;
-        renderCurrentTab();
-      }
-    }
-
-    function handleCardKnock(e, personaId) {
-      e.preventDefault();
-      const input = document.getElementById('knock-input');
-      const text = input.value.trim();
-      if (!text) {
-        openChat(personaId);
-        return;
-      }
-      input.value = '';
-      openChat(personaId);
-      sendUserMessage(personaId, text);
-    }
-
-    /**
-     * =========================================================================
-     * VIEW 2: CHATS LIST
-     * =========================================================================
-     */
-    function renderChatsList(container) {
-      const threadList = Object.values(state.threads).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
-
-      container.innerHTML = `
-        <div class="p-3.5 space-y-3 animate-in">
-          <div class="flex items-center justify-between px-0.5">
-            <h2 class="font-display font-bold text-lg text-ink">Chats</h2>
-            <span class="text-[11px] font-medium text-muted">${threadList.length} active</span>
-          </div>
-
-          ${threadList.length === 0 ? `
-            <div class="bg-paper rounded-3xl border border-line p-8 text-center">
-              <p class="text-sm font-semibold text-ink">No chats yet</p>
-              <p class="text-xs text-muted mt-1">Head to Discover and send a knock to start an adda.</p>
-              <button onclick="switchTab('discover')" class="mt-4 px-5 py-2.5 rounded-xl bg-coral text-white text-xs font-semibold">Go to Discover</button>
-            </div>
-          ` : `
-            <div class="space-y-2">
-              ${threadList.map(t => {
-                const p = getPersona(t.personaId);
-                const lastMsg = t.messages[t.messages.length - 1];
-                return `
-                  <button onclick="openChat('${p.id}')" class="w-full text-left bg-paper rounded-2xl border border-line p-3 flex items-center gap-3 hover:border-coral/40 transition active:scale-[0.99]">
-                    <div class="relative w-12 h-12 rounded-full overflow-hidden border border-line shrink-0">
-                      <img src="${p.photo}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
-                      <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-paper"></span>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                          <span class="font-display font-bold text-sm text-ink truncate">${escapeHtml(p.name)}</span>
-                          <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-cream border border-line text-muted font-medium">${p.badge}</span>
-                        </div>
-                        <span class="text-[10px] text-muted shrink-0">${formatRelative(t.lastActive)}</span>
-                      </div>
-                      <div class="flex items-center justify-between gap-2 mt-0.5">
-                        <p class="text-xs text-muted truncate">${lastMsg ? escapeHtml(lastMsg.sender === 'user' ? 'You: ' + lastMsg.text : lastMsg.text) : 'Say hi!'}</p>
-                        ${t.unread > 0 ? `<span class="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center">${t.unread}</span>` : ''}
-                      </div>
-                    </div>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          `}
-
-          <div class="pt-2">
-            <h3 class="text-xs font-semibold text-muted uppercase tracking-wider px-1 mb-2">Start new adda</h3>
-            <div class="grid grid-cols-2 gap-2">
-              ${PERSONAS.filter(p => !state.threads[p.id]).map(p => `
-                <button onclick="openChat('${p.id}')" class="bg-paper rounded-2xl border border-line p-2.5 flex items-center gap-2 hover:border-coral transition">
-                  <img src="${p.photo}" class="w-8 h-8 rounded-full border border-line object-cover" />
-                  <div class="text-left min-w-0">
-                    <p class="text-xs font-bold text-ink truncate">${escapeHtml(p.name)}, ${p.age}</p>
-                    <p class="text-[10px] text-muted truncate">${escapeHtml(p.area.split(',')[0])}</p>
-                  </div>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    /**
-     * =========================================================================
-     * VIEW 3: HANGOUTS
-     * =========================================================================
-     */
-    function renderHangouts(container) {
-      container.innerHTML = `
-        <div class="p-3.5 space-y-3 animate-in">
-          <div class="px-0.5">
-            <h2 class="font-display font-bold text-lg text-ink">Adda Hangouts</h2>
-            <p class="text-xs text-muted">Join local Dhaka topics &amp; late-night chats</p>
-          </div>
-          <div class="space-y-2.5">
-            ${HANGOUT_TOPICS.map(h => `
-              <div class="bg-paper rounded-3xl border border-line p-4 shadow-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <span class="inline-block px-2 py-0.5 rounded-full bg-coralSoft text-coral text-[10px] font-semibold mb-1.5">${h.tag}</span>
-                    <h3 class="font-display font-bold text-base text-ink">${escapeHtml(h.title)}</h3>
-                    <p class="text-xs text-muted mt-0.5">${escapeHtml(h.area)} • ${h.active} active now</p>
-                  </div>
-                </div>
-                <button onclick="joinHangout('${h.starter.replace(/'/g, "\\'")}')"
-                  class="mt-3 w-full py-2.5 rounded-xl bg-cream border border-line hover:border-coral hover:text-coral text-xs font-semibold text-ink transition">
-                  Join &amp; drop a message
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function joinHangout(starter) {
-      openChat('riya');
-      sendUserMessage('riya', starter);
-    }
-
-    /**
-     * =========================================================================
-     * VIEW 4: PROFILE
-     * =========================================================================
-     */
-    function renderProfile(container) {
-      container.innerHTML = `
-        <div class="p-3.5 space-y-3 animate-in">
-          <h2 class="font-display font-bold text-lg text-ink px-0.5">My Profile</h2>
-          <form onsubmit="saveUserProfile(event)" class="bg-paper rounded-3xl border border-line p-4 space-y-3 shadow-sm">
-            <div>
-              <label class="block text-xs font-semibold text-muted mb-1">Display Name</label>
-              <input id="prof-name" type="text" value="${escapeHtml(state.user.name)}"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-line text-sm focus:outline-none focus:border-coral" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-muted mb-1">Dhaka Area</label>
-              <input id="prof-area" type="text" value="${escapeHtml(state.user.area)}"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-line text-sm focus:outline-none focus:border-coral" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-muted mb-1">Short Bio</label>
-              <textarea id="prof-bio" rows="2"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-line text-sm focus:outline-none focus:border-coral">${escapeHtml(state.user.bio)}</textarea>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-coral hover:bg-coralDark text-white text-sm font-semibold transition">Save Profile</button>
-          </form>
-
-          <div class="bg-paper rounded-3xl border border-line p-4 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-ink">Backend Status</p>
-              <p class="text-[11px] text-muted mt-0.5">${BACKEND_CONFIG.mode === 'supabase' ? 'Connected to Supabase' : 'Demo Local Mode (localStorage)'}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Free $0 Stack</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function saveUserProfile(e) {
-      e.preventDefault();
-      state.user.name = document.getElementById('prof-name').value.trim() || 'You';
-      state.user.area = document.getElementById('prof-area').value.trim() || 'Dhanmondi, Dhaka';
-      state.user.bio = document.getElementById('prof-bio').value.trim();
-      saveState();
-      showToast('Profile saved');
-    }
-
-    /**
-     * =========================================================================
-     * ACTIVE CHAT LOGIC + TYPING DELAY
-     * =========================================================================
-     */
-    function openChat(personaId) {
-      const p = getPersona(personaId);
-      const t = ensureThread(personaId);
-      t.unread = 0;
-      state.activeChatId = personaId;
-      saveState();
-
-      document.getElementById('chat-header-avatar').innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover" />`;
-      document.getElementById('chat-header-name').textContent = `${p.name}, ${p.age}`;
-      document.getElementById('chat-header-badge').textContent = p.badge;
-      document.getElementById('chat-overlay').classList.remove('hidden');
-      renderChatMessages(personaId);
-    }
-
-    function closeChat() {
-      state.activeChatId = null;
-      document.getElementById('chat-overlay').classList.add('hidden');
-      renderCurrentTab();
-    }
-
-    function renderChatMessages(personaId) {
-      const t = ensureThread(personaId);
-      const box = document.getElementById('chat-messages');
-      if (!box) return;
-
-      const isTyping = !!typingTimers[personaId];
-      box.innerHTML = t.messages.length === 0 ? `
-        <div class="text-center py-10">
-          <p class="text-xs font-medium text-muted">Start an adda with ${escapeHtml(getPersona(personaId).name)} ☕</p>
-        </div>
-      ` : t.messages.map(m => {
-        const isUser = m.sender === 'user';
+      // Sidebar matches row
+      document.getElementById('sidebar-matches-count').textContent = state.matches.length;
+      document.getElementById('sidebar-matches-row').innerHTML = state.matches.map(id => {
+        const p = getPersona(id);
         return `
-          <div class="flex ${isUser ? 'justify-end' : 'justify-start'} animate-in">
-            <div class="max-w-[78%] px-3.5 py-2.5 rounded-2xl text-[13.5px] leading-snug ${
-              isUser
-                ? 'bg-coral text-white rounded-br-sm'
-                : 'bg-paper text-ink border border-line rounded-bl-sm'
-            }">
-              <p>${escapeHtml(m.text)}</p>
-              <p class="text-[9px] mt-1 ${isUser ? 'text-white/75 text-right' : 'text-muted'}">${formatTime(m.ts)}</p>
+          <button onclick="openChat('${p.id}')" class="shrink-0 flex flex-col items-center gap-1 w-12 group">
+            <div class="relative w-11 h-11 rounded-full overflow-hidden border-2 border-coral/50 group-hover:border-coral transition">
+              <img src="${p.photos[0]}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-online ring-2 ring-paper"></span>
             </div>
-          </div>
+            <span class="text-[10px] font-semibold truncate w-full text-center">${esc(p.name)}</span>
+          </button>
         `;
       }).join('');
 
-      if (isTyping) {
-        box.innerHTML += `
-          <div class="flex justify-start animate-in">
-            <div class="px-3.5 py-3 rounded-2xl rounded-bl-sm bg-paper border border-line flex items-center gap-1">
-              <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+      // Sidebar threads list
+      const threads = Object.values(state.threads).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+      document.getElementById('sidebar-threads-list').innerHTML = threads.map(t => {
+        const p = getPersona(t.personaId);
+        const last = t.messages[t.messages.length - 1];
+        const active = state.view === 'chat_thread' && state.activeChatId === p.id;
+        return `
+          <button onclick="openChat('${p.id}')" class="w-full text-left p-2.5 rounded-2xl flex items-center gap-2.5 transition ${active ? 'bg-coralSoft dark:bg-[#2A1F1C] border border-coral/30' : 'hover:bg-cream dark:hover:bg-[#26221E] border border-transparent'}">
+            <div class="relative w-10 h-10 rounded-full overflow-hidden border border-line shrink-0">
+              <img src="${p.photos[0]}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-online ring-2 ring-paper"></span>
             </div>
-          </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-display font-bold text-xs truncate">${esc(p.name)}</span>
+                ${t.unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-coral text-white text-[9px] font-bold">${t.unread}</span>` : `<span class="text-[9px] text-muted">${last ? fmtTime(last.ts) : ''}</span>`}
+              </div>
+              <p class="text-[11px] text-muted truncate">${last ? esc(last.text) : 'Say hi!'}</p>
+            </div>
+          </button>
         `;
-      }
-      box.scrollTop = box.scrollHeight;
+      }).join('');
+
+      // Active tab styles
+      document.querySelectorAll('.side-tab').forEach(b => {
+        const on = b.dataset.sideTab === state.view;
+        b.classList.toggle('border-coral', on);
+        b.classList.toggle('text-coral', on);
+        b.classList.toggle('border-transparent', !on);
+        b.classList.toggle('text-muted', !on);
+      });
+      document.querySelectorAll('.mob-tab').forEach(b => {
+        const on = b.dataset.mobTab === state.view || (state.view === 'chat_thread' && b.dataset.mobTab === 'chats');
+        b.classList.toggle('text-coral', on);
+        b.classList.toggle('text-muted', !on);
+      });
+
+      if (window.lucide) lucide.createIcons();
     }
 
-    function sendQuickUserMsg(text) {
-      if (!state.activeChatId) return;
-      sendUserMessage(state.activeChatId, text);
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
-      if (!text || !state.activeChatId) return;
-      input.value = '';
-      sendUserMessage(state.activeChatId, text);
-    }
-
-    function sendUserMessage(personaId, text) {
-      const t = ensureThread(personaId);
-      const p = getPersona(personaId);
-
-      t.messages.push({ id: 'u_' + Date.now(), sender: 'user', text, ts: Date.now(), source: 'user' });
-      t.lastActive = Date.now();
+    function navigate(view) {
+      if (view === 'admin') { openAdminGate(); return; }
+      state.view = view;
       saveState();
+      renderWorkspace();
+    }
 
-      if (state.activeChatId === personaId) renderChatMessages(personaId);
-      if (!document.getElementById('admin-panel').classList.contains('hidden')) renderAdminBody();
-
-      // If Admin turned OFF AI Auto-Reply (Manual Takeover), wait for admin!
-      if (!t.aiAutoReply) return;
-
-      // Show human-paced 2-4s typing indicator
-      const delay = 1800 + Math.floor(Math.random() * 1800);
-      clearTimeout(typingTimers[personaId]);
-      typingTimers[personaId] = setTimeout(() => {
-        delete typingTimers[personaId];
-        const routed = routeBanglishReply(p, text);
-        t.messages.push({
-          id: 'p_' + Date.now(),
-          sender: 'persona',
-          text: routed.text,
-          ts: Date.now(),
-          source: routed.source
-        });
-        if (routed.source === 'cache') t.stats.cacheHits = (t.stats.cacheHits || 0) + 1;
-        else t.stats.aiFallbacks = (t.stats.aiFallbacks || 0) + 1;
-        t.lastActive = Date.now();
-        if (state.activeChatId !== personaId) t.unread = (t.unread || 0) + 1;
-        saveState();
-
-        if (state.activeChatId === personaId) renderChatMessages(personaId);
-        if (!document.getElementById('admin-panel').classList.contains('hidden')) renderAdminBody();
-      }, delay);
-
-      if (state.activeChatId === personaId) renderChatMessages(personaId);
+    function getFilteredDeck() {
+      return PERSONAS.filter(p => {
+        if (p.age > state.filters.maxAge) return false;
+        if (p.distance > state.filters.maxDist) return false;
+        if (state.filters.type === 'ai' && p.badge !== 'AI Companion') return false;
+        if (state.filters.type === 'real' && p.badge !== 'Verified Real') return false;
+        return true;
+      });
     }
 
     /**
      * =========================================================================
-     * ADMIN MONITOR MODE (PIN Gate + Full Chat Takeover)
+     * WORKSPACE ROUTER
+     * =========================================================================
+     */
+    function renderWorkspace() {
+      const ws = document.getElementById('workspace');
+      if (state.view === 'discover') renderDiscover(ws);
+      else if (state.view === 'likes') renderLikes(ws);
+      else if (state.view === 'chats') renderChatsMobile(ws);
+      else if (state.view === 'chat_thread') renderChatThread(ws);
+      else if (state.view === 'hangouts') renderHangouts(ws);
+      else if (state.view === 'store') renderStore(ws);
+      else if (state.view === 'profile') renderProfile(ws);
+      else if (state.view === 'admin_dashboard') renderAdminDashboard(ws);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 1: DISCOVER (Responsive Card Deck + Desktop Details Side Panel)
+     * =========================================================================
+     */
+    function renderDiscover(ws) {
+      const deck = getFilteredDeck();
+      const p = deck.length > 0 ? deck[state.discoverIndex % deck.length] : PERSONAS[0];
+      const slideIdx = state.photoIndex % p.photos.length;
+
+      ws.innerHTML = `
+        <div class="h-full w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-center lg:justify-center gap-6 p-3 sm:p-4 lg:p-6 overflow-y-auto no-scrollbar animate-in">
+          <!-- Center Card Column -->
+          <div class="w-full max-w-[390px] flex flex-col items-center shrink-0">
+            <!-- Photo Card -->
+            <div id="discover-card" class="swipe-card w-full bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] shadow-xl overflow-hidden">
+              <div class="relative aspect-[4/4.3] lg:aspect-[4/4.2] bg-line/40 select-none cursor-pointer" onclick="nextPhoto()">
+                <img src="${p.photos[slideIdx]}" class="w-full h-full object-cover" />
+                <!-- Slide Bars -->
+                <div class="absolute top-3 left-3 right-3 flex gap-1">
+                  ${p.photos.map((_, i) => `<div class="h-1 flex-1 rounded-full ${i === slideIdx ? 'bg-white' : 'bg-white/40'}"></div>`).join('')}
+                </div>
+                <!-- Top Badges -->
+                <div class="absolute top-6 left-3 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur text-white text-[10px] font-semibold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-online"></span> ${p.status}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${p.badge === 'Verified Real' ? 'bg-emerald-500 text-white' : 'bg-white/90 text-ink'}">${p.badge}</span>
+                </div>
+                <!-- Bottom Gradient Info -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4 pt-16 text-white">
+                  <h2 class="font-display font-extrabold text-2xl">${esc(p.name)}, ${p.age}</h2>
+                  <p class="text-xs text-white/90 flex items-center gap-1 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${esc(p.area)}, Dhaka (${p.distance} km away)</p>
+                  <p class="text-xs text-white/80 mt-0.5 flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> ${esc(p.campus)}</p>
+                </div>
+              </div>
+
+              <!-- Mobile Bio Preview -->
+              <div class="p-3.5 lg:hidden">
+                <p class="text-[13px] text-ink dark:text-[#EAE3D9] leading-snug">${esc(p.bio)}</p>
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${p.interests.slice(0,3).map(t => `<span class="px-2.5 py-0.5 rounded-full bg-cream dark:bg-[#2A2520] border border-line dark:border-[#3A332C] text-[10.5px] font-medium">${esc(t)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Bar: Rewind / Pass / Super Knock / Like / Boost -->
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button onclick="handleRewind()" title="Rewind (Z)" class="w-11 h-11 rounded-full bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] shadow-sm text-amber-500 hover:scale-105 active:scale-95 transition flex items-center justify-center">
+                <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+              </button>
+              <button onclick="handleSwipe('left', '${p.id}')" title="Pass (Left Arrow)" class="w-14 h-14 rounded-full bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] shadow-md text-red-500 hover:scale-105 active:scale-95 transition flex items-center justify-center">
+                <i data-lucide="x" class="w-7 h-7"></i>
+              </button>
+              <button onclick="openSuperModal('${p.id}')" title="Super Knock (Up Arrow)" class="w-12 h-12 rounded-full bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] shadow-md text-sky-500 hover:scale-105 active:scale-95 transition flex items-center justify-center">
+                <i data-lucide="star" class="w-5 h-5 fill-sky-500"></i>
+              </button>
+              <button onclick="handleSwipe('right', '${p.id}')" title="Like (Right Arrow)" class="w-14 h-14 rounded-full bg-coral text-white shadow-lg shadow-coral/30 hover:bg-coralDark hover:scale-105 active:scale-95 transition flex items-center justify-center">
+                <i data-lucide="heart" class="w-7 h-7 fill-white"></i>
+              </button>
+              <button onclick="handleBoost()" title="Boost" class="w-11 h-11 rounded-full bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] shadow-sm text-violet-500 hover:scale-105 active:scale-95 transition flex items-center justify-center">
+                <i data-lucide="zap" class="w-5 h-5 fill-violet-500"></i>
+              </button>
+            </div>
+
+            <!-- Desktop Keyboard Shortcut Hints -->
+            <div class="hidden lg:flex items-center gap-3 mt-4 text-[11px] text-muted">
+              <span><span class="kbd-hint">←</span> Pass</span>
+              <span><span class="kbd-hint">→</span> Like</span>
+              <span><span class="kbd-hint">↑</span> Super Knock</span>
+              <span><span class="kbd-hint">Z</span> Rewind</span>
+              <span><span class="kbd-hint">Space</span> Photo</span>
+            </div>
+          </div>
+
+          <!-- Desktop Right Details Panel -->
+          <div class="hidden lg:flex flex-col w-[320px] shrink-0 bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 space-y-4 self-center max-h-[610px] overflow-y-auto no-scrollbar">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">About ${esc(p.name)}</h3>
+                <span class="text-[11px] font-semibold text-coral">${p.distance} km</span>
+              </div>
+              <p class="text-sm text-ink/85 dark:text-[#DFD8D0] mt-2 leading-relaxed">${esc(p.bio)}</p>
+            </div>
+
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Interests</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.interests.map(i => `<span class="px-3 py-1 rounded-full bg-cream dark:bg-[#2A2520] border border-line dark:border-[#3A332C] text-xs font-medium">${esc(i)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted">Prompts</h4>
+              ${p.prompts.map(pr => `
+                <div class="p-3.5 rounded-2xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26]">
+                  <p class="text-[11px] font-semibold text-coral">${esc(pr.q)}</p>
+                  <p class="text-sm font-medium mt-1">${esc(pr.a)}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <button onclick="openSuperModal('${p.id}')" class="mt-auto w-full py-3 rounded-2xl bg-coralSoft dark:bg-[#2C1F1C] text-coral font-bold text-xs hover:bg-coral hover:text-white transition">
+              Send Direct Knock to ${esc(p.name)}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextPhoto() {
+      state.photoIndex++;
+      renderWorkspace();
+    }
+
+    function handleRewind() {
+      if (state.history.length === 0) {
+        toast('Nothing to rewind yet');
+        return;
+      }
+      if (state.user.plan === 'free') {
+        toast('Rewind is an Adda Plus perk! Opening Store...');
+        openStoreModal();
+        return;
+      }
+      state.discoverIndex = state.history.pop();
+      state.photoIndex = 0;
+      saveState();
+      renderWorkspace();
+      toast('Rewound last profile');
+    }
+
+    function handleBoost() {
+      if (state.quotas.boostLeft <= 0) {
+        openStoreModal();
+        return;
+      }
+      state.quotas.boostLeft--;
+      saveState();
+      toast('Profile Boosted for 30 mins! ⚡');
+    }
+
+    function handleSwipe(dir, personaId) {
+      if (dir === 'right' && state.user.plan === 'free') {
+        if (state.quotas.likesLeft <= 0) {
+          openAdModal('likes');
+          return;
+        }
+        state.quotas.likesLeft--;
+      }
+
+      const card = document.getElementById('discover-card');
+      if (card) card.classList.add(dir === 'right' ? 'swipe-right' : 'swipe-left');
+
+      setTimeout(() => {
+        state.history.push(state.discoverIndex);
+        state.discoverIndex++;
+        state.photoIndex = 0;
+        saveState();
+
+        if (dir === 'right') {
+          ensureThread(personaId);
+          saveState();
+          showMatchModal(personaId);
+        }
+        renderWorkspace();
+      }, 220);
+    }
+
+    function showMatchModal(personaId) {
+      const p = getPersona(personaId);
+      document.getElementById('match-title').textContent = `You matched with ${p.name}!`;
+      document.getElementById('match-avatars').innerHTML = `
+        <div class="w-20 h-20 rounded-full bg-coral text-white font-display font-bold text-2xl flex items-center justify-center ring-4 ring-paper">${(state.user.name||'Y').charAt(0).toUpperCase()}</div>
+        <img src="${p.photos[0]}" class="w-20 h-20 rounded-full object-cover ring-4 ring-paper" />
+      `;
+      const openers = ['cha khaba? ☕', 'ki obostha?', `${p.area} side e thako?`];
+      document.getElementById('match-icebreakers').innerHTML = openers.map(o => `
+        <button onclick="closeMatchModal();openChat('${p.id}');sendUserMsg('${p.id}','${o.replace(/'/g,"\\'")}')"
+          class="w-full py-2.5 px-4 rounded-xl bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] hover:border-coral text-xs font-semibold transition">
+          ${esc(o)}
+        </button>
+      `).join('');
+      document.getElementById('match-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeMatchModal() {
+      document.getElementById('match-modal').classList.add('hidden');
+    }
+
+    function openSuperModal(personaId) {
+      if (state.quotas.superLeft <= 0 && state.user.plan === 'free') {
+        openStoreModal();
+        return;
+      }
+      superTargetId = personaId;
+      document.getElementById('super-modal-sub').textContent = `Send a standout opener directly to ${getPersona(personaId).name}`;
+      document.getElementById('super-input').value = '';
+      document.getElementById('super-modal').classList.remove('hidden');
+    }
+    function closeSuperModal() { document.getElementById('super-modal').classList.add('hidden'); }
+    function submitSuperKnock(e) {
+      e.preventDefault();
+      const text = document.getElementById('super-input').value.trim() || 'hey! super knock sent ⭐';
+      if (state.quotas.superLeft > 0) state.quotas.superLeft--;
+      const pid = superTargetId;
+      closeSuperModal();
+      openChat(pid);
+      sendUserMsg(pid, text);
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 2: LIKES YOU (Blurred Paywall Grid)
+     * =========================================================================
+     */
+    function renderLikes(ws) {
+      const unlocked = state.user.plan === 'gold';
+      ws.innerHTML = `
+        <div class="max-w-4xl mx-auto p-4 lg:p-8 space-y-5 animate-in">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-extrabold text-2xl">Who Liked You</h2>
+              <p class="text-xs text-muted">${state.likedBy.length} people in Dhaka knocked your profile</p>
+            </div>
+            ${!unlocked ? `<button onclick="openCheckoutModal('Adda Gold', '৳299 / month', 'gold')" class="px-4 py-2 rounded-full bg-gold text-white text-xs font-bold shadow-sm">Unlock with Gold</button>` : ''}
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            ${state.likedBy.map(id => {
+              const p = getPersona(id);
+              return `
+                <button onclick="${unlocked ? `openChat('${p.id}')` : `openCheckoutModal('Adda Gold', '৳299 / month', 'gold')`}"
+                  class="relative aspect-[3/4] rounded-3xl overflow-hidden border border-line dark:border-[#302B26] bg-paper group text-left">
+                  <img src="${p.photos[0]}" class="w-full h-full object-cover ${unlocked ? '' : 'blur-lg scale-110'}" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 text-white">
+                    <p class="font-display font-bold text-sm">${unlocked ? `${esc(p.name)}, ${p.age}` : 'Someone in Dhaka'}</p>
+                    <p class="text-[10px] text-white/80">${unlocked ? esc(p.area) : 'Tap to unlock'}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 3: CHATS (Mobile List + Full-Screen Responsive Thread)
+     * =========================================================================
+     */
+    function renderChatsMobile(ws) {
+      const threads = Object.values(state.threads).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+      ws.innerHTML = `
+        <div class="p-4 space-y-4 animate-in">
+          <h2 class="font-display font-extrabold text-xl">Messages</h2>
+          <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1">
+            ${state.matches.map(id => {
+              const p = getPersona(id);
+              return `
+                <button onclick="openChat('${p.id}')" class="shrink-0 flex flex-col items-center gap-1 w-14">
+                  <img src="${p.photos[0]}" class="w-14 h-14 rounded-full object-cover border-2 border-coral" />
+                  <span class="text-[11px] font-semibold truncate w-full text-center">${esc(p.name)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="space-y-2">
+            ${threads.map(t => {
+              const p = getPersona(t.personaId);
+              const last = t.messages[t.messages.length - 1];
+              return `
+                <button onclick="openChat('${p.id}')" class="w-full text-left bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-3 flex items-center gap-3">
+                  <img src="${p.photos[0]}" class="w-12 h-12 rounded-full object-cover border border-line" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between">
+                      <span class="font-display font-bold text-sm">${esc(p.name)}</span>
+                      <span class="text-[10px] text-muted">${last ? fmtTime(last.ts) : ''}</span>
+                    </div>
+                    <p class="text-xs text-muted truncate">${last ? esc(last.text) : 'Say hi!'}</p>
+                  </div>
+                  ${t.unread > 0 ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center">${t.unread}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openChat(personaId) {
+      const t = ensureThread(personaId);
+      t.unread = 0;
+      state.activeChatId = personaId;
+      state.view = 'chat_thread';
+      saveState();
+      renderWorkspace();
+    }
+
+    function renderChatThread(ws) {
+      const p = getPersona(state.activeChatId);
+      const t = ensureThread(p.id);
+      const isTyping = !!typingTimers[p.id];
+
+      ws.innerHTML = `
+        <div class="h-full flex">
+          <!-- Chat Column -->
+          <div class="flex-1 flex flex-col h-full min-w-0 bg-cream dark:bg-[#141210]">
+            <!-- Top Bar -->
+            <div class="px-3.5 py-2.5 bg-paper dark:bg-[#1D1A17] border-b border-line dark:border-[#302B26] flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="navigate('discover')" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] flex items-center justify-center">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <img src="${p.photos[0]}" class="w-9 h-9 rounded-full object-cover border border-line" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="font-display font-bold text-sm truncate">${esc(p.name)}, ${p.age}</h3>
+                    <span class="px-1.5 py-0.5 rounded-full bg-cream dark:bg-[#2A2520] border border-line text-[9px] font-semibold">${p.badge}</span>
+                  </div>
+                  <p class="text-[10.5px] text-online font-medium">${isTyping ? 'typing...' : p.status}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="toast('Voice note recording coming with Supabase Storage!')" class="w-8 h-8 rounded-full hover:bg-cream dark:hover:bg-[#2C2621] text-muted flex items-center justify-center"><i data-lucide="mic" class="w-4 h-4"></i></button>
+                <button onclick="state.adminSelectedChatId='${p.id}';openAdminGate()" class="px-2.5 py-1 rounded-full border border-line dark:border-[#302B26] text-[10px] font-semibold text-muted hover:text-coral">Monitor</button>
+              </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="thread-scroll" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5">
+              ${t.messages.map((m, idx) => `
+                <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'} animate-in">
+                  <div ondblclick="toggleMsgLike('${p.id}', ${idx})" class="group relative max-w-[78%] px-3.5 py-2.5 rounded-2xl text-[13.5px] cursor-pointer ${
+                    m.sender === 'user'
+                      ? 'bg-coral text-white rounded-br-sm'
+                      : 'bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] rounded-bl-sm'
+                  }">
+                    <p>${esc(m.text)}</p>
+                    <p class="text-[9px] mt-1 ${m.sender === 'user' ? 'text-white/75 text-right' : 'text-muted'}">${fmtTime(m.ts)}</p>
+                    ${m.liked ? `<span class="absolute -bottom-2 ${m.sender==='user'?'left-1':'right-1'} text-xs bg-paper dark:bg-[#1D1A17] rounded-full px-1 shadow border border-line">❤️</span>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+              ${isTyping ? `<div class="flex justify-start"><div class="px-3.5 py-3 rounded-2xl bg-paper dark:bg-[#1D1A17] border border-line flex gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>` : ''}
+            </div>
+
+            <!-- Banglish Quick Chips -->
+            <div class="px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+              ${['kothay thako?', 'ki koro?', 'khaiso?', 'hobby ki?', 'cha khaba? ☕'].map(q => `
+                <button onclick="sendUserMsg('${p.id}','${q}')" class="shrink-0 px-3 py-1 rounded-full bg-paper dark:bg-[#1D1A17] border border-line dark:border-[#302B26] text-[11px] hover:border-coral">${q}</button>
+              `).join('')}
+            </div>
+
+            <!-- Composer -->
+            <form onsubmit="handleChatSend(event, '${p.id}')" class="p-3 bg-paper dark:bg-[#1D1A17] border-t border-line dark:border-[#302B26] flex items-center gap-2 shrink-0">
+              <input id="thread-input" type="text" placeholder="Message ${esc(p.name)} in Banglish..."
+                class="flex-1 px-4 py-2.5 rounded-full bg-cream dark:bg-[#141210] border border-line dark:border-[#302B26] text-sm focus:outline-none focus:border-coral" />
+              <button type="submit" class="w-10 h-10 rounded-full bg-coral hover:bg-coralDark text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Desktop Right Profile Drawer -->
+          <div class="hidden xl:flex flex-col w-[280px] shrink-0 bg-paper dark:bg-[#1D1A17] border-l border-line dark:border-[#302B26] p-4 overflow-y-auto no-scrollbar space-y-3">
+            <img src="${p.photos[0]}" class="w-full aspect-[4/4.2] rounded-2xl object-cover border border-line" />
+            <div>
+              <h4 class="font-display font-bold text-lg">${esc(p.name)}, ${p.age}</h4>
+              <p class="text-xs text-muted">${esc(p.area)}, Dhaka • ${esc(p.campus)}</p>
+            </div>
+            <p class="text-xs leading-relaxed">${esc(p.bio)}</p>
+            <div class="flex flex-wrap gap-1">
+              ${p.interests.map(i => `<span class="px-2 py-0.5 rounded-full bg-cream dark:bg-[#2A2520] text-[10px] font-medium">${esc(i)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      const sc = document.getElementById('thread-scroll');
+      if (sc) sc.scrollTop = sc.scrollHeight;
+    }
+
+    function toggleMsgLike(pid, idx) {
+      const m = ensureThread(pid).messages[idx];
+      if (!m) return;
+      m.liked = !m.liked;
+      saveState();
+      renderWorkspace();
+    }
+
+    function handleChatSend(e, pid) {
+      e.preventDefault();
+      const inp = document.getElementById('thread-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      sendUserMsg(pid, text);
+    }
+
+    function sendUserMsg(pid, text) {
+      const t = ensureThread(pid);
+      const p = getPersona(pid);
+      t.messages.push({ id: 'u' + Date.now(), sender: 'user', text, ts: Date.now(), source: 'user', liked: false });
+      t.lastActive = Date.now();
+      saveState();
+      if (state.view === 'chat_thread' && state.activeChatId === pid) renderWorkspace();
+
+      if (!t.aiAutoReply) return; // Admin manual takeover active
+
+      clearTimeout(typingTimers[pid]);
+      typingTimers[pid] = setTimeout(() => {
+        delete typingTimers[pid];
+        const r = routeBanglishReply(p, text);
+        t.messages.push({ id: 'p' + Date.now(), sender: 'persona', text: r.text, ts: Date.now(), source: r.source, liked: false });
+        if (r.source === 'cache') t.stats.cacheHits++;
+        else t.stats.aiFallbacks++;
+        t.lastActive = Date.now();
+        if (state.activeChatId !== pid) t.unread++;
+        saveState();
+        if (state.view === 'chat_thread' && state.activeChatId === pid) renderWorkspace();
+        if (state.view === 'admin_dashboard') renderAdminDashboard(document.getElementById('workspace'));
+      }, 1700 + Math.floor(Math.random() * 1600));
+
+      if (state.view === 'chat_thread' && state.activeChatId === pid) renderWorkspace();
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 4: HANGOUTS / ADDA GROUPS
+     * =========================================================================
+     */
+    function renderHangouts(ws) {
+      const active = state.hangouts.find(h => h.id === state.activeHangoutId) || state.hangouts[0];
+      ws.innerHTML = `
+        <div class="max-w-5xl mx-auto p-4 lg:p-8 space-y-5 animate-in">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl">Adda Hangouts</h2>
+            <p class="text-xs text-muted">Dhaka campus &amp; neighborhood group chat rooms</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="space-y-2.5">
+              ${state.hangouts.map(h => `
+                <button onclick="state.activeHangoutId='${h.id}';renderWorkspace()" class="w-full text-left p-4 rounded-2xl border transition ${h.id===active.id ? 'bg-coralSoft dark:bg-[#2A1F1C] border-coral' : 'bg-paper dark:bg-[#1D1A17] border-line dark:border-[#302B26]'}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-sm">${esc(h.title)}</span>
+                    <span class="text-[10px] font-semibold text-coral">${h.members} live</span>
+                  </div>
+                  <p class="text-[11px] text-muted mt-1">${esc(h.desc)}</p>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-2 bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] flex flex-col h-[420px]">
+              <div class="p-4 border-b border-line dark:border-[#302B26] flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-sm">${esc(active.title)}</h3>
+                  <p class="text-[10px] text-muted">${esc(active.area)} • ${active.members} active</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Live Room</span>
+              </div>
+              <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5">
+                ${active.messages.map(m => `
+                  <div class="flex flex-col ${m.sender === state.user.name ? 'items-end' : 'items-start'}">
+                    <span class="text-[9px] font-semibold text-muted px-1 mb-0.5">${esc(m.sender)}</span>
+                    <div class="px-3.5 py-2 rounded-2xl text-xs ${m.sender === state.user.name ? 'bg-coral text-white' : 'bg-cream dark:bg-[#141210] border border-line'}">${esc(m.text)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <form onsubmit="postHangoutMsg(event, '${active.id}')" class="p-3 border-t border-line dark:border-[#302B26] flex gap-2">
+                <input id="hangout-input" type="text" placeholder="Drop a message in ${esc(active.title)}..."
+                  class="flex-1 px-4 py-2 rounded-full bg-cream dark:bg-[#141210] border border-line text-xs focus:outline-none focus:border-coral" />
+                <button type="submit" class="px-4 py-2 rounded-full bg-coral text-white text-xs font-bold">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function postHangoutMsg(e, roomId) {
+      e.preventDefault();
+      const inp = document.getElementById('hangout-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      const room = state.hangouts.find(h => h.id === roomId);
+      room.messages.push({ sender: state.user.name, text });
+      saveState();
+      renderWorkspace();
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 5: FREEMIUM STORE (Bangladesh bKash / Nagad / Rocket / Ads)
+     * =========================================================================
+     */
+    function openStoreModal() { navigate('store'); }
+
+    function renderStore(ws) {
+      ws.innerHTML = `
+        <div class="max-w-4xl mx-auto p-4 lg:p-8 space-y-6 animate-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-extrabold text-2xl">Adda Upgrades &amp; Store</h2>
+              <p class="text-xs text-muted">Bangladesh-friendly pricing with bKash, Nagad, Rocket &amp; Card</p>
+            </div>
+            <button onclick="openAdModal('likes')" class="px-4 py-2.5 rounded-2xl bg-coralSoft text-coral font-bold text-xs flex items-center gap-1.5 border border-coral/30">
+              <i data-lucide="play-circle" class="w-4 h-4"></i> Watch 15s Ad → +5 Likes
+            </button>
+          </div>
+
+          <!-- Subscriptions -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-3xl border-2 border-coral p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-coralSoft text-coral text-[10px] font-bold">MOST POPULAR</span>
+                <span class="font-display font-extrabold text-xl">৳149<span class="text-xs text-muted font-normal">/mo</span></span>
+              </div>
+              <h3 class="font-display font-extrabold text-xl">Adda Plus</h3>
+              <ul class="space-y-2 text-xs text-ink/85 dark:text-[#DFD8D0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Unlimited Likes every day</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Unlimited Rewind (undo passes)</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-coral"></i> Zero banner or popup ads</li>
+              </ul>
+              <button onclick="openCheckoutModal('Adda Plus', '৳149 / month', 'plus')" class="w-full py-3 rounded-2xl bg-coral hover:bg-coralDark text-white font-bold text-sm transition">Upgrade to Plus</button>
+            </div>
+
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-3xl border-2 border-gold p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">BEST VALUE</span>
+                <span class="font-display font-extrabold text-xl">৳299<span class="text-xs text-muted font-normal">/mo</span></span>
+              </div>
+              <h3 class="font-display font-extrabold text-xl">Adda Gold</h3>
+              <ul class="space-y-2 text-xs text-ink/85 dark:text-[#DFD8D0]">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Everything in Adda Plus</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> <b>See Who Liked You</b> unlocked</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> 5 Super Knocks/day + 1 Free Boost/mo</li>
+              </ul>
+              <button onclick="openCheckoutModal('Adda Gold', '৳299 / month', 'gold')" class="w-full py-3 rounded-2xl bg-gold hover:opacity-90 text-white font-bold text-sm transition">Upgrade to Gold</button>
+            </div>
+          </div>
+
+          <!-- One-time Packs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-sm flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-violet-500"></i> 1 Profile Boost</h4>
+                <p class="text-[11px] text-muted">Top of Dhaka feed for 30 min</p>
+              </div>
+              <button onclick="openCheckoutModal('1 Profile Boost', '৳49 one-time', 'boost')" class="px-4 py-2 rounded-xl bg-violet-500 text-white text-xs font-bold">৳49</button>
+            </div>
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line dark:border-[#302B26] p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-sm flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 text-sky-500"></i> 5 Super Knocks</h4>
+                <p class="text-[11px] text-muted">Stand out with direct openers</p>
+              </div>
+              <button onclick="openCheckoutModal('5 Super Knocks', '৳79 one-time', 'super')" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold">৳79</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 6: PROFILE & SETTINGS
+     * =========================================================================
+     */
+    function renderProfile(ws) {
+      ws.innerHTML = `
+        <div class="max-w-xl mx-auto p-4 lg:p-8 space-y-4 animate-in">
+          <h2 class="font-display font-extrabold text-2xl">Profile &amp; Settings</h2>
+          <form onsubmit="saveProfile(event)" class="bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-5 space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold text-muted mb-1">Name</label>
+                <input id="p-name" type="text" value="${esc(state.user.name)}" class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-[#141210] border border-line text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">Age</label>
+                <input id="p-age" type="number" value="${state.user.age}" class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-[#141210] border border-line text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Dhaka Area</label>
+              <input id="p-area" type="text" value="${esc(state.user.area)}" class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-[#141210] border border-line text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Bio</label>
+              <textarea id="p-bio" rows="2" class="w-full px-3 py-2 rounded-xl bg-cream dark:bg-[#141210] border border-line text-sm">${esc(state.user.bio)}</textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-coral text-white text-sm font-bold">Save Profile</button>
+          </form>
+
+          <div class="bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line dark:border-[#302B26] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">Dark Mode Theme</span>
+              <button onclick="state.darkMode=!state.darkMode;saveState();renderWorkspace()" class="w-11 h-6 rounded-full p-0.5 transition ${state.darkMode?'bg-coral':'bg-gray-300'}">
+                <div class="w-5 h-5 rounded-full bg-white shadow transform transition ${state.darkMode?'translate-x-5':''}"></div>
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-line dark:border-[#302B26]">
+              <span class="text-muted">PWA Install Hint</span>
+              <span class="font-semibold text-coral">Menu → Add to Home Screen</span>
+            </div>
+            <button onclick="resetDemoData()" class="w-full py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-600 text-xs font-bold">Reset Demo Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById('p-name').value.trim() || 'You';
+      state.user.age = parseInt(document.getElementById('p-age').value, 10) || 22;
+      state.user.area = document.getElementById('p-area').value.trim() || 'Dhanmondi';
+      state.user.bio = document.getElementById('p-bio').value.trim();
+      saveState();
+      toast('Profile updated');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createInitialState();
+      saveState();
+      renderWorkspace();
+      toast('Demo data reset');
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 7: ADMIN MONITOR DASHBOARD (PIN: 1234)
      * =========================================================================
      */
     function openAdminGate() {
       document.getElementById('admin-pin-input').value = '';
       document.getElementById('admin-pin-error').classList.add('hidden');
       document.getElementById('admin-pin-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
     }
-
-    function openAdminForCurrentChat() {
-      state.adminSelectedChatId = state.activeChatId;
-      openAdminGate();
-    }
-
-    function closeAdminGate() {
-      document.getElementById('admin-pin-modal').classList.add('hidden');
-    }
-
+    function closeAdminGate() { document.getElementById('admin-pin-modal').classList.add('hidden'); }
     function verifyAdminPin(e) {
       e.preventDefault();
-      const val = document.getElementById('admin-pin-input').value.trim();
-      if (val !== BACKEND_CONFIG.adminPin) {
+      if (document.getElementById('admin-pin-input').value.trim() !== BACKEND_CONFIG.ADMIN_PIN) {
         document.getElementById('admin-pin-error').classList.remove('hidden');
         return;
       }
       closeAdminGate();
-      document.getElementById('admin-panel').classList.remove('hidden');
-      renderAdminBody();
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('admin-panel').classList.add('hidden');
-      if (state.activeChatId) renderChatMessages(state.activeChatId);
-      else renderCurrentTab();
-    }
-
-    function selectAdminThread(id) {
-      state.adminSelectedChatId = id;
-      renderAdminBody();
-    }
-
-    function toggleAiAutoReply(personaId) {
-      const t = ensureThread(personaId);
-      t.aiAutoReply = !t.aiAutoReply;
+      state.view = 'admin_dashboard';
       saveState();
-      renderAdminBody();
-      showToast(t.aiAutoReply ? 'AI Auto-Reply ON' : 'Manual Takeover Active');
+      renderWorkspace();
     }
 
-    function sendAdminManualReply(e, personaId) {
-      e.preventDefault();
-      const input = document.getElementById('admin-reply-input');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      pushAdminPersonaMessage(personaId, text);
-    }
-
-    function pushAdminPersonaMessage(personaId, text) {
-      const t = ensureThread(personaId);
-      t.messages.push({ id: 'adm_' + Date.now(), sender: 'persona', text, ts: Date.now(), source: 'manual' });
-      t.stats.manualReplies = (t.stats.manualReplies || 0) + 1;
-      t.lastActive = Date.now();
-      if (state.activeChatId !== personaId) t.unread = (t.unread || 0) + 1;
-      saveState();
-      if (state.activeChatId === personaId) renderChatMessages(personaId);
-      renderAdminBody();
-      showToast('Sent as ' + getPersona(personaId).name);
-    }
-
-    function resetThread(personaId) {
-      const t = ensureThread(personaId);
-      t.messages = [];
-      t.unread = 0;
-      t.stats = { cacheHits: 0, aiFallbacks: 0, manualReplies: 0 };
-      saveState();
-      if (state.activeChatId === personaId) renderChatMessages(personaId);
-      renderAdminBody();
-      showToast('Chat reset');
-    }
-
-    function renderAdminBody() {
-      const body = document.getElementById('admin-body');
+    function renderAdminDashboard(ws) {
       const threads = Object.values(state.threads).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
-
-      if (state.adminSelectedChatId && state.threads[state.adminSelectedChatId]) {
-        const t = state.threads[state.adminSelectedChatId];
-        const p = getPersona(t.personaId);
-        body.innerHTML = `
-          <button onclick="state.adminSelectedChatId=null;renderAdminBody()" class="text-xs font-semibold text-coral flex items-center gap-1 mb-1">
-            ← Back to all chats
-          </button>
-
-          <!-- Thread Control Card -->
-          <div class="bg-paper rounded-2xl border border-line p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <img src="${p.photo}" class="w-10 h-10 rounded-full border border-line object-cover" />
-                <div>
-                  <h3 class="font-display font-bold text-sm text-ink">User ↔ ${escapeHtml(p.name)}</h3>
-                  <p class="text-[10px] text-muted">${t.messages.length} msgs • Cache: ${t.stats.cacheHits||0} | AI: ${t.stats.aiFallbacks||0} | Manual: ${t.stats.manualReplies||0}</p>
-                </div>
-              </div>
-              <button onclick="resetThread('${p.id}')" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 text-red-600 text-[10px] font-semibold">Reset</button>
-            </div>
-
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-cream border border-line">
-              <div>
-                <p class="text-xs font-bold text-ink">AI Auto-Reply</p>
-                <p class="text-[10px] text-muted">${t.aiAutoReply ? 'Bot replies automatically' : 'Paused — you reply manually'}</p>
-              </div>
-              <button onclick="toggleAiAutoReply('${p.id}')"
-                class="w-12 h-6 rounded-full p-0.5 transition ${t.aiAutoReply ? 'bg-online' : 'bg-gray-300'}">
-                <div class="w-5 h-5 rounded-full bg-white shadow transform transition ${t.aiAutoReply ? 'translate-x-6' : 'translate-x-0'}"></div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Full Transcript -->
-          <div class="bg-paper rounded-2xl border border-line p-3 space-y-2 max-h-[300px] overflow-y-auto no-scrollbar">
-            ${t.messages.length === 0 ? `<p class="text-xs text-muted text-center py-6">No messages yet.</p>` : t.messages.map(m => `
-              <div class="flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}">
-                <span class="text-[9px] font-semibold uppercase text-muted mb-0.5 px-1">
-                  ${m.sender === 'user' ? 'User' : p.name + ' • ' + (m.source || 'ai')}
-                </span>
-                <div class="max-w-[85%] px-3 py-2 rounded-xl text-xs ${
-                  m.sender === 'user' ? 'bg-cream border border-line text-ink' : 'bg-coralSoft text-ink border border-coral/20'
-                }">${escapeHtml(m.text)}</div>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Manual Reply as Persona -->
-          <div class="bg-paper rounded-2xl border border-line p-3 space-y-2.5">
-            <p class="text-[11px] font-bold text-ink">Reply manually AS ${escapeHtml(p.name)}:</p>
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              ${ADMIN_CANNED_REPLIES.map(r => `
-                <button onclick="pushAdminPersonaMessage('${p.id}', '${r.replace(/'/g, "\\'")}')"
-                  class="shrink-0 px-2.5 py-1 rounded-full bg-cream border border-line text-[10px] font-medium text-ink hover:border-coral">
-                  ${escapeHtml(r)}
-                </button>
-              `).join('')}
-            </div>
-            <form onsubmit="sendAdminManualReply(event, '${p.id}')" class="flex gap-2">
-              <input id="admin-reply-input" type="text" placeholder="Type as ${escapeHtml(p.name)}..."
-                class="flex-1 px-3 py-2 rounded-xl bg-cream border border-line text-xs focus:outline-none focus:border-coral" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold">Send</button>
-            </form>
-          </div>
-        `;
-        return;
-      }
-
-      // Overview List of all threads
       const totalMsgs = threads.reduce((s, t) => s + t.messages.length, 0);
-      const totalCache = threads.reduce((s, t) => s + (t.stats.cacheHits || 0), 0);
-      const totalAi = threads.reduce((s, t) => s + (t.stats.aiFallbacks || 0), 0);
+      const cacheHits = threads.reduce((s, t) => s + (t.stats.cacheHits || 0), 0);
+      const aiHits = threads.reduce((s, t) => s + (t.stats.aiFallbacks || 0), 0);
+      const manualHits = threads.reduce((s, t) => s + (t.stats.manualReplies || 0), 0);
+      const sel = state.adminSelectedChatId ? state.threads[state.adminSelectedChatId] : threads[0];
 
-      body.innerHTML = `
-        <div class="grid grid-cols-3 gap-2">
-          <div class="bg-paper rounded-2xl border border-line p-3 text-center">
-            <p class="font-display font-bold text-lg text-ink">${totalMsgs}</p>
-            <p class="text-[10px] text-muted">Total Msgs</p>
-          </div>
-          <div class="bg-paper rounded-2xl border border-line p-3 text-center">
-            <p class="font-display font-bold text-lg text-online">${totalCache}</p>
-            <p class="text-[10px] text-muted">Cache Hits</p>
-          </div>
-          <div class="bg-paper rounded-2xl border border-line p-3 text-center">
-            <p class="font-display font-bold text-lg text-coral">${totalAi}</p>
-            <p class="text-[10px] text-muted">AI Fallbacks</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <h3 class="text-xs font-bold text-muted uppercase tracking-wider px-1">All Conversations (${threads.length})</h3>
-          ${threads.map(t => {
-            const p = getPersona(t.personaId);
-            const last = t.messages[t.messages.length - 1];
-            return `
-              <button onclick="selectAdminThread('${p.id}')" class="w-full text-left bg-paper rounded-2xl border border-line p-3 flex items-center gap-3 hover:border-coral transition">
-                <img src="${p.photo}" class="w-10 h-10 rounded-full border border-line object-cover shrink-0" />
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-display font-bold text-sm text-ink truncate">User ↔ ${escapeHtml(p.name)}</span>
-                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${t.aiAutoReply ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
-                      ${t.aiAutoReply ? 'AI ON' : 'MANUAL'}
-                    </span>
-                  </div>
-                  <p class="text-[11px] text-muted truncate mt-0.5">${last ? escapeHtml(last.text) : 'Empty thread'}</p>
-                </div>
+      ws.innerHTML = `
+        <div class="max-w-5xl mx-auto p-4 lg:p-8 space-y-5 animate-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-extrabold text-2xl flex items-center gap-2"><i data-lucide="shield-check" class="w-6 h-6 text-coral"></i> Admin Monitor Dashboard</h2>
+              <p class="text-xs text-muted">Monitor live chats, toggle AI Auto-Reply &amp; export Banglish training logs</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportChatLogsJSON()" class="px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
               </button>
-            `;
-          }).join('')}
-        </div>
+              <button onclick="navigate('discover')" class="px-3.5 py-2 rounded-xl border border-line text-xs font-semibold">Exit</button>
+            </div>
+          </div>
 
-        <div class="bg-paper rounded-2xl border border-line p-3.5 text-[11px] text-muted space-y-1">
-          <p class="font-bold text-ink">Backend Status: ${BACKEND_CONFIG.mode === 'supabase' ? 'Supabase Connected' : 'Demo Local'}</p>
-          <p>To connect Supabase later, update <code>BACKEND_CONFIG</code> at the top of <code>index.html</code> with your Supabase URL, anon key, and Edge Function name.</p>
+          <!-- Metrics -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line p-4"><p class="text-[11px] text-muted">Total Messages</p><p class="font-display font-extrabold text-2xl">${totalMsgs}</p></div>
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line p-4"><p class="text-[11px] text-muted">Cache Hits ($0)</p><p class="font-display font-extrabold text-2xl text-online">${cacheHits}</p></div>
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line p-4"><p class="text-[11px] text-muted">AI Fallbacks</p><p class="font-display font-extrabold text-2xl text-coral">${aiHits}</p></div>
+            <div class="bg-paper dark:bg-[#1D1A17] rounded-2xl border border-line p-4"><p class="text-[11px] text-muted">Manual Admin</p><p class="font-display font-extrabold text-2xl text-sky-500">${manualHits}</p></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Threads -->
+            <div class="space-y-2">
+              ${threads.map(t => {
+                const p = getPersona(t.personaId);
+                return `
+                  <button onclick="state.adminSelectedChatId='${p.id}';renderWorkspace()" class="w-full text-left p-3 rounded-2xl border transition ${sel && sel.personaId===p.id ? 'bg-coralSoft dark:bg-[#2A1F1C] border-coral' : 'bg-paper dark:bg-[#1D1A17] border-line'}">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display font-bold text-sm">User ↔ ${esc(p.name)}</span>
+                      <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${t.aiAutoReply?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-800'}">${t.aiAutoReply?'AI ON':'MANUAL'}</span>
+                    </div>
+                    <p class="text-[11px] text-muted truncate mt-1">${t.messages.length} messages</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Thread Inspector -->
+            <div class="lg:col-span-2 bg-paper dark:bg-[#1D1A17] rounded-3xl border border-line p-4 flex flex-col space-y-3">
+              ${sel ? `
+                <div class="flex items-center justify-between pb-2 border-b border-line">
+                  <div>
+                    <h3 class="font-display font-bold text-sm">Inspecting: User ↔ ${esc(getPersona(sel.personaId).name)}</h3>
+                    <p class="text-[10px] text-muted">Toggle AI Auto-Reply off to reply manually as ${esc(getPersona(sel.personaId).name)}</p>
+                  </div>
+                  <button onclick="toggleThreadAI('${sel.personaId}')" class="w-11 h-6 rounded-full p-0.5 transition ${sel.aiAutoReply?'bg-online':'bg-gray-300'}">
+                    <div class="w-5 h-5 rounded-full bg-white shadow transform transition ${sel.aiAutoReply?'translate-x-5':''}"></div>
+                  </button>
+                </div>
+                <div class="flex-1 max-h-[260px] overflow-y-auto no-scrollbar space-y-2">
+                  ${sel.messages.map(m => `
+                    <div class="flex flex-col ${m.sender==='user'?'items-end':'items-start'}">
+                      <span class="text-[9px] uppercase font-bold text-muted">${m.sender==='user'?'USER':getPersona(sel.personaId).name+' • '+(m.source||'ai')}</span>
+                      <div class="px-3 py-1.5 rounded-xl text-xs ${m.sender==='user'?'bg-cream dark:bg-[#141210] border border-line':'bg-coralSoft text-ink'}">${esc(m.text)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                  ${ADMIN_CANNED.map(c => `<button onclick="adminSend('${sel.personaId}','${c.replace(/'/g,"\\'")}')" class="shrink-0 px-2.5 py-1 rounded-full bg-cream dark:bg-[#141210] border border-line text-[10px]">${esc(c)}</button>`).join('')}
+                </div>
+                <form onsubmit="handleAdminSend(event, '${sel.personaId}')" class="flex gap-2">
+                  <input id="adm-input" type="text" placeholder="Type manual reply as ${esc(getPersona(sel.personaId).name)}..." class="flex-1 px-3 py-2 rounded-xl bg-cream dark:bg-[#141210] border border-line text-xs" />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-coral text-white text-xs font-bold">Send</button>
+                </form>
+              ` : '<p class="text-xs text-muted">No conversations yet.</p>'}
+            </div>
+          </div>
         </div>
       `;
     }
 
-    // Boot App
-    updateBadges();
-    renderCurrentTab();
+    function toggleThreadAI(pid) {
+      const t = ensureThread(pid);
+      t.aiAutoReply = !t.aiAutoReply;
+      saveState();
+      renderWorkspace();
+      toast(t.aiAutoReply ? 'AI Auto-Reply ON' : 'Manual Takeover ON');
+    }
+
+    function handleAdminSend(e, pid) {
+      e.preventDefault();
+      const inp = document.getElementById('adm-input');
+      if (!inp.value.trim()) return;
+      adminSend(pid, inp.value.trim());
+      inp.value = '';
+    }
+
+    function adminSend(pid, text) {
+      const t = ensureThread(pid);
+      t.messages.push({ id: 'adm_' + Date.now(), sender: 'persona', text, ts: Date.now(), source: 'manual', liked: false });
+      t.stats.manualReplies++;
+      t.lastActive = Date.now();
+      saveState();
+      renderWorkspace();
+      toast('Sent as ' + getPersona(pid).name);
+    }
+
+    function exportChatLogsJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `adda-chat-logs-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      toast('Exported chat logs JSON');
+    }
+
+    /**
+     * =========================================================================
+     * MODALS: FILTERS, AD SIMULATOR, CHECKOUT
+     * =========================================================================
+     */
+    function openFiltersModal() {
+      document.getElementById('filter-age').value = state.filters.maxAge;
+      document.getElementById('filter-age-val').textContent = state.filters.maxAge;
+      document.getElementById('filter-dist').value = state.filters.maxDist;
+      document.getElementById('filter-dist-val').textContent = state.filters.maxDist + ' km';
+      document.getElementById('filter-area').value = state.user.area;
+      setFilterType(state.filters.type);
+      document.getElementById('filters-modal').classList.remove('hidden');
+    }
+    function closeFiltersModal() { document.getElementById('filters-modal').classList.add('hidden'); }
+    function setFilterType(t) {
+      state.filters.type = t;
+      document.querySelectorAll('.ft-btn').forEach(b => {
+        const on = b.dataset.ft === t;
+        b.className = `ft-btn py-2 rounded-xl border text-xs font-semibold ${on ? 'bg-coral text-white border-coral' : 'bg-cream dark:bg-[#141210] border-line text-muted'}`;
+      });
+    }
+    function applyFilters() {
+      state.filters.maxAge = parseInt(document.getElementById('filter-age').value, 10);
+      state.filters.maxDist = parseInt(document.getElementById('filter-dist').value, 10);
+      state.user.area = document.getElementById('filter-area').value;
+      state.discoverIndex = 0;
+      closeFiltersModal();
+      saveState();
+      renderWorkspace();
+      toast('Filters applied');
+    }
+
+    function openAdModal(type) {
+      adRewardType = type;
+      document.getElementById('ad-reward-label').textContent = type === 'likes' ? 'Watch to earn +5 Free Likes' : 'Watch to earn 1 Boost';
+      document.getElementById('ad-claim-btn').disabled = true;
+      document.getElementById('ad-progress-bar').style.width = '0%';
+      document.getElementById('ad-modal').classList.remove('hidden');
+      let sec = 15;
+      document.getElementById('ad-timer-text').textContent = `Reward unlocks in ${sec}s...`;
+      clearInterval(adInterval);
+      adInterval = setInterval(() => {
+        sec--;
+        document.getElementById('ad-progress-bar').style.width = `${((15 - sec) / 15) * 100}%`;
+        if (sec <= 0) {
+          clearInterval(adInterval);
+          document.getElementById('ad-timer-text').textContent = 'Ready to claim!';
+          document.getElementById('ad-claim-btn').disabled = false;
+        } else {
+          document.getElementById('ad-timer-text').textContent = `Reward unlocks in ${sec}s...`;
+        }
+      }, 1000);
+    }
+    function cancelAdModal() { clearInterval(adInterval); document.getElementById('ad-modal').classList.add('hidden'); }
+    function claimAdReward() {
+      clearInterval(adInterval);
+      document.getElementById('ad-modal').classList.add('hidden');
+      state.quotas.likesLeft += 5;
+      saveState();
+      toast('+5 Free Likes added!');
+    }
+
+    function openCheckoutModal(title, price, key) {
+      checkoutItem = { title, price, key };
+      document.getElementById('checkout-title').textContent = title;
+      document.getElementById('checkout-price').textContent = price;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function selectPayMethod(m) {
+      selectedPayMethod = m;
+      document.querySelectorAll('.pm-btn').forEach(b => {
+        b.classList.toggle('border-2', b.dataset.pm === m);
+        b.classList.toggle('bg-coralSoft/40', b.dataset.pm === m);
+      });
+    }
+    function completeMockPayment(e) {
+      e.preventDefault();
+      if (!checkoutItem) return;
+      if (checkoutItem.key === 'plus') state.user.plan = 'plus';
+      else if (checkoutItem.key === 'gold') { state.user.plan = 'gold'; state.quotas.superLeft += 5; state.quotas.boostLeft += 1; }
+      else if (checkoutItem.key === 'boost') state.quotas.boostLeft += 1;
+      else if (checkoutItem.key === 'super') state.quotas.superLeft += 5;
+      closeCheckoutModal();
+      saveState();
+      renderWorkspace();
+      toast(`${checkoutItem.title} unlocked via ${selectedPayMethod}!`);
+    }
+
+    // Desktop Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (state.view !== 'discover') return;
+      const deck = getFilteredDeck();
+      const p = deck[state.discoverIndex % deck.length];
+      if (!p) return;
+      if (e.key === 'ArrowLeft') handleSwipe('left', p.id);
+      else if (e.key === 'ArrowRight') handleSwipe('right', p.id);
+      else if (e.key === 'ArrowUp') { e.preventDefault(); openSuperModal(p.id); }
+      else if (e.key.toLowerCase() === 'z') handleRewind();
+      else if (e.key === ' ') { e.preventDefault(); nextPhoto(); }
+    });
+
+    // Boot
+    syncChrome();
+    renderWorkspace();
   </script>
 </body>
 </html>
