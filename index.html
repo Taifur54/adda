@@ -704,6 +704,98 @@
       }
     }
 </style>
+
+<style id="adda-editorial-redesign">
+  :root {
+    --adda-orange:#ff563d;
+    --adda-orange-deep:#eb472f;
+    --adda-cream:#fff8ef;
+    --adda-ink:#241c2a;
+    --adda-muted:#766d70;
+    --adda-line:#eee5dc;
+  }
+  body { background:var(--adda-cream); color:var(--adda-ink); }
+  #onboarding { background:var(--adda-cream)!important; color:var(--adda-ink)!important; }
+  #onboarding > div { padding-top:max(24px,env(safe-area-inset-top)); padding-bottom:max(28px,env(safe-area-inset-bottom)); }
+  #onboarding > div > .relative { max-width:1040px; }
+  #onboarding .font-display { letter-spacing:-.055em; }
+  #onboarding-language > div:last-child,
+  #onboarding-auth > div,
+  #onboarding-welcome > div:last-child {
+    background:#fffdf9!important; border:1px solid #f0e8df!important;
+    border-radius:27px!important; box-shadow:0 18px 55px rgba(45,29,25,.075)!important;
+  }
+  #onboarding .bg-\[\#e45f55\], #onboarding button.bg-\[\#e45f55\] {
+    background:var(--adda-orange)!important;
+  }
+  #onboarding button.bg-\[\#e45f55\]:hover { background:var(--adda-orange-deep)!important; }
+  #onboarding .language-choice { border-radius:18px!important; }
+  #onboarding .language-choice:focus-visible,
+  #onboarding button:focus-visible { outline:3px solid rgba(255,86,61,.25); outline-offset:3px; }
+  .adda-welcome-collage {
+    position:relative; min-height:390px; overflow:hidden; isolation:isolate;
+    border-radius:26px; background:#fff2e7; padding:0 0 104px;
+  }
+  .adda-photo { position:absolute; overflow:hidden; border:5px solid #fffdf9;
+    border-radius:23px; box-shadow:0 14px 28px rgba(44,29,28,.16); background:#eadbd1; }
+  .adda-photo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .adda-photo-one { width:57%; height:60%; left:5%; top:8%; transform:rotate(-7deg); }
+  .adda-photo-two { width:43%; height:48%; right:4%; top:12%; transform:rotate(7deg); }
+  .adda-photo-three { width:43%; height:43%; left:30%; top:35%; transform:rotate(-1deg); z-index:2; }
+  .adda-spark { position:absolute; z-index:3; display:grid; place-items:center; border-radius:50%;
+    width:43px;height:43px; font-size:20px; box-shadow:0 8px 18px rgba(42,25,20,.15); }
+  .adda-spark-one { top:4%;left:48%;color:#ffb72e;font-size:30px;box-shadow:none; }
+  .adda-spark-two { top:29%;right:8%;background:var(--adda-orange);color:white; }
+  .adda-photo-caption { position:absolute; left:7%; bottom:47px; z-index:4; color:var(--adda-ink);
+    background:#fffdf9; border-radius:13px; padding:10px 14px; font-weight:800; font-size:clamp(18px,3vw,25px);
+    letter-spacing:-.045em; box-shadow:0 7px 18px rgba(42,25,20,.09); }
+  .adda-photo-subcaption { position:absolute; left:8%; bottom:19px; z-index:4; color:#786c68; font-size:11px; font-weight:600; }
+  #onboarding-welcome > div:first-child h1 { max-width:560px; font-size:clamp(38px,5.5vw,64px); line-height:.99; }
+  #onboarding-welcome > div:first-child > span { letter-spacing:.13em; }
+  #onboarding-welcome > div:last-child { padding:14px!important; }
+  #welcome-signup { background:var(--adda-orange)!important; border-radius:15px!important; box-shadow:0 9px 20px rgba(255,86,61,.2); }
+  #welcome-login { border-radius:15px!important; }
+  #workspace { background:var(--adda-cream)!important; }
+  #mobile-header { background:#fffdf9!important; }
+  #discover-card { border-radius:27px!important; background:#fffdf9!important; box-shadow:0 17px 48px rgba(42,29,25,.13)!important; }
+  #discover-card > div:first-child { border-radius:27px 27px 0 0!important; }
+  #discover-card .absolute.inset-x-0.bottom-0 h2 { font-size:clamp(28px,7vw,34px)!important; }
+  #discover-card .absolute.inset-x-0.bottom-0 { padding:24px 20px 20px!important; }
+  #workspace .swipe-card + .mt-4 { gap:13px!important; }
+  #workspace .swipe-card + .mt-4 button { border:0!important; box-shadow:0 8px 22px rgba(42,29,25,.10)!important; }
+  #workspace .swipe-card + .mt-4 button:nth-child(4) { background:var(--adda-orange)!important; box-shadow:0 10px 25px rgba(255,86,61,.28)!important; }
+  #mobile-bottom-nav { background:#fffdf9!important; border-top:1px solid #eee5dc!important; box-shadow:0 -8px 24px rgba(43,30,25,.035); }
+  #mobile-bottom-nav .mob-tab { min-height:49px; }
+  #mobile-bottom-nav .mob-tab.text-coral { color:var(--adda-orange)!important; }
+  #workspace .rounded-3xl { border-radius:24px; }
+  #workspace .bg-coral { background:var(--adda-orange)!important; }
+  #workspace .text-coral { color:var(--adda-orange)!important; }
+  #workspace .border-line { border-color:var(--adda-line)!important; }
+  #match-modal > div { border-radius:28px!important; }
+  @media (max-width:640px) {
+    #onboarding > div { padding-left:20px!important; padding-right:20px!important; }
+    #onboarding > div > .relative > .flex.items-center.justify-between { margin-bottom:30px!important; }
+    #onboarding-language { gap:25px!important; }
+    #onboarding-language > div:first-child h1 { font-size:clamp(38px,11vw,49px)!important; max-width:440px; }
+    #onboarding-language > div:first-child p { font-size:14px!important; }
+    #onboarding-language > div:last-child { padding:21px!important; }
+    #onboarding-welcome { gap:20px!important; }
+    #onboarding-welcome > div:first-child h1 { font-size:43px!important; }
+    .adda-welcome-collage { min-height:315px; border-radius:22px; }
+    .adda-photo-one { width:57%;height:57%; }
+    .adda-photo-two { width:43%;height:46%; }
+    .adda-photo-three { width:43%;height:40%;top:34%; }
+    .adda-photo-caption { font-size:18px;bottom:44px; }
+    #onboarding-auth > div { padding:24px!important; }
+    #workspace .swipe-card + .mt-4 button:nth-child(2),
+    #workspace .swipe-card + .mt-4 button:nth-child(4) { width:56px;height:56px; }
+  }
+  @media (min-width:641px) and (max-width:1023px) {
+    #onboarding-welcome { gap:25px!important; }
+    .adda-welcome-collage { min-height:340px; }
+  }
+</style>
+
 </head>
 <body class="bg-cream text-ink dark:bg-[#141210] dark:text-[#F4EFEA]">
 
@@ -717,7 +809,14 @@
           <div><span class="inline-flex items-center gap-2 rounded-full bg-white border border-[#eee5dd] px-3 py-1.5 text-[10px] font-extrabold tracking-widest text-[#d45c52]"><span class="w-1.5 h-1.5 rounded-full bg-[#e45f55]"></span> A NEW WAY TO MEET</span><h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.04] tracking-[-.06em] mt-5">Every great connection starts with an <span class="text-[#e45f55]">adda.</span></h1><p class="text-sm sm:text-base text-[#887c73] leading-relaxed mt-5 max-w-md">A little conversation can turn into something wonderful. First, choose the language you feel most at home in.</p><div class="mt-8 flex items-center gap-3 text-xs text-[#887c73]"><span class="flex -space-x-2"><span class="w-8 h-8 rounded-full bg-[#f2c9bd] border-2 border-[#f7f3ef]"></span><span class="w-8 h-8 rounded-full bg-[#d6e3dc] border-2 border-[#f7f3ef]"></span><span class="w-8 h-8 rounded-full bg-[#e9d9b9] border-2 border-[#f7f3ef]"></span></span><span>Made for conversations that feel like you.</span></div></div>
           <div class="bg-white/90 backdrop-blur rounded-[30px] border border-white p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center mb-5"><i data-lucide="languages" class="w-6 h-6"></i></div><p class="text-[10px] uppercase tracking-[.18em] text-[#a09287] font-extrabold">STEP 01 / LANGUAGE</p><h2 class="font-display text-2xl font-extrabold mt-2">Choose your language</h2><p class="text-xs text-[#887c73] mt-1">ভাষা বেছে নিন</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6"><button onclick="chooseLanguage('en')" class="language-choice group text-left rounded-2xl border-2 border-[#e45f55] bg-[#fff5f2] p-4 hover:-translate-y-0.5 transition"><span class="text-2xl">🇬🇧</span><span class="block font-extrabold mt-2">English</span><span class="block text-[11px] text-[#887c73] mt-0.5">Continue in English</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850]"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> SELECTED</span></button><button onclick="chooseLanguage('bn')" class="language-choice group text-left rounded-2xl border-2 border-[#eee5dd] bg-white p-4 hover:-translate-y-0.5 hover:border-[#e45f55] transition"><span class="text-2xl">🇧🇩</span><span class="block font-extrabold mt-2">বাংলা</span><span class="block text-[11px] text-[#887c73] mt-0.5">বাংলায় চালিয়ে যান</span><span class="language-check mt-3 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#d95850] opacity-0"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> নির্বাচিত</span></button></div><button onclick="continueFromLanguage()" class="w-full mt-5 rounded-2xl bg-[#e45f55] hover:bg-[#c94e47] text-white py-3.5 text-sm font-extrabold shadow-lg shadow-[#e45f55]/20">Continue <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button><p class="text-[10px] text-center text-[#a09287] mt-4">You can change this anytime in settings.</p></div>
         </div>
-        <div id="onboarding-welcome" class="hidden animate-in grid lg:grid-cols-2 gap-10 items-center"><div><span class="text-[10px] tracking-[.2em] uppercase font-extrabold text-[#d95850]">YOUR NEXT CHAPTER STARTS HERE</span><h1 id="welcome-title" class="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-.06em] mt-4">Meet someone. Start an adda.</h1><p id="welcome-copy" class="text-[#887c73] leading-relaxed mt-5 max-w-md">Discover people nearby, find shared interests and make room for real conversations.</p><div class="flex flex-wrap gap-2 mt-7"><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">♡ Meaningful matches</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">✦ Shared interests</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">☕ Local adda</span></div></div><div class="bg-white rounded-[30px] p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)] border border-white"><div class="rounded-[24px] bg-gradient-to-br from-[#f6c7bb] via-[#f4dfd0] to-[#d7e6dd] p-6 min-h-56 flex flex-col justify-between"><div class="flex justify-between"><span class="bg-white/70 rounded-full px-3 py-1 text-[10px] font-extrabold">ADDA</span><i data-lucide="heart" class="w-6 h-6 text-[#d95850]"></i></div><div><p class="font-display text-3xl font-extrabold tracking-tight">A good hello<br/>can go places.</p><p class="text-xs mt-2 text-[#6d554c]">ঢাকা থেকে, আপনার গল্পের শুরু।</p></div></div><button onclick="showAuth('signup')" id="welcome-signup" class="w-full mt-5 rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create your account</button><button onclick="showAuth('login')" id="welcome-login" class="w-full mt-2 rounded-2xl border border-[#eee5dd] py-3.5 font-bold text-sm">I already have an account</button><button onclick="enterAsGuest()" id="welcome-guest" class="w-full mt-3 text-xs font-bold text-[#887c73] hover:text-[#d95850]">Explore first</button><button onclick="backToLanguage()" class="mt-4 text-[11px] text-[#a09287] font-semibold">← Change language</button></div></div>
+        <div id="onboarding-welcome" class="hidden animate-in grid lg:grid-cols-2 gap-10 items-center"><div><span class="text-[10px] tracking-[.2em] uppercase font-extrabold text-[#d95850]">YOUR NEXT CHAPTER STARTS HERE</span><h1 id="welcome-title" class="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-.06em] mt-4">Meet someone. Start an adda.</h1><p id="welcome-copy" class="text-[#887c73] leading-relaxed mt-5 max-w-md">Discover people nearby, find shared interests and make room for real conversations.</p><div class="flex flex-wrap gap-2 mt-7"><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">♡ Meaningful matches</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">✦ Shared interests</span><span class="rounded-full bg-white border border-[#eee5dd] px-3 py-2 text-xs font-semibold">☕ Local adda</span></div></div><div class="bg-white rounded-[30px] p-6 sm:p-8 shadow-[0_25px_80px_rgba(53,34,24,.10)] border border-white"><div class="adda-welcome-collage" aria-label="People connecting">
+              <div class="adda-photo adda-photo-one"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85" alt="Friends sharing a moment"></div>
+              <div class="adda-photo adda-photo-two"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=85" alt="Portrait"></div>
+              <div class="adda-photo adda-photo-three"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=85" alt="Portrait"></div>
+              <span class="adda-spark adda-spark-one">✦</span><span class="adda-spark adda-spark-two">♥</span>
+              <div class="adda-photo-caption">A good hello can go places.</div>
+              <div class="adda-photo-subcaption">ঢাকা থেকে, আপনার গল্পের শুরু।</div>
+            </div><button onclick="showAuth('signup')" id="welcome-signup" class="w-full mt-5 rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create your account</button><button onclick="showAuth('login')" id="welcome-login" class="w-full mt-2 rounded-2xl border border-[#eee5dd] py-3.5 font-bold text-sm">I already have an account</button><button onclick="enterAsGuest()" id="welcome-guest" class="w-full mt-3 text-xs font-bold text-[#887c73] hover:text-[#d95850]">Explore first</button><button onclick="backToLanguage()" class="mt-4 text-[11px] text-[#a09287] font-semibold">← Change language</button></div></div>
         <div id="onboarding-auth" class="hidden animate-in max-w-xl mx-auto"><button onclick="backToWelcome()" class="text-xs font-bold text-[#887c73] mb-5">← Back</button><div class="bg-white rounded-[30px] border border-white p-6 sm:p-9 shadow-[0_25px_80px_rgba(53,34,24,.10)]"><div class="w-12 h-12 rounded-2xl bg-[#fff0ed] text-[#e45f55] grid place-items-center"><i data-lucide="user-round-plus" class="w-6 h-6"></i></div><h2 id="auth-title" class="font-display text-3xl font-extrabold mt-4">Create your account</h2><p id="auth-copy" class="text-sm text-[#887c73] mt-2">Your next favourite conversation is one step away.</p><form onsubmit="submitAuth(event)" class="space-y-3 mt-6"><div id="auth-name-wrap"><label class="text-xs font-bold">Your name<input id="auth-name" required placeholder="What should we call you?" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label></div><label class="block text-xs font-bold" id="auth-identity-label">Email address<input id="auth-identity" type="email" autocomplete="email" required placeholder="you@example.com" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><label class="block text-xs font-bold">Password<input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="mt-1.5 w-full rounded-xl border border-[#e9dfd7] px-4 py-3 text-sm" /></label><button id="auth-submit" class="w-full rounded-2xl bg-[#e45f55] text-white py-3.5 font-extrabold text-sm">Create account</button></form><div class="text-right mt-2"><button type="button" id="forgot-password" onclick="sendPasswordReset()" class="text-[11px] font-bold text-[#d95850]">Forgot password?</button></div><p id="auth-note" class="text-[10px] text-[#9a8e84] mt-4 leading-relaxed">Use your email and password. Phone OTP can be added after an SMS provider is configured.</p></div></div>
       </div>
     </div>
