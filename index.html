@@ -91,6 +91,24 @@ dialog[open]{animation:up .25s ease}
 dialog::backdrop{background:rgba(25,15,20,.55)}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 18px;font-weight:600;font-size:13px;z-index:9;text-align:center}
 #toast:empty{display:none}
+.hero{background:radial-gradient(circle closest-side,var(--soft) 0 98%,transparent 100%);padding:4px 16px}
+.hero svg.art{max-height:32dvh}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.strip div{border-radius:16px;padding:8px 4px;text-align:center;font-size:11px;font-weight:700;color:#241C2A;--ink:#241C2A}
+.strip svg.art{height:38px}
+.gtile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;border-radius:24px;padding:14px;min-height:184px;color:#241C2A;--ink:#241C2A;box-shadow:0 6px 18px rgba(40,20,20,.08);transition:transform .15s}
+.gtile:active{transform:scale(.97)}
+.gtile svg.art{height:96px}
+.gtile b{display:block;font-size:15px;line-height:1.25}
+.gtile small{font-size:12px;font-weight:600;color:#54484e}
+.gtile.wide{grid-column:1/-1}.gtile.wide svg.art{height:150px}
+.gtile .tag{position:absolute;top:10px;right:10px}
+.g-ludo{background:#FFD9CF}.g-tictactoe{background:#CFEBDD}.g-carrom{background:#FFE7AE}.g-cards29{background:#D9DEFA}.g-lovequiz{background:#F4D6EC}
+.profile:nth-child(odd) .ph{background:radial-gradient(circle at 50% 38%,#FFE7AE55,transparent 60%)}
+main>.stack,main>h2,main>.discover{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.btn:active,.round:active,.chip:active{transform:scale(.96)}
+.btn:not(.alt){box-shadow:0 8px 20px rgba(201,55,31,.22)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -125,11 +143,23 @@ const GENDERS = () => ({woman:t('Woman','নারী'), man:t('Man','পুর�
 const P = (d, c='') => `<path pathLength="1" class="${c}" d="${d}"/>`;
 const svg = (body, box='0 0 200 140') => `<svg class="art" viewBox="${box}" aria-hidden="true">${body}</svg>`;
 const ART = {
-  faces: svg(P('M8 128C30 124 40 108 38 92C22 90 28 80 34 72C28 50 46 24 72 28C92 31 98 50 94 62C92 68 100 74 97 77C90 79 96 86 92 90C96 96 82 96 80 104C79 118 92 126 100 126C108 126 121 118 120 104C118 96 104 96 108 90C104 86 110 79 103 77C100 74 108 68 106 62C102 50 108 31 128 28C154 24 172 50 166 72C172 80 178 90 162 92C160 108 170 124 192 128') + P('M100 40C84 28 80 14 90 9C96 6 100 12 100 16C100 12 104 6 110 9C120 14 116 28 100 40','c')),
+  faces: svg(
+    // woman: long hair, teep, earrings, saree drape
+    P('M62 30C40 30 30 48 32 68C34 90 26 104 16 112C30 118 44 112 48 100M62 30C84 30 94 48 92 68C90 90 96 104 108 112C96 118 82 112 78 100')+
+    P('M44 58C46 80 52 92 62 92C73 92 80 80 80 62C68 60 56 52 52 44C50 52 48 56 44 58M55 92V104M69 92V104')+
+    P('M55 104C40 108 24 118 20 146M69 104C84 108 96 118 102 146M76 108C66 126 48 138 30 142')+
+    P('M50 66q4 3 8 0M67 66q4 3 8 0M56 79q6 5 13 0')+P('M62.500 55h.1M45 76v5M80 76v5','c')+
+    // man: short hair, trimmed beard, panjabi collar
+    P('M118 56C114 36 126 28 140 29C158 28 168 40 164 58C158 56 154 48 152 44C142 52 130 54 118 56Z')+
+    P('M118 56V68C120 84 128 94 141 94C154 94 162 84 164 68V58M118 70C124 76 130 80 134 80Q141 76 148 80C152 80 158 76 164 70M132 93V104M150 93V104')+
+    P('M132 104C116 108 106 118 102 146M150 104C168 108 180 120 184 146M132 104L141 114L150 104M141 114V136')+
+    P('M128 64q4-3 8 0M146 64q4-3 8 0M135 84q6 4 12 0')+P('M101 30C88 20 85 9 93 5C98 3 101 7 101 10C101 7 105 3 110 5C118 9 114 21 101 30','c'), '0 0 200 150'),
   cha: svg(P('M10 122C44 122 50 118 62 118C48 108 46 84 46 68H132C132 96 122 112 110 118C130 118 150 122 190 122') + P('M132 76C160 72 160 104 126 104') + P('M72 56C60 44 84 36 72 20M96 56C84 42 112 34 96 12M118 56C108 46 128 38 118 24','c')),
   nouka: svg(P('M10 90C22 92 30 100 40 110C70 122 130 122 160 110C172 100 180 90 192 82C176 98 140 100 100 100C62 100 30 98 10 90') + P('M62 100C64 72 82 62 102 62C124 62 138 74 140 100M150 106L176 36') + P('M16 126q12-8 24 0t24 0t24 0t24 0t24 0t24 0t24 0','c') + P('M50 34a14 14 0 1 0 .1 0','c')),
   rickshaw: svg(P('M48 82a26 26 0 1 0 .1 0M158 90a22 22 0 1 0 .1 0') + P('M48 108L70 72H112L158 112L140 66H128M140 66L132 58M112 72L96 108H48M96 108L106 116') + P('M20 72C18 36 50 18 82 34C92 40 96 56 96 72H20C36 60 44 44 50 26','c')),
   dice: svg(P('M44 46L90 36C96 35 100 38 101 44L110 90C111 96 108 100 102 101L56 110C50 111 46 108 45 102L36 56C35 50 38 47 44 46') + P('M116 54L156 68C162 70 164 74 162 80L148 118C146 124 142 126 136 124L108 114') + P('M57 63h.5M73 74h.5M89 85h.5M136 84h.5M140 104h.5M10 126C50 134 150 134 190 122','c')),
+  ludo: svg(P('M46 14H154Q166 14 166 26V114Q166 126 154 126H46Q34 126 34 114V26Q34 14 46 14ZM82 14V126M118 14V126M34 52H166M34 88H166M82 52L118 88M118 52L82 88')+P('M58 24a9 9 0 1 0 .1 0M142 98a9 9 0 1 0 .1 0M142 24a9 9 0 1 0 .1 0M58 98a9 9 0 1 0 .1 0','c')),
+  quiz: svg(P('M36 24H128Q140 24 140 36V72Q140 84 128 84H76L52 104V84H36Q24 84 24 72V36Q24 24 36 24ZM152 52H164Q176 52 176 64V96Q176 108 164 108H158V124L138 108H96')+P('M68 46C68 32 96 32 96 46C96 56 82 54 82 64M82 73h.1','c')),
   cross: svg(P('M80 18C78 60 82 90 78 124M126 18C124 50 130 92 124 124M40 52C80 48 130 56 166 50M38 92C90 96 120 88 168 92')+P('M48 22l20 20M68 22L48 42M148 112a12 12 0 1 0 .1 0M102 60a12 12 0 1 0 .1 0','c')),
   carrom: svg(P('M46 16H154Q164 16 164 26V114Q164 124 154 124H46Q36 124 36 114V26Q36 16 46 16ZM50 30a8 8 0 1 0 .1 0M150 30a8 8 0 1 0 .1 0M50 94a8 8 0 1 0 .1 0M150 94a8 8 0 1 0 .1 0')+P('M100 46a24 24 0 1 0 .1 0M100 61a9 9 0 1 0 .1 0','c')),
   cards: svg(P('M58 36L98 26L120 112L80 122ZM98 26L140 34L122 120')+P('M89 62C82 54 74 66 92 84C104 66 96 56 89 62','c')),
@@ -145,6 +175,8 @@ const ICON = {
   undo:'<path d="M9 7L4 11l5 4M4 11h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>', back:'<path d="M15 5l-7 7 7 7"/>',
   send:'<path d="M4 12l16-8-6 17-3-7z"/>', more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'
 };
+const GAME_ART={ludo:'ludo',tictactoe:'cross',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
+const gameArt = slug => ART[GAME_ART[slug]] || ART.dice;
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 function toast(m){ const el=$('#toast'); el.textContent=m; clearTimeout(toast.h); toast.h=setTimeout(()=>el.textContent='',3200); }
@@ -360,12 +392,26 @@ async function renderLikes(id){
     <div class="grid2" aria-hidden="true">${'<div class="blur"></div>'.repeat(Math.min(hidden,4))}</div>
     ${hidden?`<button class="btn" data-act="gold">${t('See who with Gold','Gold দিয়ে দেখুন কারা')}</button>`:''}</div>`);
 }
+const GAME_TEXT={ludo:['The classic, for two','দুজনের চিরচেনা খেলা'],tictactoe:['Quick rounds','ঝটপট খেলা'],carrom:['Aim, flick, win','টিপ করে মারুন'],cards29:['Desi card night','তাসের আড্ডা'],lovequiz:['A couple quiz','জুটির কুইজ']};
 async function renderGames(id){
   const games=await api.games(); if(id!==renderId) return;
-  shell(`<div class="stack">${ART.dice}<h2>${t('Play together','একসাথে খেলুন')}</h2><p class="muted">${t('Open a match to send an invite. Your partner can accept premium games for free.','ম্যাচের চ্যাট থেকে ডাকুন। প্রিমিয়াম গেমের আমন্ত্রণ অন্যজন ফ্রিতে নিতে পারবেন।')}</p>
-    <div class="grid2">${games.map(g=>`<button class="card tile" data-act="game" data-slug="${g.slug}">${ART[{ludo:'dice',tictactoe:'cross',carrom:'carrom',cards29:'cards'}[g.slug]]||ART.hearts}<b>${esc(t(g.name_en,g.name_bn))}</b>
-      ${g.is_premium?'<span class="tag">✦ PLUS</span>':`<span class="muted">${t('Free','ফ্রি')}</span>`}</button>`).join('')}</div>
+  shell(`<div class="stack"><div><h2>${t('Play together','একসাথে খেলুন')}</h2><p class="muted">${t('Pick a game, then pick a match. Your match joins free.','গেম বাছুন, তারপর ম্যাচ। অন্যজন ফ্রিতে খেলবেন।')}</p></div>
+    <div class="grid2">${games.map((g,i)=>`<button class="gtile g-${esc(g.slug)} ${i===0?'wide':''}" data-game="${esc(g.slug)}">${g.is_premium?'<span class="tag">✦ PLUS</span>':`<span class="tag">${t('FREE','ফ্রি')}</span>`}${gameArt(g.slug)}
+      <span><b>${esc(t(g.name_en,g.name_bn))}</b><small>${esc(t(...(GAME_TEXT[g.slug]||['',''])))}</small></span></button>`).join('')}</div>
     <div class="card">${ART.cha}<h3>${t('Adda rooms','আড্ডা রুম')}</h3><p class="muted">${t('Group hangouts are coming soon.','গ্রুপ আড্ডা শিগগিরই আসছে।')}</p></div></div>`);
+  $('#main').onclick=e=>{const b=e.target.closest('[data-game]');if(b)pickMatch(games.find(g=>g.slug===b.dataset.game)).catch(fail)};
+}
+async function invite(c,g){
+  if(g.is_premium&&me.plan==='free') return upsell(t('Send premium game invites with Plus. Your partner plays free.','Plus দিয়ে প্রিমিয়াম গেমে ডাকুন। অন্যজন ফ্রিতে খেলবেন।'));
+  try{await api.invite(c,g.slug);openChat(c)}catch(e){fail(e.code==='23505'?new Error(t('That invite is already waiting.','আমন্ত্রণটি আগেই পাঠানো আছে।')):e)}
+}
+async function pickMatch(g){
+  const list=await api.chats();
+  sheet(t(g.name_en,g.name_bn),`<div class="gtile wide g-${esc(g.slug)}">${gameArt(g.slug)}</div>
+    ${list.length?`<p class="muted">${t('Who do you want to play with?','কার সাথে খেলবেন?')}</p>${list.map((c,i)=>`<button class="item" data-m="${i}">${avatar(c.person)}<b class="grow">${esc(c.person.name)}</b><span class="btn sm">${t('Invite','ডাকুন')}</span></button>`).join('')}`
+    :`<p class="muted">${t('You need a match first.','আগে একটি ম্যাচ লাগবে।')}</p><button class="btn" id="go-find">${t('Find people','মানুষ খুঁজুন')}</button>`}`);
+  $('#sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{close();invite(list[b.dataset.m],g)});
+  const f=$('#go-find'); if(f) f.onclick=()=>{close();go('discover')};
 }
 async function renderChats(id){
   const list=await api.chats(); if(id!==renderId) return;
@@ -404,12 +450,8 @@ async function renderChat(id){
   $('#c-more').onclick=()=>safety(c);
 }
 function pickGame(c,games){
-  sheet(t('Invite to play','খেলতে ডাকুন'),games.map(g=>`<button class="btn alt" data-g="${g.slug}">${esc(t(g.name_en,g.name_bn))} ${g.is_premium?'<span class="tag">✦ PLUS</span>':''}</button>`).join(''));
-  $('#sheet').querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{
-    const g=games.find(x=>x.slug===b.dataset.g); close();
-    if(g.is_premium&&me.plan==='free') return upsell(t('Send premium game invites with Plus. Your partner plays free.','Plus দিয়ে প্রিমিয়াম গেমে ডাকুন। অন্যজন ফ্রিতে খেলবেন।'));
-    try{await api.invite(c,g.slug);render()}catch(e){fail(e.code==='23505'?new Error(t('That invite is already waiting.','আমন্ত্রণটি আগেই পাঠানো আছে।')):e)}
-  });
+  sheet(t('Invite to play','খেলতে ডাকুন'),`<div class="grid2">${games.map(g=>`<button class="gtile g-${esc(g.slug)}" data-g="${esc(g.slug)}">${g.is_premium?'<span class="tag">✦ PLUS</span>':''}${gameArt(g.slug)}<b>${esc(t(g.name_en,g.name_bn))}</b></button>`).join('')}</div>`);
+  $('#sheet').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{close();invite(c,games.find(x=>x.slug===b.dataset.g))});
 }
 function playGame(v,c,name){
   sheet(name,`<div id="game-root"></div>`);
@@ -496,9 +538,10 @@ function plans(){
 function welcome(){
   stopListening(); api=null;
   $('#app').innerHTML=`<header><span class="logo">${icon('chat')}Adda</span><button class="chip" id="w-lang">${t('বাংলা','English')}</button></header>
-  <main><div class="stack" style="justify-content:center;min-height:100%">${ART.faces}
+  <main><div class="stack" style="justify-content:center;min-height:100%;text-align:center"><div class="hero">${ART.faces}</div>
     <h1>${t('Meet someone. Play. Start an adda.','পরিচিত হন। খেলুন। আড্ডা দিন।')}</h1>
-    <p class="muted">${t('Swipe, match, chat and play Ludo together. Made for Bangladesh. 18+ only.','সোয়াইপ, ম্যাচ, চ্যাট আর একসাথে লুডু। বাংলাদেশের জন্য। শুধু ১৮+।')}</p>
+    <p class="muted">${t('Swipe, match, chat and play together. Made for Bangladesh. 18+ only.','সোয়াইপ, ম্যাচ, চ্যাট আর একসাথে খেলা। বাংলাদেশের জন্য। শুধু ১৮+।')}</p>
+    <div class="strip">${[['ludo',t('Ludo','লুডু')],['carrom',t('Carrom','ক্যারম')],['cards29',t('29','২৯')],['lovequiz',t('Quiz','কুইজ')]].map(([g,n])=>`<div class="g-${g}">${gameArt(g)}${n}</div>`).join('')}</div>
     <button class="btn" data-act="signup">${t('Create account','অ্যাকাউন্ট খুলুন')}</button><button class="btn alt" data-act="login">${t('Log in','লগ ইন')}</button><button class="link" data-act="guest">${t('Explore first','আগে ঘুরে দেখুন')}</button></div></main>`;
   $('#w-lang').onclick=()=>{setLang();welcome()};
 }
@@ -538,7 +581,6 @@ document.addEventListener('click',async e=>{
   }
   if(a==='rewind'){if(me.plan==='free')return upsell(t('Passed too fast? Plus lets you rewind.','ভুল করে বাদ দিলেন? Plus দিয়ে ফেরান।'));try{await api.rewind();render()}catch(err){fail(err)}return}
   if(a==='plus'||a==='gold') return plans();
-  if(a==='game'){toast(t('Open a match and tap the game button to invite.','ম্যাচের চ্যাট খুলে গেম বাটন চাপুন।'));return go('chats')}
   if(a==='edit') return editProfile(false);
   if(a==='lang'){setLang();return render()}
   if(a==='theme'){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';store.set('adda_theme',d.dataset.theme);return}
