@@ -620,6 +620,47 @@
       #mobile-bottom-nav *,#mobile-header *,#discover-card * { transition:none!important; }
     }
 
+  
+
+    /* ADDA MOBILE FIX: lock the page to the viewport horizontally.
+       Vertical scrolling remains enabled in the workspace. */
+    @media (max-width: 767px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important; /* hidden is more widely supported than clip on mobile Safari */
+        overscroll-behavior-x: none !important;
+        touch-action: pan-y;
+      }
+      body { position: relative; }
+      #app {
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        overflow-y: hidden !important;
+      }
+      #workspace {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior-x: none !important;
+        touch-action: pan-y;
+      }
+      #workspace > *, #workspace .animate-in, #workspace .max-w-4xl,
+      #workspace .max-w-5xl, #workspace .max-w-6xl {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      /* Keep intentional horizontal chip/photo rows scrollable. */
+      #workspace .overflow-x-auto, #sidebar-matches-row {
+        max-width: 100% !important;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-cream text-ink dark:bg-[#141210] dark:text-[#F4EFEA]">
