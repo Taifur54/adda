@@ -142,6 +142,28 @@ main>.stack,main>h2,main>.discover{animation:fade .3s ease}
   dialog{margin:auto;border-radius:28px}
   .keys{display:block}
 }
+.g-four{background:#CDE6F8}.g-dots{background:#E3EFC4}
+.gtile:disabled{opacity:.6}
+dialog.playing{max-height:100dvh;height:100dvh;border-radius:0}
+.turn{text-align:center;font-weight:800;font-size:18px}.turn.mine{color:var(--brand)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.ttt,.four,.dots,.ludo{width:min(100%,52dvh,400px);margin-inline:auto}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ttt button{aspect-ratio:1;border-radius:18px;background:var(--card);border:1.5px solid var(--line);font-size:44px;font-weight:700}
+.ttt button:disabled{opacity:1}
+.four{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#2b4a7a;padding:8px;border-radius:18px}
+.four button{aspect-ratio:1;padding:0}.four button:disabled{opacity:1}
+.four i{display:block;width:100%;height:100%;border-radius:50%}.four i.new{animation:drop .35s ease}
+@keyframes drop{from{transform:translateY(-120px)}}
+.dots{display:grid;grid-template-columns:repeat(4,22px 1fr) 22px;grid-template-rows:repeat(4,22px 1fr) 22px;aspect-ratio:1}
+.dots b{width:10px;height:10px;border-radius:50%;background:var(--ink);place-self:center}
+.ln{display:grid;place-items:center;padding:0;min-width:0;min-height:0}.ln:disabled{opacity:1}
+.ln i{display:block;border-radius:4px;background:var(--line)}.ln.h i{width:100%;height:7px}.ln.v i{width:7px;height:100%}
+.ludo{display:block;border-radius:12px;border:2px solid var(--line)}
+.ludo g.can{cursor:pointer}.ludo .ring{animation:pulse 1s ease infinite alternate}
+@keyframes pulse{to{stroke-opacity:.15}}
+.die{display:grid;grid-template-columns:repeat(3,1fr);width:48px;height:48px;padding:6px;border-radius:12px;background:#fff;border:2px solid #241C2A}
+.die i.on{background:#241C2A;border-radius:50%;margin:1.5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -155,13 +177,6 @@ main>.stack,main>h2,main>.discover{animation:fade .3s ease}
 /* ---------- config: the publishable key is safe in the browser ---------- */
 const SUPABASE_URL = 'https://aupcybirlmwvhlvwtgfc.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_qF6e-rsm1_xuYJM96-A36Q_LQk22v0X';
-
-/* ---------- games outlet ----------
-   Add a game later with a script that does:
-   AddaGames.ludo = { mount(el, ctx) { ... } }
-   ctx = { matchId, inviteId, me, partner, supabase }
-   The slug must match a row in the public.games table. */
-window.AddaGames = {};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,6 +206,8 @@ const ART = {
   nouka: svg(P('M10 90C22 92 30 100 40 110C70 122 130 122 160 110C172 100 180 90 192 82C176 98 140 100 100 100C62 100 30 98 10 90') + P('M62 100C64 72 82 62 102 62C124 62 138 74 140 100M150 106L176 36') + P('M16 126q12-8 24 0t24 0t24 0t24 0t24 0t24 0t24 0','c') + P('M50 34a14 14 0 1 0 .1 0','c')),
   rickshaw: svg(P('M48 82a26 26 0 1 0 .1 0M158 90a22 22 0 1 0 .1 0') + P('M48 108L70 72H112L158 112L140 66H128M140 66L132 58M112 72L96 108H48M96 108L106 116') + P('M20 72C18 36 50 18 82 34C92 40 96 56 96 72H20C36 60 44 44 50 26','c')),
   dice: svg(P('M44 46L90 36C96 35 100 38 101 44L110 90C111 96 108 100 102 101L56 110C50 111 46 108 45 102L36 56C35 50 38 47 44 46') + P('M116 54L156 68C162 70 164 74 162 80L148 118C146 124 142 126 136 124L108 114') + P('M57 63h.5M73 74h.5M89 85h.5M136 84h.5M140 104h.5M10 126C50 134 150 134 190 122','c')),
+  four: svg(P('M40 20H160Q170 20 170 30V112Q170 122 160 122H40Q30 122 30 112V30Q30 20 40 20ZM40 122L30 134M160 122L170 134')+P('M55 36a9 9 0 1 0 .1 0M85 36a9 9 0 1 0 .1 0M115 36a9 9 0 1 0 .1 0M145 36a9 9 0 1 0 .1 0M55 62a9 9 0 1 0 .1 0M85 62a9 9 0 1 0 .1 0M115 62a9 9 0 1 0 .1 0M145 62a9 9 0 1 0 .1 0')+P('M55 88a9 9 0 1 0 .1 0M85 88a9 9 0 1 0 .1 0M115 88a9 9 0 1 0 .1 0M145 88a9 9 0 1 0 .1 0','c')),
+  dots: svg(P('M55 25H100V70H55ZM100 70H145V115H100')+P('M100 25H145M55 115h.1','c')+'<g stroke-width="9">'+P('M55 25h.1M100 25h.1M145 25h.1M55 70h.1M100 70h.1M145 70h.1M55 115h.1M100 115h.1M145 115h.1')+'</g>'),
   ludo: svg(P('M46 14H154Q166 14 166 26V114Q166 126 154 126H46Q34 126 34 114V26Q34 14 46 14ZM82 14V126M118 14V126M34 52H166M34 88H166M82 52L118 88M118 52L82 88')+P('M58 24a9 9 0 1 0 .1 0M142 98a9 9 0 1 0 .1 0M142 24a9 9 0 1 0 .1 0M58 98a9 9 0 1 0 .1 0','c')),
   quiz: svg(P('M36 24H128Q140 24 140 36V72Q140 84 128 84H76L52 104V84H36Q24 84 24 72V36Q24 24 36 24ZM152 52H164Q176 52 176 64V96Q176 108 164 108H158V124L138 108H96')+P('M68 46C68 32 96 32 96 46C96 56 82 54 82 64M82 73h.1','c')),
   cross: svg(P('M80 18C78 60 82 90 78 124M126 18C124 50 130 92 124 124M40 52C80 48 130 56 166 50M38 92C90 96 120 88 168 92')+P('M48 22l20 20M68 22L48 42M148 112a12 12 0 1 0 .1 0M102 60a12 12 0 1 0 .1 0','c')),
@@ -208,7 +225,7 @@ const ICON = {
   undo:'<path d="M9 7L4 11l5 4M4 11h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>', back:'<path d="M15 5l-7 7 7 7"/>',
   send:'<path d="M4 12l16-8-6 17-3-7z"/>', more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'
 };
-const GAME_ART={ludo:'ludo',tictactoe:'cross',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
+const GAME_ART={ludo:'ludo',tictactoe:'cross',four:'four',dots:'dots',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
 const gameArt = slug => ART[GAME_ART[slug]] || ART.dice;
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -223,9 +240,13 @@ const avatar = p => p.photo ? `<img class="av" src="${esc(p.photo)}" alt="">` : 
 
 /* ---------- backends: demo (explore first) and live (Supabase) ---------- */
 const GAME_LIST = [
-  {slug:'ludo',name_en:'Ludo',name_bn:'লুডু',is_premium:false},{slug:'tictactoe',name_en:'Cross & Zero',name_bn:'কাটাকুটি',is_premium:false},
-  {slug:'carrom',name_en:'Carrom',name_bn:'ক্যারম',is_premium:true},{slug:'cards29',name_en:'29',name_bn:'টুয়েন্টি নাইন',is_premium:true},
-  {slug:'lovequiz',name_en:'How well do you know me?',name_bn:'আমাকে কতটা চেনো?',is_premium:true}];
+  {slug:'ludo',name_en:'Ludo',name_bn:'লুডু',is_premium:false},
+  {slug:'tictactoe',name_en:'Cross & Zero',name_bn:'কাটাকুটি',is_premium:false},
+  {slug:'four',name_en:'Four in a Row',name_bn:'চার গুটি',is_premium:false},
+  {slug:'dots',name_en:'Dots & Boxes',name_bn:'ডট বক্স',is_premium:true},
+  {slug:'lovequiz',name_en:'How well do you know me?',name_bn:'আমাকে কতটা চেনো?',is_premium:true},
+  {slug:'carrom',name_en:'Carrom',name_bn:'ক্যারম',is_premium:true},
+  {slug:'cards29',name_en:'29',name_bn:'টুয়েন্টি নাইন',is_premium:true}];
 
 function makeDemo(){
   const mk=(id,name,age,area,art,bio,interests)=>({id,name,age,area,art,bio,interests,demo:true});
@@ -236,7 +257,7 @@ function makeDemo(){
     mk('d4','Arif',26,'Uttara','rickshaw','Will walk 2 km for good fuchka.',['Food hunting','Football'])];
   let i=0, last=null;
   const chats=[{id:'m1',conv:'c1',person:mk('d0','Mim',23,'Gulshan','cha','',[]),messages:[{me:false,body:'cha khaba naki adda diba? ☕'}]}];
-  const invites=[];
+  const invites=[], rooms={};
   return {
     demo:true,
     async me(){return {name:'Guest',age:22,gender:'',area:'Dhanmondi',bio:'',interests:[],prefs:{interested_in:[],min_age:18,max_age:35},plan:'free'}},
@@ -250,7 +271,18 @@ function makeDemo(){
     async send(c,body){c.messages.push({me:true,body})},
     async games(){return GAME_LIST},
     async invites(c){return invites.filter(v=>v.match===c.id)},
-    async invite(c,slug){invites.push({id:'v'+invites.length,match:c.id,slug,mine:true,status:'pending'})},
+    async invite(c,slug){invites.unshift({id:'v'+invites.length,match:c.id,slug,mine:true,status:'accepted'})},
+    async game(v,a){
+      const r=rooms[v.id]||=({state:ENGINE[v.slug].start(Math.random),version:0});
+      if(a){const n=a.type==='rematch'?ENGINE[v.slug].start(Math.random):playMove(v.slug,r.state,0,a,Math.random);
+        if(!n) throw new Error(t('That move is not allowed.','এই চাল দেওয়া যাবে না।'));
+        r.state=n;r.version++;
+        if(v.slug==='lovequiz'&&a.mine) r.state=playMove(v.slug,r.state,1,{mine:[0,1,2,3,0].map(()=>Math.random()*4|0),guess:[0,0,0,0,0].map(()=>Math.random()*4|0)},Math.random)||r.state}
+      return {state:publicState(v.slug,r.state),version:r.version,player:0};
+    },
+    async version(v){const r=rooms[v.id];if(!r)return 0;
+      if(r.state.winner===null&&r.state.turn===1){const n=playMove(v.slug,r.state,1,botMove(v.slug,r.state),Math.random);if(n){r.state=n;r.version++}}
+      return r.version},
     async answer(v,s){v.status=s},
     async unmatch(c){chats.splice(chats.indexOf(c),1)}, async block(c){chats.splice(chats.indexOf(c),1)}, async report(){},
     listen(){return ()=>{}}
@@ -324,12 +356,18 @@ function makeLive(sb, user){
     async invites(c){return ok(await sb.from('game_invites').select('*').eq('match_id',c.id).in('status',['pending','accepted']).order('created_at',{ascending:false})).map(v=>({...v,slug:v.game_slug,mine:v.sender_id===uid}))},
     async invite(c,slug){ok(await sb.from('game_invites').insert({match_id:c.id,game_slug:slug,sender_id:uid}))},
     async answer(v,status){ok(await sb.from('game_invites').update({status}).eq('id',v.id))},
+    async game(v,action){
+      const {data,error}=await sb.functions.invoke('game-move',{body:{invite_id:v.id,action}});
+      if(error){const body=await error.context?.json?.().catch(()=>null);throw new Error(body?.error||t('Can’t reach the game. Check your connection.','সংযোগ হচ্ছে না।'))}
+      return data;
+    },
+    async version(v){return ok(await sb.from('game_sessions').select('version').eq('invite_id',v.id).maybeSingle())?.version||0},
     async unmatch(c){ok(await sb.rpc('unmatch',{p_match:c.id}))},
     async block(c){ok(await sb.from('blocks').insert({blocker_id:uid,blocked_id:c.person.id}))},
     async report(id,reason,details){ok(await sb.from('reports').insert({reporter_id:uid,reported_user_id:id,reason,details:details||null}))},
     listen(fn){
       const ch=sb.channel('adda-'+uid);
-      for(const table of ['messages','matches','game_invites']) ch.on('postgres_changes',{event:'*',schema:'public',table},()=>fn(table));
+      for(const table of ['messages','matches','game_invites','game_sessions']) ch.on('postgres_changes',{event:'*',schema:'public',table},()=>fn(table));
       ch.subscribe(); return ()=>sb.removeChannel(ch);
     }
   };
@@ -341,7 +379,8 @@ let api=null, me=null, sb=null, tab='discover', chat=null, deck=[], stopListenin
 async function start(backend){
   stopListening(); api=backend; me=await api.me(); chat=null;
   if(!api.demo && (!me.age || !me.gender)) return editProfile(true);
-  stopListening=api.listen(()=>{ if(!$('#sheet').open && (tab==='chats'||chat)) render(); });
+  stopListening=api.listen(table=>{ if(table==='game_sessions') return void(G&&sync().catch(console.error));
+    if(!$('#sheet').open && (tab==='chats'||chat)) render(); });
   go('discover');
 }
 function go(next){tab=next;chat=null;render()}
@@ -431,17 +470,17 @@ async function renderLikes(id){
     <div class="grid2" aria-hidden="true">${'<div class="blur"></div>'.repeat(Math.min(hidden,4))}</div>
     ${hidden?`<button class="btn" data-act="gold">${t('See who with Gold','Gold দিয়ে দেখুন কারা')}</button>`:''}</div>`);
 }
-const GAME_TEXT={ludo:['The classic, for two','দুজনের চিরচেনা খেলা'],tictactoe:['Quick rounds','ঝটপট খেলা'],carrom:['Aim, flick, win','টিপ করে মারুন'],cards29:['Desi card night','তাসের আড্ডা'],lovequiz:['A couple quiz','জুটির কুইজ']};
+const GAME_TEXT={four:['Line up four first','আগে চারটি সাজান'],dots:['Claim the most boxes','বেশি বক্স জিতুন'],ludo:['The classic, for two','দুজনের চিরচেনা খেলা'],tictactoe:['Quick rounds','ঝটপট খেলা'],carrom:['Aim, flick, win','টিপ করে মারুন'],cards29:['Desi card night','তাসের আড্ডা'],lovequiz:['A couple quiz','জুটির কুইজ']};
 async function renderGames(id){
   const games=await api.games(); if(id!==renderId) return;
   shell(`<div class="stack"><div><h2>${t('Play together','একসাথে খেলুন')}</h2><p class="muted">${t('Pick a game, then pick a match. Your match joins free.','গেম বাছুন, তারপর ম্যাচ। অন্যজন ফ্রিতে খেলবেন।')}</p></div>
-    <div class="grid2">${games.map((g,i)=>`<button class="gtile g-${esc(g.slug)} ${i===0?'wide':''}" data-game="${esc(g.slug)}">${g.is_premium?'<span class="tag">✦ PLUS</span>':`<span class="tag">${t('FREE','ফ্রি')}</span>`}${gameArt(g.slug)}
+    <div class="grid2">${games.map((g,i)=>`<button class="gtile g-${esc(g.slug)} ${i===0?'wide':''}" data-game="${esc(g.slug)}" ${ENGINE[g.slug]?'':'disabled'}>${!ENGINE[g.slug]?`<span class="tag">${t('SOON','শিগগিরই')}</span>`:g.is_premium?'<span class="tag">✦ PLUS</span>':`<span class="tag">${t('FREE','ফ্রি')}</span>`}${gameArt(g.slug)}
       <span><b>${esc(t(g.name_en,g.name_bn))}</b><small>${esc(t(...(GAME_TEXT[g.slug]||['',''])))}</small></span></button>`).join('')}</div>
     <div class="card">${ART.cha}<h3>${t('Adda rooms','আড্ডা রুম')}</h3><p class="muted">${t('Group hangouts are coming soon.','গ্রুপ আড্ডা শিগগিরই আসছে।')}</p></div></div>`);
   $('#main').onclick=e=>{const b=e.target.closest('[data-game]');if(b)pickMatch(games.find(g=>g.slug===b.dataset.game)).catch(fail)};
 }
 async function invite(c,g){
-  if(g.is_premium&&me.plan==='free') return upsell(t('Send premium game invites with Plus. Your partner plays free.','Plus দিয়ে প্রিমিয়াম গেমে ডাকুন। অন্যজন ফ্রিতে খেলবেন।'));
+  if(g.is_premium&&me.plan==='free'&&!api.demo) return upsell(t('Send premium game invites with Plus. Your partner plays free.','Plus দিয়ে প্রিমিয়াম গেমে ডাকুন। অন্যজন ফ্রিতে খেলবেন।'));
   try{await api.invite(c,g.slug);openChat(c)}catch(e){fail(e.code==='23505'?new Error(t('That invite is already waiting.','আমন্ত্রণটি আগেই পাঠানো আছে।')):e)}
 }
 async function pickMatch(g){
@@ -461,7 +500,8 @@ async function renderChats(id){
 function openChat(c){tab='chats';chat=c;render()}
 async function renderChat(id){
   const c=chat;
-  const [msgs,invites,games]=await Promise.all([api.messages(c),api.invites(c),api.games()]);
+  const [msgs,all,games]=await Promise.all([api.messages(c),api.invites(c),api.games()]);
+  const invites=all.filter((v,i)=>all.findIndex(x=>x.slug===v.slug)===i);
   if(id!==renderId) return;
   const draft=$('#msg')?.value||'', typing=document.activeElement?.id==='msg';
   const gname=s=>{const g=games.find(x=>x.slug===s);return g?t(g.name_en,g.name_bn):s};
@@ -490,14 +530,8 @@ async function renderChat(id){
   $('#c-more').onclick=()=>safety(c);
 }
 function pickGame(c,games){
-  sheet(t('Invite to play','খেলতে ডাকুন'),`<div class="grid2">${games.map(g=>`<button class="gtile g-${esc(g.slug)}" data-g="${esc(g.slug)}">${g.is_premium?'<span class="tag">✦ PLUS</span>':''}${gameArt(g.slug)}<b>${esc(t(g.name_en,g.name_bn))}</b></button>`).join('')}</div>`);
+  sheet(t('Invite to play','খেলতে ডাকুন'),`<div class="grid2">${games.filter(g=>ENGINE[g.slug]).map(g=>`<button class="gtile g-${esc(g.slug)}" data-g="${esc(g.slug)}">${g.is_premium?'<span class="tag">✦ PLUS</span>':''}${gameArt(g.slug)}<b>${esc(t(g.name_en,g.name_bn))}</b></button>`).join('')}</div>`);
   $('#sheet').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{close();invite(c,games.find(x=>x.slug===b.dataset.g))});
-}
-function playGame(v,c,name){
-  sheet(name,`<div id="game-root"></div>`);
-  const el=$('#game-root'), g=window.AddaGames[v.slug];
-  if(g) g.mount(el,{matchId:c.id,inviteId:v.id,me,partner:c.person,supabase:sb});
-  else el.innerHTML=empty('dice',t('Coming soon','শিগগিরই আসছে'),t('This game is still being built.','গেমটি তৈরি হচ্ছে।'));
 }
 function safety(c){
   sheet(t('Safety','নিরাপত্তা'),`<button class="btn alt" id="s-un">${t('Unmatch','আনম্যাচ')}</button><button class="btn alt" id="s-bl">${t('Block','ব্লক')}</button>
@@ -555,13 +589,186 @@ function editProfile(first){
   };
 }
 
+/* ENGINE-START: shared by the app and the game-move server function */
+const LUDO_SAFE=[0,8,13,21,26,34,39,47], LUDO_START=[0,26], QUIZ_SIZE=5, QUIZ_BANK=12;
+const ludoMoves=(s,p)=>s.die?s.tokens[p].map((at,i)=>(at<0?s.die===6:at+s.die<=56)?i:-1).filter(i=>i>=0):[];
+const fourWin=(b,i)=>{const r=Math.floor(i/7),c=i%7;return [[0,1],[1,0],[1,1],[1,-1]].some(([dr,dc])=>{let n=1;for(const k of[1,-1])for(let j=1;j<4;j++){const y=r+dr*j*k,x=c+dc*j*k;if(y<0||y>5||x<0||x>6||b[y*7+x]!==b[i])break;n++}return n>=4})};
+const ENGINE={
+  tictactoe:{
+    start:()=>({turn:0,board:Array(9).fill(null),winner:null}),
+    move(s,p,a){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>8||s.board[a.cell]!==null)return false;s.board[a.cell]=p;
+      if([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(i=>s.board[i]===p)))s.winner=p;
+      else if(s.board.every(x=>x!==null))s.winner='draw';else s.turn=1-p;return true}},
+  four:{
+    start:()=>({turn:0,board:Array(42).fill(null),winner:null}),
+    move(s,p,a){if(!Number.isInteger(a.col)||a.col<0||a.col>6)return false;let i=35+a.col;while(i>=0&&s.board[i]!==null)i-=7;if(i<0)return false;
+      s.board[i]=p;s.last=i;if(fourWin(s.board,i))s.winner=p;else if(s.board.every(x=>x!==null))s.winner='draw';else s.turn=1-p;return true}},
+  dots:{ // 4x4 boxes: h lines are 5 rows of 4, v lines are 4 rows of 5
+    start:()=>({turn:0,h:Array(20).fill(null),v:Array(20).fill(null),box:Array(16).fill(null),winner:null}),
+    move(s,p,a){const L=a.dir==='h'?s.h:a.dir==='v'?s.v:null;if(!L||!Number.isInteger(a.i)||a.i<0||a.i>19||L[a.i]!==null)return false;L[a.i]=p;let got=false;
+      for(let r=0;r<4;r++)for(let c=0;c<4;c++){const b=r*4+c;if(s.box[b]===null&&s.h[b]!==null&&s.h[b+4]!==null&&s.v[r*5+c]!==null&&s.v[r*5+c+1]!==null){s.box[b]=p;got=true}}
+      if(s.box.every(x=>x!==null)){const mine=s.box.filter(x=>x===0).length;s.winner=mine===8?'draw':mine>8?0:1}else if(!got)s.turn=1-p;return true}},
+  ludo:{
+    start:()=>({turn:0,tokens:[[-1,-1,-1,-1],[-1,-1,-1,-1]],die:null,last:null,sixes:0,winner:null}),
+    move(s,p,a,rnd){
+      const pass=()=>{s.die=null;s.sixes=0;s.turn=1-p};
+      if(a.type==='roll'){if(s.die)return false;const d=1+Math.floor(rnd()*6);s.last={by:p,die:d};s.die=d;s.sixes=d===6?s.sixes+1:0;
+        if(s.sixes===3||!ludoMoves(s,p).length)pass();return true}
+      if(a.type!=='move'||!ludoMoves(s,p).includes(a.token))return false;
+      const d=s.die,was=s.tokens[p][a.token],at=was<0?0:was+d;s.tokens[p][a.token]=at;let bonus=d===6||at===56;
+      if(at<=50){const sq=(LUDO_START[p]+at)%52;if(!LUDO_SAFE.includes(sq))s.tokens[1-p].forEach((o,i)=>{if(o>=0&&o<=50&&(LUDO_START[1-p]+o)%52===sq){s.tokens[1-p][i]=-1;bonus=true}})}
+      if(s.tokens[p].every(x=>x===56)){s.winner=p;s.die=null}else if(bonus){s.die=null;if(d!==6)s.sixes=0}else pass();
+      return true}},
+  lovequiz:{ // both answer about themselves and guess the other; hidden until both finish
+    anyTurn:true,
+    start(rnd){const pool=[...Array(QUIZ_BANK).keys()],qs=[];while(qs.length<QUIZ_SIZE)qs.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);return {qs,sheets:[null,null],winner:null}},
+    move(s,p,a){const ok=x=>Array.isArray(x)&&x.length===QUIZ_SIZE&&x.every(n=>Number.isInteger(n)&&n>=0&&n<4);
+      if(s.sheets[p]||!ok(a.mine)||!ok(a.guess))return false;s.sheets[p]={mine:a.mine,guess:a.guess};
+      if(s.sheets[0]&&s.sheets[1]){s.score=[0,1].map(i=>s.sheets[i].guess.filter((g,q)=>g===s.sheets[1-i].mine[q]).length);s.winner='done'}return true},
+    view:s=>s.winner?s:{...s,sheets:s.sheets.map(Boolean)}}
+};
+/* player is 0 or 1. Returns the new full state, or null if the move is not allowed. */
+function playMove(slug,state,p,a,rnd){
+  const g=ENGINE[slug],s=structuredClone(state);
+  if(!g||s.winner!==null||(!g.anyTurn&&s.turn!==p))return null;
+  return g.move(s,p,a,rnd)?s:null;
+}
+const publicState=(slug,s)=>ENGINE[slug].view?ENGINE[slug].view(s):s;
+/* ENGINE-END */
+
+/* ---------- playable games ---------- */
+const COLORS=['#E5432A','#2F6FD6'];
+const QUIZ=[
+ ['Perfect first date?','প্রথম ডেট কেমন হবে?',['Cha at a tong','Fancy dinner','Rickshaw ride','Movie']],
+ ['Favourite food?','প্রিয় খাবার?',['Biryani','Fuchka','Pizza','Bhorta bhat']],
+ ['Free Friday?','ছুটির শুক্রবার?',['Sleep in','Adda with friends','Family time','Go out']],
+ ['Favourite season?','প্রিয় ঋতু?',['Winter','Monsoon','Spring','Summer']],
+ ['Dream trip?','স্বপ্নের ভ্রমণ?',['Sajek','Cox’s Bazar','Sylhet','Abroad']],
+ ['When upset, you…','মন খারাপ হলে…',['Go quiet','Talk it out','Eat','Listen to music']],
+ ['Cha or coffee?','চা না কফি?',['Milk cha','Lemon cha','Coffee','Neither']],
+ ['Night or morning?','রাত না সকাল?',['Night owl','Early bird','Both','Always sleepy']],
+ ['Best gift?','সেরা উপহার?',['Flowers','Book','Food','A handwritten note']],
+ ['Music mood?','কেমন গান?',['Bangla band','Rabindra Sangeet','Hindi','English']],
+ ['In a traffic jam you…','জ্যামে আটকে…',['Scroll','Sleep','Chat','Complain']],
+ ['Love language?','ভালোবাসা প্রকাশ?',['Kind words','Time together','Gifts','Helping out']]];
+
+let G=null;
+const stopGame=()=>{if(G){clearInterval(G.timer);G=null}};
+function playGame(inv,c,name){
+  stopGame();
+  sheet(name,`<div id="game-root" class="stack" aria-live="polite"><p class="muted">${t('Loading…','লোড হচ্ছে…')}</p></div>`);
+  $('#sheet').classList.add('playing');
+  G={inv,c,data:null,busy:false,quiz:{}};
+  const g=G;
+  g.timer=setInterval(async()=>{
+    if(G!==g||g.busy||!g.data) return;
+    try{const v=await api.version(inv);if(G===g&&v>g.data.version) await sync()}catch(e){console.error(e)}
+  },api.demo?900:3000);
+  sync().catch(e=>{fail(e);const r=$('#game-root');if(r&&G===g)r.innerHTML=`<p>${esc(e.message)}</p><button class="btn" id="g-retry">${t('Try again','আবার চেষ্টা')}</button>`,$('#g-retry').onclick=()=>playGame(inv,c,name)});
+}
+async function sync(action){
+  const g=G; if(!g||g.busy) return; g.busy=true;
+  try{const d=await api.game(g.inv,action);if(G===g){g.data=d;drawGame()}}
+  finally{g.busy=false}
+}
+const act=a=>sync(a).catch(async e=>{toast(e.message);await sync().catch(console.error)});
+
+function drawGame(){
+  const root=$('#game-root'); if(!root||!G?.data) return;
+  const {state:s,player:p}=G.data, slug=G.inv.slug, other=G.c.person.name;
+  const mine=s.winner===null&&s.turn===p;
+  let status;
+  if(s.winner==='draw') status=t('It’s a draw!','ড্র হয়েছে!');
+  else if(s.winner==='done') status=t('Results are in!','ফলাফল!');
+  else if(s.winner!==null) status=s.winner===p?t('You win! 🎉','আপনি জিতেছেন! 🎉'):`${esc(other)} ${t('wins','জিতেছে')}`;
+  else if(slug==='lovequiz') status=s.sheets[p]?`${t('Waiting for','অপেক্ষা')} ${esc(other)}…`:t('Answer about you, then guess theirs','নিজের উত্তর দিন, তারপর ওর উত্তর আন্দাজ করুন');
+  else status=mine?t('Your turn','আপনার চাল'):`${esc(other)} ${t('is playing…','খেলছে…')}`;
+  const who=slug==='lovequiz'?'':`<span class="chip"><i class="dot" style="background:${COLORS[p]}"></i>${t('You','আপনি')}</span><span class="chip"><i class="dot" style="background:${COLORS[1-p]}"></i>${esc(other)}</span>`;
+  root.innerHTML=`<p class="turn ${mine?'mine':''}" role="status">${status}</p><div class="row" style="justify-content:center">${who}</div>
+    ${BOARDS[slug](s,p,mine)}
+    ${s.winner!==null?`<button class="btn" data-a='{"type":"rematch"}'>${t('Play again','আবার খেলুন')}</button>`:''}`;
+  root.onclick=e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled)act(JSON.parse(el.dataset.a))};
+  root.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-a]')){e.preventDefault();act(JSON.parse(e.target.dataset.a))}};
+  if(slug==='lovequiz') wireQuiz(s,p);
+}
+const A=o=>`data-a='${JSON.stringify(o)}'`;
+const off=b=>b?'disabled':'';
+const BOARDS={
+  tictactoe:(s,p,mine)=>`<div class="ttt">${s.board.map((v,i)=>`<button ${A({cell:i})} ${off(!mine||v!==null)} aria-label="${t('Square','ঘর')} ${i+1} ${v===null?'':v===p?'you':'them'}" style="color:${v===null?'':COLORS[v]}">${v===null?'':v===0?'✕':'◯'}</button>`).join('')}</div>`,
+  four:(s,p,mine)=>`<div class="four">${s.board.map((v,i)=>`<button ${A({col:i%7})} ${off(!mine||s.board[i%7]!==null)} aria-label="${t('Column','কলাম')} ${i%7+1}, ${t('row','সারি')} ${Math.floor(i/7)+1}${v===null?'':v===p?', you':', them'}"><i style="background:${v===null?'var(--bg)':COLORS[v]}" class="${i===s.last?'new':''}"></i></button>`).join('')}</div>`,
+  dots:(s,p,mine)=>{
+    let out='';
+    const line=(dir,i)=>{const v=s[dir][i];return `<button class="ln ${dir}" ${A({dir,i})} ${off(!mine||v!==null)} aria-label="${dir==='h'?'Horizontal':'Vertical'} line ${i+1}"><i style="${v===null?'':'background:'+COLORS[v]}"></i></button>`};
+    for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+      const y=r>>1,x=c>>1;
+      if(r%2===0) out+=c%2?line('h',y*4+x):'<b></b>';
+      else if(c%2===0) out+=line('v',y*5+x);
+      else {const o=s.box[y*4+x];out+=`<span style="${o===null?'':'background:'+COLORS[o]+'55'}"></span>`}
+    }
+    const n=k=>s.box.filter(x=>x===k).length;
+    return `<div class="dots">${out}</div><p class="muted" style="text-align:center">${t('Boxes','বক্স')}: ${n(p)} – ${n(1-p)}. ${t('Close a box to go again.','বক্স বানালে আবার চাল।')}</p>`;
+  },
+  ludo:(s,p,mine)=>{
+    const path=[[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6]];
+    const yard=[[[2,2],[3,2],[2,3],[3,3]],[[11,11],[12,11],[11,12],[12,12]]];
+    const cell=([x,y],fill)=>`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="${fill}" stroke="#cbbfb2" stroke-width=".4"/>`;
+    let b='<rect width="150" height="150" fill="#fff"/>';
+    b+=`<rect width="60" height="60" fill="${COLORS[0]}"/><rect x="90" y="90" width="60" height="60" fill="${COLORS[1]}"/><rect x="90" width="60" height="60" fill="#FFE7AE"/><rect y="90" width="60" height="60" fill="#CFEBDD"/><rect x="10" y="10" width="40" height="40" rx="6" fill="#fff"/><rect x="100" y="100" width="40" height="40" rx="6" fill="#fff"/>`;
+    path.forEach((c,i)=>{b+=cell(c,i===0?COLORS[0]:i===26?COLORS[1]:'#fff');if(LUDO_SAFE.includes(i)&&i!==0&&i!==26)b+=`<text x="${c[0]*10+5}" y="${c[1]*10+8}" font-size="8" text-anchor="middle" fill="#8a7d70">★</text>`});
+    for(let k=1;k<=5;k++)b+=cell([k,7],COLORS[0])+cell([14-k,7],COLORS[1]);
+    b+=`<path d="M60 60L75 75L60 90Z" fill="${COLORS[0]}"/><path d="M90 60L75 75L90 90Z" fill="${COLORS[1]}"/><path d="M60 60L75 75L90 60Z" fill="#FFE7AE"/><path d="M60 90L75 75L90 90Z" fill="#CFEBDD"/>`;
+    const movable=mine?ludoMoves(s,p):[], stack={};
+    [1-p,p].forEach(q=>s.tokens[q].forEach((at,i)=>{
+      let c = at<0?yard[q][i] : at<=50?path[(LUDO_START[q]+at)%52] : at<56?[q?14-(at-50):at-50,7] : [q?8:6,7];
+      const key=c.join(), n=stack[key]=(stack[key]||0)+1, x=c[0]*10+5+(n-1)*1.8, y=c[1]*10+5-(n-1)*1.8;
+      const can=q===p&&movable.includes(i);
+      b+=`<g ${can?`${A({type:'move',token:i})} tabindex="0" role="button" aria-label="${t('Move token','গুটি চালুন')} ${i+1}" class="can"`:''}>${can?`<circle cx="${x}" cy="${y}" r="7" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="5.6" fill="none" stroke="#241C2A" stroke-width="1.2"/>`:''}<circle cx="${x}" cy="${y}" r="3.8" fill="${COLORS[q]}" stroke="#fff" stroke-width="1.4"/></g>`;
+    }));
+    const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+    const d=s.die||s.last?.die;
+    return `<svg class="ludo" viewBox="0 0 150 150">${b}</svg>
+      <div class="row" style="justify-content:center">${d?`<span class="die" role="img" aria-label="${t('Die shows','ছক্কা')} ${d}">${Array.from({length:9},(_,i)=>`<i class="${pips[d].includes(i)?'on':''}"></i>`).join('')}</span>`:''}
+      <button class="btn sm" ${A({type:'roll'})} ${off(!mine||!!s.die)}>${t('Roll dice','চাল দিন')}</button></div>
+      <p class="muted" style="text-align:center">${mine&&s.die?t('Tap a ringed token to move.','দাগ দেওয়া গুটিতে চাপুন।'):s.last?`${s.last.by===p?t('You','আপনি'):esc(G.c.person.name)} ${t('rolled','পেয়েছেন')} ${s.last.die}. ${t('Roll a 6 to leave home.','ছক্কা পড়লে গুটি বের হয়।')}`:t('Roll a 6 to leave home.','ছক্কা পড়লে গুটি বের হয়।')}</p>`;
+  },
+  lovequiz:(s,p)=>{
+    const opts=q=>QUIZ[q][2], title=q=>esc(t(QUIZ[q][0],QUIZ[q][1]));
+    if(s.winner==='done') return `<div class="grid2"><div class="card tile"><h2>${s.score[p]}/5</h2><span class="muted">${t('You know them','আপনি ওকে চেনেন')}</span></div><div class="card tile"><h2>${s.score[1-p]}/5</h2><span class="muted">${t('They know you','ও আপনাকে চেনে')}</span></div></div>
+      ${s.qs.map((q,i)=>`<div class="card"><b>${title(q)}</b><p class="muted">${t('They said','ওর উত্তর')}: ${esc(opts(q)[s.sheets[1-p].mine[i]])} ${s.sheets[p].guess[i]===s.sheets[1-p].mine[i]?'✅':'❌'}<br>${t('You said','আপনার উত্তর')}: ${esc(opts(q)[s.sheets[p].mine[i]])}</p></div>`).join('')}`;
+    if(s.sheets[p]) return ART.hearts;
+    return `<div id="quiz"></div>`;
+  }
+};
+function wireQuiz(s,p){
+  const box=$('#quiz'); if(!box) return;
+  const q=G.quiz; q.mine??=[]; q.guess??=[];
+  const paint=()=>{
+    const i=q.mine.length+q.guess.length, step=Math.floor(i/2), guessing=i%2===1, n=s.qs[step];
+    box.innerHTML=`<div class="card stack"><span class="muted">${step+1}/5 · ${guessing?`${t('Guess what they’d pick','ও কোনটা বাছবে?')}`:t('Your answer','আপনার উত্তর')}</span><h3>${esc(t(QUIZ[n][0],QUIZ[n][1]))}</h3>
+      ${QUIZ[n][2].map((o,k)=>`<button class="btn alt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{e.stopPropagation();(guessing?q.guess:q.mine).push(+b.dataset.k);
+      if(q.guess.length===5){const a={mine:q.mine,guess:q.guess};G.quiz={};act(a)}else paint()});
+  };
+  paint();
+}
+
+/* demo opponent: picks a random allowed move */
+function botMove(slug,s){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  if(slug==='tictactoe') return {cell:pick([...s.board.keys()].filter(i=>s.board[i]===null))};
+  if(slug==='four') return {col:pick([0,1,2,3,4,5,6].filter(c=>s.board[c]===null))};
+  if(slug==='dots'){const o=[];['h','v'].forEach(dir=>s[dir].forEach((x,i)=>x===null&&o.push({dir,i})));return pick(o)}
+  if(slug==='ludo') return s.die?{type:'move',token:pick(ludoMoves(s,1))}:{type:'roll'};
+}
+
 /* ---------- sheets and premium ---------- */
 function sheet(title,html){
   const d=$('#sheet');
+  d.classList.remove('playing');
   d.innerHTML=`<div class="stack"><div class="row"><h2 class="grow" id="sheet-title">${esc(title)}</h2><button class="round" id="sheet-x" aria-label="${t('Close','বন্ধ')}">${icon('x')}</button></div>${html}</div>`;
   $('#sheet-x').onclick=close; if(!d.open) d.showModal();
 }
-function close(){$('#sheet').close()}
+function close(){stopGame();$('#sheet').close()}
 function upsell(reason){
   sheet('Adda Plus',`<p>${esc(reason)}</p><button class="btn" id="u-see">${t('See plans','প্ল্যান দেখুন')}</button><button class="link" id="u-no">${t('Not now','এখন না')}</button>`);
   $('#u-see').onclick=plans; $('#u-no').onclick=close;
@@ -582,7 +789,7 @@ function welcome(){
   <main><div class="stack" style="justify-content:center;min-height:100%;text-align:center"><div class="hero">${ART.faces}</div>
     <h1>${t('Meet someone. Play. Start an adda.','পরিচিত হন। খেলুন। আড্ডা দিন।')}</h1>
     <p class="muted">${t('Swipe, match, chat and play together. Made for Bangladesh. 18+ only.','সোয়াইপ, ম্যাচ, চ্যাট আর একসাথে খেলা। বাংলাদেশের জন্য। শুধু ১৮+।')}</p>
-    <div class="strip">${[['ludo',t('Ludo','লুডু')],['carrom',t('Carrom','ক্যারম')],['cards29',t('29','২৯')],['lovequiz',t('Quiz','কুইজ')]].map(([g,n])=>`<div class="g-${g}">${gameArt(g)}${n}</div>`).join('')}</div>
+    <div class="strip">${[['ludo',t('Ludo','লুডু')],['four',t('4 in a Row','চার গুটি')],['dots',t('Dots','ডট')],['lovequiz',t('Quiz','কুইজ')]].map(([g,n])=>`<div class="g-${g}">${gameArt(g)}${n}</div>`).join('')}</div>
     <button class="btn" data-act="signup">${t('Create account','অ্যাকাউন্ট খুলুন')}</button><button class="btn alt" data-act="login">${t('Log in','লগ ইন')}</button><button class="link" data-act="guest">${t('Explore first','আগে ঘুরে দেখুন')}</button></div></main>`;
   $('#w-lang').onclick=()=>{setLang();welcome()};
 }
