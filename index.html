@@ -105,7 +105,6 @@ dialog::backdrop{background:rgba(25,15,20,.55)}
 .gtile .tag{position:absolute;top:10px;right:10px}
 .g-ludo{background:#FFD9CF}.g-tictactoe{background:#CFEBDD}.g-carrom{background:#FFE7AE}.g-cards29{background:#D9DEFA}.g-lovequiz{background:#F4D6EC}
 .profile:nth-child(odd) .ph{background:radial-gradient(circle at 50% 38%,#FFE7AE55,transparent 60%)}
-main>.stack,main>h2,main>.discover{animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .btn:active,.round:active,.chip:active{transform:scale(.96)}
 .btn:not(.alt){box-shadow:0 8px 20px rgba(201,55,31,.22)}
@@ -164,7 +163,63 @@ dialog.playing{max-height:100dvh;height:100dvh;border-radius:0}
 @keyframes pulse{to{stroke-opacity:.15}}
 .die{display:grid;grid-template-columns:repeat(3,1fr);width:48px;height:48px;padding:6px;border-radius:12px;background:#fff;border:2px solid #241C2A}
 .die i.on{background:#241C2A;border-radius:50%;margin:1.5px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* motion: lively but brief; loops are kept to decoration */
+.enter main>.stack>*,.enter main>.discover>*,.enter main>h2,.enter main .item,.enter main .gtile{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.enter main .stack>*:nth-child(2),.enter main .item:nth-child(2),.enter main .gtile:nth-child(2){animation-delay:.07s}
+.enter main .stack>*:nth-child(3),.enter main .item:nth-child(3),.enter main .gtile:nth-child(3){animation-delay:.14s}
+.enter main .stack>*:nth-child(4),.enter main .item:nth-child(4),.enter main .gtile:nth-child(4){animation-delay:.21s}
+.enter main .stack>*:nth-child(n+5),.enter main .gtile:nth-child(n+5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.logo svg{animation:wiggle 5s ease-in-out infinite}
+@keyframes wiggle{0%,84%,100%{rotate:0deg}88%{rotate:-14deg}92%{rotate:12deg}96%{rotate:-6deg}}
+.gtile svg.art,.tile svg.art{animation:bob 4s ease-in-out infinite}
+.gtile:nth-child(even) svg.art{animation-delay:-2s}
+@keyframes bob{50%{translate:0 -6px;rotate:1.5deg}}
+.hero{position:relative;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{translate:0 -8px}}
+.hero svg .c,.profile .ph svg .c{animation:draw 1.6s ease both,beat 2.4s 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{10%,30%{scale:1.12}20%,40%{scale:1}}
+.strip div{animation:hop 3.6s ease-in-out infinite}
+.strip div:nth-child(2){animation-delay:.18s}.strip div:nth-child(3){animation-delay:.36s}.strip div:nth-child(4){animation-delay:.54s}
+@keyframes hop{0%,70%,100%{translate:0}80%{translate:0 -9px}90%{translate:0 1px}}
+.app.welcome{overflow:hidden}
+.app.welcome>header,.app.welcome>main{position:relative;z-index:1}
+.app.welcome>main::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 25%,rgba(255,86,61,.16),transparent 30%),radial-gradient(circle at 80% 65%,rgba(255,183,3,.18),transparent 30%),radial-gradient(circle at 30% 85%,rgba(196,90,179,.13),transparent 28%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) scale(1.08)}}
+.floats{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.floats svg{position:absolute;bottom:-30px;color:var(--pop);opacity:0;animation:float 11s linear infinite}
+.floats svg:nth-child(1){left:6%}.floats svg:nth-child(2){left:88%;animation-delay:2s}.floats svg:nth-child(3){left:18%;animation-delay:4s}
+.floats svg:nth-child(4){left:76%;animation-delay:6s}.floats svg:nth-child(5){left:94%;animation-delay:8s}.floats svg:nth-child(6){left:2%;animation-delay:9.5s}
+@keyframes float{10%,75%{opacity:.4}to{transform:translateY(-92dvh) rotate(40deg);opacity:0}}
+.btn.shine{position:relative;overflow:hidden;flex-shrink:0}
+.btn.shine::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);translate:-100%;animation:shine 4s 1s ease-in-out infinite}
+@keyframes shine{40%,100%{translate:100%}}
+.enter .profile#front{animation:deal .4s cubic-bezier(.2,.8,.2,1) backwards}
+.profile#front{animation:deal .3s ease backwards}
+@keyframes deal{from{scale:.95;translate:0 10px}}
+.profile .ph svg.art{animation:bob 5s ease-in-out infinite}
+.round.like svg{animation:beat 2.8s ease-in-out infinite}
+nav button[aria-current=page] svg{animation:jump .45s ease}
+@keyframes jump{40%{translate:0 -5px;scale:1.15}}
+.btn,.round,.chip,.item,nav button{transition:transform .15s,background-color .2s,box-shadow .2s}
+@media(hover:hover){
+  .btn:not(:disabled):hover,.round:not(:disabled):hover{transform:translateY(-2px)}
+  .gtile:not(:disabled):hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 30px rgba(40,20,20,.16)}
+  .item:hover{transform:translateX(5px)}
+}
+.msg.new{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.ttt button.pop,.dots span.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{scale:.5;opacity:0}}
+.turn.mine{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{scale:1.06}}
+.die.rolling{animation:roll .5s ease}
+@keyframes roll{from{rotate:-360deg;scale:.5}}
+.burst{position:fixed;left:50%;top:62%;z-index:20;pointer-events:none}
+.burst i{position:absolute;width:9px;height:14px;border-radius:2px;background:var(--c);font-style:normal;animation:fly 1.3s var(--d) cubic-bezier(.15,.7,.4,1) both}
+.burst.hearts i{background:none;color:var(--c);font-size:24px}
+@keyframes fly{0%{opacity:1}70%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media(max-height:680px) and (max-width:899px){.hero svg.art{max-height:22dvh}.strip svg.art{height:28px}.app.welcome h1{font-size:28px}.app.welcome .stack{gap:9px}}
+@media(prefers-reduced-motion:reduce){.floats,.burst{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -227,6 +282,14 @@ const ICON = {
 };
 const GAME_ART={ludo:'ludo',tictactoe:'cross',four:'four',dots:'dots',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
 const gameArt = slug => ART[GAME_ART[slug]] || ART.dice;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* short-lived particles; drawn inside an open dialog so they sit above it */
+function burst(kind='confetti',n=36){
+  if(calm()) return;
+  const box=document.createElement('div'); box.className='burst '+kind; box.setAttribute('aria-hidden','true');
+  box.innerHTML=Array.from({length:n},(_,i)=>`<i style="--x:${(Math.random()*2-1)*46}vw;--y:${-20-Math.random()*45}vh;--r:${Math.random()*720-360}deg;--d:${Math.random()*.18}s;--c:${['#FF563D','#FFB703','#2F6FD6','#1E9E63','#C45AB3'][i%5]}">${kind==='hearts'?'♥':''}</i>`).join('');
+  ($('#sheet').open?$('#sheet'):document.body).append(box); setTimeout(()=>box.remove(),1600);
+}
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 function toast(m){ const el=$('#toast'); el.textContent=m; clearTimeout(toast.h); toast.h=setTimeout(()=>el.textContent='',3200); }
@@ -374,7 +437,7 @@ function makeLive(sb, user){
 }
 
 /* ---------- state ---------- */
-let api=null, me=null, sb=null, tab='discover', chat=null, deck=[], stopListening=()=>{};
+let session=null, viewKey='', api=null, me=null, sb=null, tab='discover', chat=null, deck=[], stopListening=()=>{};
 
 async function start(backend){
   stopListening(); api=backend; me=await api.me(); chat=null;
@@ -389,7 +452,10 @@ function navHTML(){
   const tabs=[['discover','discover',t('Discover','খুঁজুন')],['likes','heart',t('Likes','লাইক')],['games','games',t('Games','গেমস')],['chats','chat',t('Chats','চ্যাট')],['profile','user',t('Profile','প্রোফাইল')]];
   return `<nav aria-label="${t('Main','প্রধান')}">${tabs.map(([k,i,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon(i)}${l}</button>`).join('')}</nav>`;
 }
-function layout(name){$('#app').className='app '+name}
+function layout(name){
+  const key=name+tab+(chat?.id||''), enter=key!==viewKey; viewKey=key;
+  $('#app').className='app '+name+(enter?' enter':'');
+}
 function shell(body){
   layout('shell');
   $('#app').innerHTML=`<header><span class="logo">${icon('chat')}Adda</span><span class="row">${api.demo?`<button class="link" data-act="signup">${t('Demo: create account','ডেমো: অ্যাকাউন্ট খুলুন')}</button>`:''}${me.plan==='free'?`<button class="chip" data-act="plus">✦ Plus</button>`:`<span class="tag">${esc(me.plan.toUpperCase())}</span>`}</span></header>
@@ -445,6 +511,7 @@ async function swipe(kind,note){
   const el=$('#front'), p=deck[0];
   try{
     const match=await api.swipe(p,kind,note);
+    if(kind!=='pass') burst('hearts',kind==='super'?26:14);
     if(el){el.style.transition='transform .28s, opacity .28s';el.style.transform=`translateX(${kind==='pass'?-130:130}%) rotate(${kind==='pass'?-14:14}deg)`;el.style.opacity=0}
     await new Promise(r=>setTimeout(r,240));
     await render();
@@ -455,6 +522,7 @@ async function swipe(kind,note){
 function celebrate(c){
   sheet(t('It’s an Adda!','আড্ডা জমে গেছে!'),`${ART.hearts}<p>${t('You and','আপনি এবং')} <b>${esc(c.person.name)}</b> ${t('like each other.','একে অপরকে পছন্দ করেছেন।')}</p>
     <button class="btn" id="m-play">${t('Invite to play Ludo','লুডু খেলতে ডাকুন')}</button><button class="btn alt" id="m-chat">${t('Say hello','হ্যালো বলুন')}</button>`);
+  burst('confetti',50);
   $('#m-chat').onclick=()=>{close();openChat(c)};
   $('#m-play').onclick=async()=>{close();try{await api.invite(c,'ludo')}catch(e){fail(e)}openChat(c)};
 }
@@ -510,12 +578,13 @@ async function renderChat(id){
     <button class="round" id="c-game" aria-label="${t('Play a game','গেম খেলুন')}">${icon('games')}</button><button class="round" id="c-more" aria-label="${t('Safety options','নিরাপত্তা')}">${icon('more')}</button></header>
     <main id="main"><div class="bubbles" role="log">
     ${msgs.length?'':empty('cha',t('Break the ice','আড্ডা শুরু করুন'),'',`<div class="chips" style="justify-content:center">${['ki obostha?','cha khaba? ☕','Ludo khelba? 🎲'].map(x=>`<button class="chip" data-say="${esc(x)}">${esc(x)}</button>`).join('')}</div>`)}
-    ${msgs.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.body)}</div>`).join('')}
+    ${msgs.map((m,i)=>`<div class="msg ${m.me?'me':''} ${c.seen!==undefined&&i>=c.seen?'new':''}">${esc(m.body)}</div>`).join('')}
     ${msgs.at(-1)?.me&&msgs.at(-1).read?`<span class="muted" style="align-self:flex-end">${t('Seen','দেখেছে')}</span>`:''}
     ${invites.map((v,i)=>`<div class="card row"><span class="grow"><b>🎲 ${esc(gname(v.slug))}</b><span class="muted" style="display:block">${v.status==='accepted'?t('Ready to play','খেলার জন্য প্রস্তুত'):v.mine?t('Invite sent','আমন্ত্রণ পাঠানো হয়েছে'):t('invites you','আপনাকে ডাকছে')}</span></span>
       ${v.status==='accepted'?`<button class="btn sm" data-inv="${i}" data-do="play">${t('Play','খেলুন')}</button>`:v.mine?`<button class="btn sm alt" data-inv="${i}" data-do="cancelled">${t('Cancel','বাতিল')}</button>`:`<button class="btn sm" data-inv="${i}" data-do="accepted">${t('Accept','রাজি')}</button><button class="btn sm alt" data-inv="${i}" data-do="declined">${t('No','না')}</button>`}</div>`).join('')}
     </div></main>
     <form class="composer" id="composer"><input id="msg" maxlength="4000" autocomplete="off" aria-label="${t('Message','মেসেজ')}" placeholder="${t('Type a message…','মেসেজ লিখুন…')}"><button class="round like" aria-label="${t('Send','পাঠান')}">${icon('send')}</button></form>${navHTML()}`;
+  c.seen=msgs.length;
   $('#msg').value=draft; if(typing) $('#msg').focus(); $('#main').scrollTop=1e9;
   const send=async body=>{try{await api.send(c,body);render()}catch(e){$('#msg').value=body;fail(e)}};
   $('#composer').onsubmit=e=>{e.preventDefault();const v=$('#msg').value.trim();if(v){$('#msg').value='';send(v)}};
@@ -563,7 +632,7 @@ async function renderProfile(){
 function editProfile(first){
   let interests=new Set(me.interests||[]), seek=new Set(me.prefs.interested_in);
   const name=me.name==='New Adda member'?'':me.name;
-  layout('form');
+  viewKey=''; layout('form');
   const chip=(set,v,l)=>`<button type="button" class="chip" data-set="${set}" data-v="${esc(v)}" aria-pressed="${(set==='i'?interests:seek).has(v)}">${esc(l)}</button>`;
   $('#app').innerHTML=`<main><form class="stack" id="pf">${ART.faces}<h2>${first?t('Set up your profile','প্রোফাইল সাজান'):t('Edit profile','প্রোফাইল বদলান')}</h2>
     <label>${t('Name','নাম')}<input id="f-name" required maxlength="60" value="${esc(name)}"></label>
@@ -574,7 +643,7 @@ function editProfile(first){
     <label>${t('Area','এলাকা')}<select id="f-area">${AREAS.map(a=>`<option ${me.area===a?'selected':''}>${a}</option>`).join('')}</select></label>
     <label>${t('About you','নিজের সম্পর্কে')}<textarea id="f-bio" maxlength="500">${esc(me.bio)}</textarea></label>
     <fieldset style="border:0"><legend><b>${t('Interests','আগ্রহ')}</b></legend><div class="chips">${INTERESTS.map(x=>chip('i',x,x)).join('')}</div></fieldset>
-    <button class="btn">${t('Save','সংরক্ষণ')}</button>${first?'':`<button type="button" class="link" data-tab="profile">${t('Cancel','বাতিল')}</button>`}</form></main>`;
+    <button class="btn">${t('Save','সংরক্ষণ')}</button>${first?`<button type="button" class="link" data-act="home">← ${t('Back to home','হোমে ফিরুন')}</button>`:`<button type="button" class="link" data-tab="profile">${t('Cancel','বাতিল')}</button>`}</form></main>`;
   $('#pf').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;const s=b.dataset.set==='i'?interests:seek,v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v))};
   $('#pf').onsubmit=async e=>{
     e.preventDefault();
@@ -684,9 +753,19 @@ function drawGame(){
   else if(slug==='lovequiz') status=s.sheets[p]?`${t('Waiting for','অপেক্ষা')} ${esc(other)}…`:t('Answer about you, then guess theirs','নিজের উত্তর দিন, তারপর ওর উত্তর আন্দাজ করুন');
   else status=mine?t('Your turn','আপনার চাল'):`${esc(other)} ${t('is playing…','খেলছে…')}`;
   const who=slug==='lovequiz'?'':`<span class="chip"><i class="dot" style="background:${COLORS[p]}"></i>${t('You','আপনি')}</span><span class="chip"><i class="dot" style="background:${COLORS[1-p]}"></i>${esc(other)}</span>`;
+  const prev=G.prev, spots=new Map([...root.querySelectorAll('[data-tk]')].map(e=>[e.dataset.tk,[+e.dataset.x,+e.dataset.y]]));
   root.innerHTML=`<p class="turn ${mine?'mine':''}" role="status">${status}</p><div class="row" style="justify-content:center">${who}</div>
     ${BOARDS[slug](s,p,mine)}
     ${s.winner!==null?`<button class="btn" data-a='{"type":"rematch"}'>${t('Play again','আবার খেলুন')}</button>`:''}`;
+  if(prev&&!calm()){
+    root.querySelectorAll('[data-tk]').forEach(e=>{const o=spots.get(e.dataset.tk);if(!o)return;const dx=o[0]-e.dataset.x,dy=o[1]-e.dataset.y;
+      if(dx||dy)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx/2}px,${dy/2-9}px)`},{transform:'none'}],{duration:450,easing:'ease-in-out'})});
+    if(slug==='tictactoe')root.querySelectorAll('.ttt button').forEach((e,i)=>{if(prev.board[i]===null&&s.board[i]!==null)e.classList.add('pop')});
+    if(slug==='dots')root.querySelectorAll('.dots span').forEach((e,i)=>{if(prev.box[i]===null&&s.box[i]!==null)e.classList.add('pop')});
+    if(slug==='ludo'&&G.data.version!==G.drawn&&s.last&&(s.die!==prev.die||s.turn!==prev.turn))root.querySelector('.die')?.classList.add('rolling');
+    if(prev.winner===null&&s.winner!==null&&(s.winner===p||s.winner==='done'))burst('confetti',60);
+  }
+  G.prev=structuredClone(s); G.drawn=G.data.version;
   root.onclick=e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled)act(JSON.parse(el.dataset.a))};
   root.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-a]')){e.preventDefault();act(JSON.parse(e.target.dataset.a))}};
   if(slug==='lovequiz') wireQuiz(s,p);
@@ -695,7 +774,7 @@ const A=o=>`data-a='${JSON.stringify(o)}'`;
 const off=b=>b?'disabled':'';
 const BOARDS={
   tictactoe:(s,p,mine)=>`<div class="ttt">${s.board.map((v,i)=>`<button ${A({cell:i})} ${off(!mine||v!==null)} aria-label="${t('Square','ঘর')} ${i+1} ${v===null?'':v===p?'you':'them'}" style="color:${v===null?'':COLORS[v]}">${v===null?'':v===0?'✕':'◯'}</button>`).join('')}</div>`,
-  four:(s,p,mine)=>`<div class="four">${s.board.map((v,i)=>`<button ${A({col:i%7})} ${off(!mine||s.board[i%7]!==null)} aria-label="${t('Column','কলাম')} ${i%7+1}, ${t('row','সারি')} ${Math.floor(i/7)+1}${v===null?'':v===p?', you':', them'}"><i style="background:${v===null?'var(--bg)':COLORS[v]}" class="${i===s.last?'new':''}"></i></button>`).join('')}</div>`,
+  four:(s,p,mine)=>`<div class="four">${s.board.map((v,i)=>`<button ${A({col:i%7})} ${off(!mine||s.board[i%7]!==null)} aria-label="${t('Column','কলাম')} ${i%7+1}, ${t('row','সারি')} ${Math.floor(i/7)+1}${v===null?'':v===p?', you':', them'}"><i style="background:${v===null?'var(--bg)':COLORS[v]}" class="${i===s.last&&G.data.version!==G.drawn?'new':''}"></i></button>`).join('')}</div>`,
   dots:(s,p,mine)=>{
     let out='';
     const line=(dir,i)=>{const v=s[dir][i];return `<button class="ln ${dir}" ${A({dir,i})} ${off(!mine||v!==null)} aria-label="${dir==='h'?'Horizontal':'Vertical'} line ${i+1}"><i style="${v===null?'':'background:'+COLORS[v]}"></i></button>`};
@@ -722,7 +801,7 @@ const BOARDS={
       let c = at<0?yard[q][i] : at<=50?path[(LUDO_START[q]+at)%52] : at<56?[q?14-(at-50):at-50,7] : [q?8:6,7];
       const key=c.join(), n=stack[key]=(stack[key]||0)+1, x=c[0]*10+5+(n-1)*1.8, y=c[1]*10+5-(n-1)*1.8;
       const can=q===p&&movable.includes(i);
-      b+=`<g ${can?`${A({type:'move',token:i})} tabindex="0" role="button" aria-label="${t('Move token','গুটি চালুন')} ${i+1}" class="can"`:''}>${can?`<circle cx="${x}" cy="${y}" r="7" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="5.6" fill="none" stroke="#241C2A" stroke-width="1.2"/>`:''}<circle cx="${x}" cy="${y}" r="3.8" fill="${COLORS[q]}" stroke="#fff" stroke-width="1.4"/></g>`;
+      b+=`<g data-tk="${q}-${i}" data-x="${x}" data-y="${y}" ${can?`${A({type:'move',token:i})} tabindex="0" role="button" aria-label="${t('Move token','গুটি চালুন')} ${i+1}" class="can"`:''}>${can?`<circle cx="${x}" cy="${y}" r="7" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="5.6" fill="none" stroke="#241C2A" stroke-width="1.2"/>`:''}<circle cx="${x}" cy="${y}" r="3.8" fill="${COLORS[q]}" stroke="#fff" stroke-width="1.4"/></g>`;
     }));
     const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
     const d=s.die||s.last?.die;
@@ -784,13 +863,14 @@ function plans(){
 
 /* ---------- welcome and auth ---------- */
 function welcome(){
-  stopListening(); api=null; layout('welcome');
+  stopListening(); stopGame(); api=null; chat=null; viewKey=''; layout('welcome enter');
   $('#app').innerHTML=`<header><span class="logo">${icon('chat')}Adda</span><button class="chip" id="w-lang">${t('বাংলা','English')}</button></header>
   <main><div class="stack" style="justify-content:center;min-height:100%;text-align:center"><div class="hero">${ART.faces}</div>
     <h1>${t('Meet someone. Play. Start an adda.','পরিচিত হন। খেলুন। আড্ডা দিন।')}</h1>
     <p class="muted">${t('Swipe, match, chat and play together. Made for Bangladesh. 18+ only.','সোয়াইপ, ম্যাচ, চ্যাট আর একসাথে খেলা। বাংলাদেশের জন্য। শুধু ১৮+।')}</p>
     <div class="strip">${[['ludo',t('Ludo','লুডু')],['four',t('4 in a Row','চার গুটি')],['dots',t('Dots','ডট')],['lovequiz',t('Quiz','কুইজ')]].map(([g,n])=>`<div class="g-${g}">${gameArt(g)}${n}</div>`).join('')}</div>
-    <button class="btn" data-act="signup">${t('Create account','অ্যাকাউন্ট খুলুন')}</button><button class="btn alt" data-act="login">${t('Log in','লগ ইন')}</button><button class="link" data-act="guest">${t('Explore first','আগে ঘুরে দেখুন')}</button></div></main>`;
+    ${session?`<button class="btn shine" data-act="resume">${t('Continue to Adda','আড্ডায় ঢুকুন')} →</button><p class="muted">${t('Signed in as','লগ ইন আছেন')} ${esc(session.user.email||'')}</p><button class="link" data-act="signout">${t('Use another account','অন্য অ্যাকাউন্ট')}</button>`:`<button class="btn shine" data-act="signup">${t('Create account','অ্যাকাউন্ট খুলুন')}</button><button class="btn alt" data-act="login">${t('Log in','লগ ইন')}</button><button class="link" data-act="guest">${t('Explore first','আগে ঘুরে দেখুন')}</button>`}
+    <div class="floats" aria-hidden="true">${['heart','games','star','chat','heart','star'].map(icon).join('')}</div></div></main>`;
   $('#w-lang').onclick=()=>{setLang();welcome()};
 }
 function setLang(){lang=lang==='en'?'bn':'en';store.set('adda_language',lang);document.documentElement.lang=lang}
@@ -822,6 +902,9 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.act;
   if(a==='signup'||a==='login') return auth(a);
   if(a==='guest') return start(makeDemo());
+  if(a==='resume') return start(makeLive(sb,session.user)).catch(fail);
+  if(a==='signout'){await sb.auth.signOut();session=null;return welcome()}
+  if(a==='home') return welcome();
   if(a==='like'||a==='pass') return swipe(a);
   if(a==='super'){
     sheet(t('Super Knock','সুপার নক'),`<form class="stack" id="sk"><label>${t('Add a short note','ছোট একটি নোট দিন')}<textarea id="sk-note" maxlength="200" placeholder="cha khaba? ☕"></textarea></label><button class="btn">${t('Send','পাঠান')}</button></form>`);
@@ -845,12 +928,17 @@ document.addEventListener('keydown',e=>{
   document.documentElement.dataset.theme=store.get('adda_theme')||'light';
   welcome();
   if(!window.supabase) return;
+  const fromEmail=/access_token=|[?&]code=/.test(location.hash+location.search);
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  sb.auth.onAuthStateChange(event=>{
+  sb.auth.onAuthStateChange((event,next)=>{
+    session=next;
     if(event==='PASSWORD_RECOVERY') setTimeout(async()=>{const password=prompt(t('New password (6+ characters)','নতুন পাসওয়ার্ড'));if(password){const {error}=await sb.auth.updateUser({password});toast(error?error.message:t('Password updated','পাসওয়ার্ড বদলেছে'))}},0);
   });
   const {data}=await sb.auth.getSession();
-  if(data.session) start(makeLive(sb,data.session.user)).catch(fail);
+  session=data.session;
+  if(!session||api) return;
+  // coming back from an email link goes straight in; otherwise show the home page
+  if(fromEmail) start(makeLive(sb,session.user)).catch(fail); else if(!$('#sheet').open) welcome();
 })();
 </script>
 </body>
