@@ -21,6 +21,7 @@ button:disabled{opacity:.45;cursor:default}
 h1{font-size:clamp(32px,9vw,42px);line-height:1.05;letter-spacing:-.04em}
 h2{font-size:24px;letter-spacing:-.03em;line-height:1.2}
 h3{font-size:16px}
+[hidden]{display:none!important}
 .muted{color:var(--muted);font-size:13.5px}
 .app{max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative}
 @media(min-width:520px){.app{border-inline:1px solid var(--line)}}
@@ -141,7 +142,7 @@ dialog::backdrop{background:rgba(25,15,20,.55)}
   dialog{margin:auto;border-radius:28px}
   .keys{display:block}
 }
-.g-four{background:#CDE6F8}.g-dots{background:#E3EFC4}
+.g-sharegrab{background:#FFDFC2}.g-date500{background:#DDF0C9}.g-nouka{background:#C8EAF2}.g-four{background:#CDE6F8}.g-dots{background:#E3EFC4}
 .gtile:disabled{opacity:.6}
 dialog.playing{max-height:100dvh;height:100dvh;border-radius:0}
 .turn{text-align:center;font-weight:800;font-size:18px}.turn.mine{color:var(--brand)}
@@ -219,6 +220,19 @@ nav button[aria-current=page] svg{animation:jump .45s ease}
 .burst.hearts i{background:none;color:var(--c);font-size:24px}
 @keyframes fly{0%{opacity:1}70%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 @media(max-height:680px) and (max-width:899px){.hero svg.art{max-height:22dvh}.strip svg.art{height:28px}.app.welcome h1{font-size:28px}.app.welcome .stack{gap:9px}}
+.faces{display:flex;justify-content:center;gap:24px;font-size:44px}.reveal .faces span{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.emo{font-size:26px}
+.money{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.money i{display:block;height:100%;background:var(--pop);transition:width .3s}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 4px;font-size:12px;line-height:1.3}
+.ticket{background:#FFE7AE;color:#241C2A;border:2px dashed #241C2A;border-radius:18px;padding:16px;animation:pop .4s}.ticket p{display:flex;gap:6px}.ticket p span{margin-left:auto}
+.river{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#dff3ff 60%,#7cc4dd 60%);color:#241C2A}
+.river svg{display:block;width:100%;max-height:34dvh}
+.river b{position:absolute;top:10px;left:14px;font-size:22px}
+.water{position:absolute;inset:auto 0 0;height:22%;background:repeating-radial-gradient(circle at 20px 0,#5aaecb 0 10px,#7cc4dd 11px 20px) 0 0/40px 20px;opacity:.85;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:-40px 0}}
+.hold{min-height:110px;border-radius:24px;background:var(--soft);border:2px solid var(--brand);color:var(--brand);font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold.on{background:var(--brand);color:#fff;transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.floats,.burst{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -263,6 +277,8 @@ const ART = {
   dice: svg(P('M44 46L90 36C96 35 100 38 101 44L110 90C111 96 108 100 102 101L56 110C50 111 46 108 45 102L36 56C35 50 38 47 44 46') + P('M116 54L156 68C162 70 164 74 162 80L148 118C146 124 142 126 136 124L108 114') + P('M57 63h.5M73 74h.5M89 85h.5M136 84h.5M140 104h.5M10 126C50 134 150 134 190 122','c')),
   four: svg(P('M40 20H160Q170 20 170 30V112Q170 122 160 122H40Q30 122 30 112V30Q30 20 40 20ZM40 122L30 134M160 122L170 134')+P('M55 36a9 9 0 1 0 .1 0M85 36a9 9 0 1 0 .1 0M115 36a9 9 0 1 0 .1 0M145 36a9 9 0 1 0 .1 0M55 62a9 9 0 1 0 .1 0M85 62a9 9 0 1 0 .1 0M115 62a9 9 0 1 0 .1 0M145 62a9 9 0 1 0 .1 0')+P('M55 88a9 9 0 1 0 .1 0M85 88a9 9 0 1 0 .1 0M115 88a9 9 0 1 0 .1 0M145 88a9 9 0 1 0 .1 0','c')),
   dots: svg(P('M55 25H100V70H55ZM100 70H145V115H100')+P('M100 25H145M55 115h.1','c')+'<g stroke-width="9">'+P('M55 25h.1M100 25h.1M145 25h.1M55 70h.1M100 70h.1M145 70h.1M55 115h.1M100 115h.1M145 115h.1')+'</g>'),
+  mishti: svg(P('M22 96C50 128 150 128 178 96ZM22 96H178')+P('M48 95a22 22 0 0 1 44 0M108 95a22 22 0 0 1 44 0M78 78a22 22 0 0 1 44 0')+P('M100 38C86 28 84 16 92 12C97 10 100 15 100 17C100 14 104 10 109 12C117 17 113 29 100 38','c')),
+  date: svg(P('M24 36H176V60C162 60 162 84 176 84V108H24V84C38 84 38 60 24 60Z')+P('M130 36v8M130 54v8M130 72v8M130 90v8')+P('M52 58H100M52 58q26 4 10 14q20 0 2 12l22 10M52 72H66','c')),
   ludo: svg(P('M46 14H154Q166 14 166 26V114Q166 126 154 126H46Q34 126 34 114V26Q34 14 46 14ZM82 14V126M118 14V126M34 52H166M34 88H166M82 52L118 88M118 52L82 88')+P('M58 24a9 9 0 1 0 .1 0M142 98a9 9 0 1 0 .1 0M142 24a9 9 0 1 0 .1 0M58 98a9 9 0 1 0 .1 0','c')),
   quiz: svg(P('M36 24H128Q140 24 140 36V72Q140 84 128 84H76L52 104V84H36Q24 84 24 72V36Q24 24 36 24ZM152 52H164Q176 52 176 64V96Q176 108 164 108H158V124L138 108H96')+P('M68 46C68 32 96 32 96 46C96 56 82 54 82 64M82 73h.1','c')),
   cross: svg(P('M80 18C78 60 82 90 78 124M126 18C124 50 130 92 124 124M40 52C80 48 130 56 166 50M38 92C90 96 120 88 168 92')+P('M48 22l20 20M68 22L48 42M148 112a12 12 0 1 0 .1 0M102 60a12 12 0 1 0 .1 0','c')),
@@ -280,7 +296,7 @@ const ICON = {
   undo:'<path d="M9 7L4 11l5 4M4 11h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>', back:'<path d="M15 5l-7 7 7 7"/>',
   send:'<path d="M4 12l16-8-6 17-3-7z"/>', more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'
 };
-const GAME_ART={ludo:'ludo',tictactoe:'cross',four:'four',dots:'dots',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
+const GAME_ART={sharegrab:'mishti',date500:'date',nouka:'nouka',ludo:'ludo',tictactoe:'cross',four:'four',dots:'dots',carrom:'carrom',cards29:'cards',lovequiz:'quiz'};
 const gameArt = slug => ART[GAME_ART[slug]] || ART.dice;
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* short-lived particles; drawn inside an open dialog so they sit above it */
@@ -303,6 +319,7 @@ const avatar = p => p.photo ? `<img class="av" src="${esc(p.photo)}" alt="">` : 
 
 /* ---------- backends: demo (explore first) and live (Supabase) ---------- */
 const GAME_LIST = [
+  {slug:'date500',name_en:'৳500 Date',name_bn:'৳৫০০ ডেট',is_premium:false},{slug:'nouka',name_en:'Nouka Balance',name_bn:'নৌকা সামলাও',is_premium:false},{slug:'sharegrab',name_en:'Share or Grab',name_bn:'ভাগ নাকি একা',is_premium:false},
   {slug:'ludo',name_en:'Ludo',name_bn:'লুডু',is_premium:false},
   {slug:'tictactoe',name_en:'Cross & Zero',name_bn:'কাটাকুটি',is_premium:false},
   {slug:'four',name_en:'Four in a Row',name_bn:'চার গুটি',is_premium:false},
@@ -340,6 +357,7 @@ function makeDemo(){
       if(a){const n=a.type==='rematch'?ENGINE[v.slug].start(Math.random):playMove(v.slug,r.state,0,a,Math.random);
         if(!n) throw new Error(t('That move is not allowed.','এই চাল দেওয়া যাবে না।'));
         r.state=n;r.version++;
+        if(v.slug==='sharegrab'&&a.pick!==undefined) r.state=playMove(v.slug,r.state,1,{pick:Math.random()<.65?0:1},Math.random)||r.state;
         if(v.slug==='lovequiz'&&a.mine) r.state=playMove(v.slug,r.state,1,{mine:[0,1,2,3,0].map(()=>Math.random()*4|0),guess:[0,0,0,0,0].map(()=>Math.random()*4|0)},Math.random)||r.state}
       return {state:publicState(v.slug,r.state),version:r.version,player:0};
     },
@@ -538,7 +556,7 @@ async function renderLikes(id){
     <div class="grid2" aria-hidden="true">${'<div class="blur"></div>'.repeat(Math.min(hidden,4))}</div>
     ${hidden?`<button class="btn" data-act="gold">${t('See who with Gold','Gold দিয়ে দেখুন কারা')}</button>`:''}</div>`);
 }
-const GAME_TEXT={four:['Line up four first','আগে চারটি সাজান'],dots:['Claim the most boxes','বেশি বক্স জিতুন'],ludo:['The classic, for two','দুজনের চিরচেনা খেলা'],tictactoe:['Quick rounds','ঝটপট খেলা'],carrom:['Aim, flick, win','টিপ করে মারুন'],cards29:['Desi card night','তাসের আড্ডা'],lovequiz:['A couple quiz','জুটির কুইজ']};
+const GAME_TEXT={sharegrab:['Trust or be greedy','বিশ্বাস নাকি লোভ'],date500:['Plan a date together','একসাথে ডেট সাজান'],nouka:['Keep the boat up, live','একসাথে ভারসাম্য রাখুন'],four:['Line up four first','আগে চারটি সাজান'],dots:['Claim the most boxes','বেশি বক্স জিতুন'],ludo:['The classic, for two','দুজনের চিরচেনা খেলা'],tictactoe:['Quick rounds','ঝটপট খেলা'],carrom:['Aim, flick, win','টিপ করে মারুন'],cards29:['Desi card night','তাসের আড্ডা'],lovequiz:['A couple quiz','জুটির কুইজ']};
 async function renderGames(id){
   const games=await api.games(); if(id!==renderId) return;
   shell(`<div class="stack"><div><h2>${t('Play together','একসাথে খেলুন')}</h2><p class="muted">${t('Pick a game, then pick a match. Your match joins free.','গেম বাছুন, তারপর ম্যাচ। অন্যজন ফ্রিতে খেলবেন।')}</p></div>
@@ -660,6 +678,7 @@ function editProfile(first){
 
 /* ENGINE-START: shared by the app and the game-move server function */
 const LUDO_SAFE=[0,8,13,21,26,34,39,47], LUDO_START=[0,26], QUIZ_SIZE=5, QUIZ_BANK=12;
+const DATE_PRICE=[60,30,100,200,300,220,80,120,90,20,30,150];
 const ludoMoves=(s,p)=>s.die?s.tokens[p].map((at,i)=>(at<0?s.die===6:at+s.die<=56)?i:-1).filter(i=>i>=0):[];
 const fourWin=(b,i)=>{const r=Math.floor(i/7),c=i%7;return [[0,1],[1,0],[1,1],[1,-1]].some(([dr,dc])=>{let n=1;for(const k of[1,-1])for(let j=1;j<4;j++){const y=r+dr*j*k,x=c+dc*j*k;if(y<0||y>5||x<0||x>6||b[y*7+x]!==b[i])break;n++}return n>=4})};
 const ENGINE={
@@ -688,6 +707,28 @@ const ENGINE={
       if(at<=50){const sq=(LUDO_START[p]+at)%52;if(!LUDO_SAFE.includes(sq))s.tokens[1-p].forEach((o,i)=>{if(o>=0&&o<=50&&(LUDO_START[1-p]+o)%52===sq){s.tokens[1-p][i]=-1;bonus=true}})}
       if(s.tokens[p].every(x=>x===56)){s.winner=p;s.die=null}else if(bonus){s.die=null;if(d!==6)s.sixes=0}else pass();
       return true}},
+  sharegrab:{ // both choose in secret, revealed together. 0 = share, 1 = grab
+    anyTurn:true,
+    start:()=>({picks:[null,null],history:[],score:[0,0],winner:null}),
+    move(s,p,a){if((a.pick!==0&&a.pick!==1)||s.picks[p]!==null)return false;s.picks[p]=a.pick;
+      if(s.picks.every(x=>x!==null)){const [x,y]=s.picks,got=x===0&&y===0?[3,3]:x===1&&y===1?[1,1]:x===1?[5,0]:[0,5];
+        s.score=[s.score[0]+got[0],s.score[1]+got[1]];s.history.push([x,y]);s.picks=[null,null];if(s.history.length===5)s.winner='done'}return true},
+    view:s=>({...s,picks:s.picks.map(x=>x!==null)})},
+  date500:{ // build a date from a shared budget of 500 taka
+    start:()=>({turn:0,plan:[],locks:[1,1],swaps:[1,1],dones:0,winner:null}),
+    move(s,p,a){
+      const ok=i=>Number.isInteger(i)&&i>=0&&i<DATE_PRICE.length&&!s.plan.some(x=>x.i===i),spent=()=>s.plan.reduce((n,x)=>n+DATE_PRICE[x.i],0);
+      if(a.type==='lock'){const c=s.plan.find(x=>x.i===a.card&&x.by===p&&!x.locked);if(!c||!s.locks[p])return false;c.locked=true;s.locks[p]--;return true}
+      if(a.type==='add'){if(!ok(a.card)||spent()+DATE_PRICE[a.card]>500)return false;s.plan.push({i:a.card,by:p,locked:false});s.dones=0}
+      else if(a.type==='swap'){const k=s.plan.findIndex(x=>x.i===a.out&&x.by!==p&&!x.locked);
+        if(k<0||!s.swaps[p]||!ok(a.card)||spent()-DATE_PRICE[a.out]+DATE_PRICE[a.card]>500)return false;s.plan[k]={i:a.card,by:p,locked:false};s.swaps[p]--;s.dones=0}
+      else if(a.type==='done'){if(!s.plan.length)return false;if(++s.dones===2)s.winner='done'}
+      else return false;
+      s.turn=1-p;return true}},
+  nouka:{ // the boat runs live between the phones; only the record is stored
+    anyTurn:true,
+    start:()=>({best:0,tries:0,winner:null}),
+    move(s,p,a){if(!Number.isInteger(a.score)||a.score<0||a.score>500)return false;s.best=Math.max(s.best,a.score);s.tries++;return true}},
   lovequiz:{ // both answer about themselves and guess the other; hidden until both finish
     anyTurn:true,
     start(rnd){const pool=[...Array(QUIZ_BANK).keys()],qs=[];while(qs.length<QUIZ_SIZE)qs.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);return {qs,sheets:[null,null],winner:null}},
@@ -722,7 +763,7 @@ const QUIZ=[
  ['Love language?','ভালোবাসা প্রকাশ?',['Kind words','Time together','Gifts','Helping out']]];
 
 let G=null;
-const stopGame=()=>{if(G){clearInterval(G.timer);G=null}};
+const stopGame=()=>{if(G){clearInterval(G.timer);G.nouka?.stop();G=null}};
 function playGame(inv,c,name){
   stopGame();
   sheet(name,`<div id="game-root" class="stack" aria-live="polite"><p class="muted">${t('Loading…','লোড হচ্ছে…')}</p></div>`);
@@ -740,17 +781,20 @@ async function sync(action){
   try{const d=await api.game(g.inv,action);if(G===g){g.data=d;drawGame()}}
   finally{g.busy=false}
 }
-const act=a=>sync(a).catch(async e=>{toast(e.message);await sync().catch(console.error)});
+const act=a=>((G&&(G.swap=null)),sync(a)).catch(async e=>{toast(e.message);await sync().catch(console.error)});
 
 function drawGame(){
   const root=$('#game-root'); if(!root||!G?.data) return;
+  if(G.nouka){const b=$('#n-best');if(b)b.textContent=G.data.state.best;return}
   const {state:s,player:p}=G.data, slug=G.inv.slug, other=G.c.person.name;
   const mine=s.winner===null&&s.turn===p;
   let status;
   if(s.winner==='draw') status=t('It’s a draw!','ড্র হয়েছে!');
-  else if(s.winner==='done') status=t('Results are in!','ফলাফল!');
+  else if(s.winner==='done') status=slug==='date500'?t('Your date is ready! 🎟️','ডেট রেডি! 🎟️'):t('Results are in!','ফলাফল!');
   else if(s.winner!==null) status=s.winner===p?t('You win! 🎉','আপনি জিতেছেন! 🎉'):`${esc(other)} ${t('wins','জিতেছে')}`;
   else if(slug==='lovequiz') status=s.sheets[p]?`${t('Waiting for','অপেক্ষা')} ${esc(other)}…`:t('Answer about you, then guess theirs','নিজের উত্তর দিন, তারপর ওর উত্তর আন্দাজ করুন');
+  else if(slug==='nouka') status=t('Play at the same time','একই সময়ে খেলুন');
+  else if(slug==='sharegrab') status=s.picks[p]?`${t('Waiting for','অপেক্ষা')} ${esc(other)}…`:t('Choose in secret','গোপনে বাছুন');
   else status=mine?t('Your turn','আপনার চাল'):`${esc(other)} ${t('is playing…','খেলছে…')}`;
   const who=slug==='lovequiz'?'':`<span class="chip"><i class="dot" style="background:${COLORS[p]}"></i>${t('You','আপনি')}</span><span class="chip"><i class="dot" style="background:${COLORS[1-p]}"></i>${esc(other)}</span>`;
   const prev=G.prev, spots=new Map([...root.querySelectorAll('[data-tk]')].map(e=>[e.dataset.tk,[+e.dataset.x,+e.dataset.y]]));
@@ -769,10 +813,44 @@ function drawGame(){
   root.onclick=e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled)act(JSON.parse(el.dataset.a))};
   root.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-a]')){e.preventDefault();act(JSON.parse(e.target.dataset.a))}};
   if(slug==='lovequiz') wireQuiz(s,p);
+  if(slug==='nouka') wireNouka(p);
+  if(slug==='date500'){
+    if(!mine) G.swap=null;
+    root.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{G.swap=G.swap===+b.dataset.swap?null:+b.dataset.swap;drawGame()});
+    const ask=$('#ask'); if(ask) ask.onclick=async()=>{const c=G.c;try{await api.send(c,`${t('Our ৳500 date','আমাদের ৳৫০০ ডেট')}: ${s.plan.map(x=>DATE_CARDS[x.i][0]+' '+dateName(x.i)).join(', ')}. ${t('Shall we?','যাবে?')}`);close();openChat(c)}catch(e){fail(e)}};
+  }
 }
 const A=o=>`data-a='${JSON.stringify(o)}'`;
 const off=b=>b?'disabled':'';
+const DATE_CARDS=[['🥟','Fuchka','ফুচকা'],['🍵','Tong cha','টঙের চা'],['🛺','Rickshaw ride','রিকশায় ঘোরা'],['⛵','Boat ride','নৌকা ভ্রমণ'],['🎬','Movie','সিনেমা'],['🍛','Biryani','বিরিয়ানি'],['💐','Flowers','ফুল'],['📚','Book fair','বইমেলা'],['🍨','Ice cream','আইসক্রিম'],['🌳','Ramna walk','রমনায় হাঁটা'],['🥗','Jhalmuri','ঝালমুড়ি'],['🎡','Fair rides','মেলার রাইড']];
+const dateName=i=>t(DATE_CARDS[i][1],DATE_CARDS[i][2]);
 const BOARDS={
+  sharegrab:(s,p)=>{
+    const face=x=>x?'✊':'🤝', last=s.history.at(-1);
+    const line=h=>{const a=h[p],b=h[1-p];return !a&&!b?t('You both shared. 3 mishti each!','দুজনেই ভাগ করলেন। ৩টি করে!'):a&&b?t('Both grabbed. 1 each 😅','দুজনেই নিলেন। ১টি করে 😅'):a?t('You grabbed 5. Cheeky!','আপনি ৫টি নিলেন!'):t('They grabbed 5!','ও ৫টি নিয়ে নিল!')};
+    return `<div class="grid2"><div class="card tile"><h2>🍬 ${s.score[p]}</h2><span class="muted">${t('You','আপনি')}</span></div><div class="card tile"><h2>🍬 ${s.score[1-p]}</h2><span class="muted">${esc(G.c.person.name)}</span></div></div>
+      ${last?`<div class="card reveal" style="text-align:center"><div class="faces"><span>${face(last[p])}</span><span>${face(last[1-p])}</span></div><b>${line(last)}</b></div>`:''}
+      ${s.winner?`<p style="text-align:center"><b>${t('Together you saved','দুজনে মিলে')} ${s.score[0]+s.score[1]}/30 🍬</b><br><span class="muted">${t('Was it trust or mischief? Ask in chat.','বিশ্বাস নাকি দুষ্টুমি? চ্যাটে জিজ্ঞেস করুন।')}</span></p>`
+      :`<p class="muted" style="text-align:center">${t('Round','রাউন্ড')} ${s.history.length+1}/5 · ${t('Both share: 3 each. One grabs: 5. Both grab: 1 each.','ভাগ করলে ৩, একা নিলে ৫, দুজনে নিলে ১')}</p>
+      <div class="grid2"><button class="btn" ${A({pick:0})} ${off(s.picks[p])}>🤝 ${t('Share','ভাগ')}</button><button class="btn alt" ${A({pick:1})} ${off(s.picks[p])}>✊ ${t('Grab','নিয়ে নিন')}</button></div>`}`;
+  },
+  date500:(s,p,mine)=>{
+    const spent=s.plan.reduce((n,x)=>n+DATE_PRICE[x.i],0), left=500-spent, out=G.swap;
+    const room=left+(out===undefined||out===null?0:DATE_PRICE[out]);
+    const plan=s.plan.map(x=>`<li class="card row"><span class="emo">${DATE_CARDS[x.i][0]}</span><span class="grow"><b>${esc(dateName(x.i))}</b><span class="muted" style="display:block">৳${DATE_PRICE[x.i]} · <i class="dot" style="background:${COLORS[x.by]}"></i>${x.by===p?t('you','আপনি'):esc(G.c.person.name)}${x.locked?' · 🔒':''}</span></span>
+      ${s.winner||!mine?'':x.by===p&&!x.locked&&s.locks[p]?`<button class="btn alt sm" ${A({type:'lock',card:x.i})}>🔒 ${t('Lock','লক')}</button>`:x.by!==p&&!x.locked&&s.swaps[p]?`<button class="btn alt sm" data-swap="${x.i}" aria-pressed="${out===x.i}">⇄ ${t('Swap','বদল')}</button>`:''}</li>`).join('');
+    const money=`<div class="money"><i style="width:${spent/5}%"></i></div><p style="text-align:center"><b>৳${left}</b> <span class="muted">${t('left of ৳500','বাকি')}</span></p>`;
+    if(s.winner) return `<div class="ticket"><h3>🎟️ ${t('Our date','আমাদের ডেট')}</h3>${s.plan.map(x=>`<p>${DATE_CARDS[x.i][0]} ${esc(dateName(x.i))} <span>৳${DATE_PRICE[x.i]}</span></p>`).join('')}<b>৳${spent}</b></div><button class="btn" id="ask">${t('Send to chat and ask them out','চ্যাটে পাঠিয়ে ডাকুন')}</button>`;
+    return `${money}<ul class="stack" style="list-style:none">${plan||`<li class="muted" style="text-align:center">${t('Take turns adding things. One lock and one swap each.','পালা করে বাছুন। একটি লক, একটি বদল।')}</li>`}</ul>
+      ${mine&&out!=null?`<p class="turn">${t('Pick a replacement for','বদলে নিন')} ${esc(dateName(out))}</p>`:''}
+      <div class="cards">${DATE_CARDS.map((c,i)=>s.plan.some(x=>x.i===i)?'':`<button class="pick" ${out!=null?A({type:'swap',out,card:i}):A({type:'add',card:i})} ${off(!mine||DATE_PRICE[i]>room)}><span class="emo">${c[0]}</span><b>${esc(dateName(i))}</b><small>৳${DATE_PRICE[i]}</small></button>`).join('')}</div>
+      <button class="btn alt" ${A({type:'done'})} ${off(!mine||!s.plan.length)}>${s.dones?t('I’m happy too: finish','আমিও খুশি: শেষ'):t('I’m happy with this','আমার পছন্দ হয়েছে')}</button>`;
+  },
+  nouka:s=>`<p class="muted" style="text-align:center">${t('Best','সেরা')}: <b id="n-best">${s.best}</b> m · ${t('Ghat at 500 m','৫০০ মিটারে ঘাট')}</p>
+    <div class="river"><svg viewBox="0 0 200 120" aria-hidden="true"><g id="boat"><path d="M30 70Q45 98 100 98Q155 98 170 70Q140 82 100 82Q60 82 30 70Z" fill="#8a4b2a" stroke="#241C2A" stroke-width="2"/><path d="M70 82Q72 56 100 56Q128 56 130 82" fill="#FFE7AE" stroke="#241C2A" stroke-width="2"/><circle cx="52" cy="66" r="8" fill="#E5432A"/><circle cx="148" cy="66" r="8" fill="#2F6FD6"/></g></svg><div class="water"></div><b id="n-dist">0 m</b></div>
+    <p class="turn" id="n-msg" role="status"></p>
+    <button class="btn" id="n-start">${t('Start','শুরু')}</button>
+    <button class="hold" id="n-hold">${t('Hold to lean your side down','আপনার দিক নামাতে চেপে ধরুন')}</button>`,
   tictactoe:(s,p,mine)=>`<div class="ttt">${s.board.map((v,i)=>`<button ${A({cell:i})} ${off(!mine||v!==null)} aria-label="${t('Square','ঘর')} ${i+1} ${v===null?'':v===p?'you':'them'}" style="color:${v===null?'':COLORS[v]}">${v===null?'':v===0?'✕':'◯'}</button>`).join('')}</div>`,
   four:(s,p,mine)=>`<div class="four">${s.board.map((v,i)=>`<button ${A({col:i%7})} ${off(!mine||s.board[i%7]!==null)} aria-label="${t('Column','কলাম')} ${i%7+1}, ${t('row','সারি')} ${Math.floor(i/7)+1}${v===null?'':v===p?', you':', them'}"><i style="background:${v===null?'var(--bg)':COLORS[v]}" class="${i===s.last&&G.data.version!==G.drawn?'new':''}"></i></button>`).join('')}</div>`,
   dots:(s,p,mine)=>{
@@ -831,12 +909,61 @@ function wireQuiz(s,p){
   paint();
 }
 
+/* Nouka Balance: the inviter's phone runs the boat, the other sends its button */
+function wireNouka(p){
+  const g=G, host=p===0||api.demo;
+  let run=false, a=0, w=0, d=0, gust=0, next=0, mine=false, theirs=false, heard=0, here=api.demo, ch=null, ticks=0, botAt=0;
+  const msg=m=>{const e=$('#n-msg');if(e)e.textContent=m};
+  const paint=()=>{const b=$('#boat');if(!b)return;b.setAttribute('transform',`rotate(${a*50} 100 85)`);$('#n-dist').textContent=Math.floor(d)+' m';$('#n-start').hidden=run};
+  const send=(event,payload)=>ch?.send({type:'broadcast',event,payload});
+  const finish=why=>{run=false;const m=Math.min(500,Math.floor(d));
+    const text=m>=500?t('You reached the ghat together! 🎉','একসাথে ঘাটে পৌঁছালেন! 🎉'):why||`${t('Splash! You made','ডুবে গেল!')} ${m} m`;
+    msg(text);paint();send('state',{a,d,run,text});if(m>=500)burst('confetti',60);
+    api.game(g.inv,{score:m}).then(r=>{if(G===g){g.data=r;drawGame()}}).catch(e=>toast(e.message))};
+  const begin=()=>{if(run)return;if(!here)return msg(t('Waiting for your match to open the game…','অন্যজন গেমটি খুললে শুরু হবে…'));a=0;w=0;d=0;gust=0;next=1.5;run=true;heard=Date.now();msg(t('Hold when your side goes up!','আপনার দিক উঠলে চেপে ধরুন!'))};
+  const tick=setInterval(()=>{
+    ticks++;
+    if(!host){if(ticks%6===0)send('hold',{down:mine});return}
+    if(run){
+      const dt=1/30;
+      if(api.demo&&Date.now()>botAt){botAt=Date.now()+180;theirs=a<-0.07}
+      if(!api.demo&&Date.now()-heard>1200) theirs=false;
+      next-=dt;if(next<=0){next=1.4+Math.random()*1.6;gust=(Math.random()<.5?-1:1)*(0.7+d/500)}
+      gust*=0.965;
+      w+=(gust+a*0.9-(mine?1.7:0)+(theirs?1.7:0))*dt; w*=0.975; a+=w*dt; d+=10*dt;
+      if(Math.abs(a)>0.85) finish(); else if(d>=500) finish();
+    }
+    if(ticks%3===0&&run)send('state',{a,d,run});
+    paint();
+  },33);
+  const press=v=>{mine=v;$('#n-hold')?.classList.toggle('on',v);if(!host)send('hold',{down:v})};
+  const key=e=>{if(e.code==='Space'){e.preventDefault();press(e.type==='keydown')}};
+  document.addEventListener('keydown',key);document.addEventListener('keyup',key);
+  const h=$('#n-hold');
+  h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);press(true)};h.onpointerup=h.onpointercancel=h.onlostpointercapture=()=>press(false);h.oncontextmenu=e=>e.preventDefault();
+  $('#n-start').onclick=()=>host?begin():here?send('start',{}):msg(t('Waiting for your match to open the game…','অন্যজন গেমটি খুললে শুরু হবে…'));
+  if(!api.demo){
+    (async()=>{
+      await sb.realtime.setAuth();
+      if(G!==g) return;
+      ch=sb.channel('nouka:'+g.inv.id,{config:{private:true,presence:{key:String(p)}}});
+      ch.on('presence',{event:'sync'},()=>{here=Object.keys(ch.presenceState()).includes(String(1-p));if(!here&&run&&host)finish(t('Your match left the boat.','অন্যজন চলে গেছে।'));else if(!run)msg(here?t('Both on board. Press Start!','দুজনেই প্রস্তুত। শুরু করুন!'):t('Waiting for your match to open the game…','অন্যজন গেমটি খুললে শুরু হবে…'))})
+        .on('broadcast',{event:'hold'},({payload})=>{theirs=!!payload.down;heard=Date.now()})
+        .on('broadcast',{event:'start'},()=>{if(host)begin()})
+        .on('broadcast',{event:'state'},({payload})=>{if(!host){a=payload.a;d=payload.d;run=payload.run;msg(payload.text||t('Hold when your side goes up!','আপনার দিক উঠলে চেপে ধরুন!'));paint()}})
+        .subscribe(async status=>{if(status==='SUBSCRIBED')await ch.track({on:true});else if(status==='CHANNEL_ERROR')msg(t('Live connection failed. Close and try again.','সংযোগ হয়নি। আবার চেষ্টা করুন।'))});
+    })().catch(e=>toast(e.message));
+  } else msg(t('Press Start. The computer holds the blue side.','শুরু চাপুন। নীল দিক কম্পিউটারের।'));
+  g.nouka={stop(){clearInterval(tick);document.removeEventListener('keydown',key);document.removeEventListener('keyup',key);if(ch)sb.removeChannel(ch)}};
+}
+
 /* demo opponent: picks a random allowed move */
 function botMove(slug,s){
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   if(slug==='tictactoe') return {cell:pick([...s.board.keys()].filter(i=>s.board[i]===null))};
   if(slug==='four') return {col:pick([0,1,2,3,4,5,6].filter(c=>s.board[c]===null))};
   if(slug==='dots'){const o=[];['h','v'].forEach(dir=>s[dir].forEach((x,i)=>x===null&&o.push({dir,i})));return pick(o)}
+  if(slug==='date500'){const spent=s.plan.reduce((n,x)=>n+DATE_PRICE[x.i],0);const fit=DATE_PRICE.map((c,i)=>i).filter(i=>spent+DATE_PRICE[i]<=500&&!s.plan.some(x=>x.i===i));return fit.length&&s.plan.length<5?{type:'add',card:pick(fit)}:{type:'done'}}
   if(slug==='ludo') return s.die?{type:'move',token:pick(ludoMoves(s,1))}:{type:'roll'};
 }
 
